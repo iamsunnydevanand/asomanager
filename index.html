@@ -47,9 +47,12 @@
             src="./logo.png"
             alt="Helping Human Infratech Logo"
             class="w-full h-full object-contain"
-            onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Logo.png';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='./LOGO.PNG';}else if(this.dataset.s==='2'){this.dataset.s='3';this.src='logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+            onerror="handleLogoFallback(this)"
           />
-          <span style="display:none" class="w-full h-full items-center justify-center font-extrabold text-lg text-emerald-900 tracking-tighter">HH</span>
+          <div style="display:none" class="w-full h-full flex-col items-center justify-center bg-gradient-to-br from-emerald-800 to-teal-700 rounded-xl text-white leading-none">
+            <span class="font-extrabold text-base tracking-tighter">HH</span>
+            <span class="text-[7px] font-bold tracking-widest uppercase text-emerald-200 mt-0.5">INFRA</span>
+          </div>
         </div>
         <div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -100,14 +103,21 @@
     </div>
 
     <section id="loginCard" class="max-w-md mx-auto glass-card rounded-3xl shadow-2xl shadow-slate-300/60 border border-slate-200/90 overflow-hidden">
-      <div class="w-full h-44 sm:h-48 bg-white border-b border-slate-100 flex items-center justify-center p-4 overflow-hidden">
+      <div class="w-full h-44 sm:h-48 bg-gradient-to-b from-white to-emerald-50/40 border-b border-slate-100 flex items-center justify-center p-5 overflow-hidden">
         <img
           src="./logo.png"
           alt="Helping Human Infratech Pvt. Ltd."
           class="w-full h-full object-contain"
-          onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Logo.png';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='./LOGO.PNG';}else if(this.dataset.s==='2'){this.dataset.s='3';this.src='logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+          onerror="handleLogoFallback(this)"
         />
-        <span style="display:none" class="w-full h-full items-center justify-center font-extrabold text-3xl text-emerald-900">HH</span>
+        <div style="display:none" class="w-full h-full flex-col items-center justify-center text-center">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-800 to-teal-700 text-white flex flex-col items-center justify-center shadow-lg mb-2.5">
+            <span class="font-extrabold text-2xl tracking-tighter leading-none">HH</span>
+            <span class="text-[8px] font-bold tracking-widest uppercase text-emerald-200 mt-0.5">GROUP</span>
+          </div>
+          <p class="font-extrabold text-base text-emerald-950 tracking-tight">Helping Human Infratech Pvt. Ltd.</p>
+          <p class="text-[11px] font-semibold text-emerald-700 mt-0.5">Magadh Vatika • Lead Coordination Desk</p>
+        </div>
       </div>
 
       <form onsubmit="handleLogin(event)" class="p-6 sm:p-7 space-y-4">
@@ -134,7 +144,7 @@
       <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-md border border-slate-200/90 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3.5">
           <div class="logo-frame w-12 h-12 rounded-2xl p-1.5 hidden sm:flex items-center justify-center shrink-0">
-            <img src="./logo.png" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'" />
+            <img src="./logo.png" alt="Logo" class="w-full h-full object-contain" onerror="handleLogoFallback(this)" />
           </div>
           <div>
             <div class="flex items-center gap-2">
@@ -243,7 +253,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">Next Follow-Up Date</label>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">1st Follow-Up Date</label>
             <input type="date" id="lFollowupDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div class="sm:col-span-2 lg:col-span-3">
@@ -320,7 +330,7 @@
       <div id="leadsBoardPanel" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 id="leadsBoardTitle" class="text-base sm:text-lg font-extrabold text-slate-900">📋 Assigned Leads & Client Outcome Tracker</h3>
+            <h3 id="leadsBoardTitle" class="text-base sm:text-lg font-extrabold text-slate-900">📋 Assigned Leads & Follow-Up History Tracker</h3>
             <p id="leadsCountLabel" class="text-xs font-bold text-emerald-700 mt-0.5">0 Lead(s)</p>
           </div>
         </div>
@@ -343,6 +353,7 @@
               <option value="Site Visit Completed">Site Visit Completed</option>
               <option value="Token / Booking Done">Token / Booking Done</option>
               <option value="Not Interested / Closed">Not Interested / Closed</option>
+              <option value="FOLLOWUP_DUE">⏰ Follow-Up Due / Aaj Ya Pending</option>
             </select>
           </div>
           <div>
@@ -364,12 +375,41 @@
 
   <footer class="max-w-6xl mx-auto px-4 pt-4 pb-8 text-center">
     <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm text-xs text-slate-600">
-      <img src="./logo.png" alt="" class="w-4 h-4 object-contain" onerror="this.style.display='none'" />
+      <img src="./logo.png" alt="" class="w-4 h-4 object-contain" onerror="handleLogoFallback(this)" />
       <span>Made by <b class="text-slate-800">Sunny Dev Anand</b> • Helping Human Infratech Pvt. Ltd.</span>
     </div>
   </footer>
 
   <script>
+    const LOGO_CANDIDATES = [
+      "./logo.png",
+      "./Logo.png",
+      "./LOGO.PNG",
+      "./logo.jpg",
+      "./logo.jpeg",
+      "./logo.webp",
+      "./logo.svg",
+      "./assets/logo.png",
+      "./images/logo.png",
+      "./public/logo.png",
+      "https://thehelpinghuman.com/images/logo.png",
+      "https://thehelpinghuman.com/assets/images/logo.png",
+      "https://thehelpinghuman.com/logo.png"
+    ];
+
+    function handleLogoFallback(img) {
+      const idx = parseInt(img.dataset.logoIdx || "0", 10) + 1;
+      if (idx < LOGO_CANDIDATES.length) {
+        img.dataset.logoIdx = String(idx);
+        img.src = LOGO_CANDIDATES[idx];
+      } else {
+        img.style.display = "none";
+        if (img.nextElementSibling) {
+          img.nextElementSibling.style.display = "flex";
+        }
+      }
+    }
+
     const EXACT_DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app";
     const FALLBACK_DB_URLS = [
       EXACT_DB_URL,
@@ -409,6 +449,12 @@
       "Token / Booking Done",
       "Not Interested / Closed"
     ];
+
+    function getOrdinalLabel(n) {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]) + " Follow-Up";
+    }
 
     function normalizeBaseDbUrl(raw) {
       let u = String(raw || "").trim();
@@ -737,8 +783,8 @@
         isMgr ? "🛡️ Senior Associate Manager Admin Panel" : "👤 Associate Lead Workspace — " + currentUser.name;
       document.getElementById("subHeading").textContent =
         isMgr
-          ? "Lead Allocation, All-Associate Broadcast & Live Client Outcome Tracking"
-          : "Apni Assigned / Broadcast Leads Par Kaam Karein Aur Client Ka Result Update Karein";
+          ? "Lead Allocation, All-Associate Broadcast & Live Client Follow-Up History"
+          : "Har Follow-Up Date Par Client Se Baat Karke Output / Result Update Karein";
 
       document.getElementById("managerSubNav").classList.toggle("hidden", !isMgr);
       document.getElementById("filterAssoc").parentElement.classList.toggle("hidden", !isMgr);
@@ -747,7 +793,7 @@
         document.getElementById("managerGiveLeadPanel").classList.toggle("hidden", managerSubTab !== "leads");
         document.getElementById("leadsBoardPanel").classList.toggle("hidden", managerSubTab !== "leads");
         document.getElementById("managerAssociatesPanel").classList.toggle("hidden", managerSubTab !== "associates");
-        document.getElementById("leadsBoardTitle").textContent = "📋 All Assigned & Broadcast Leads — Client Outcomes";
+        document.getElementById("leadsBoardTitle").textContent = "📋 All Assigned & Broadcast Leads — Follow-Up History & Outcomes";
 
         if (!isFromPoll) {
           document.getElementById("cfgMgrUser").value = portalData.config.mgrUser || "sam01";
@@ -758,7 +804,7 @@
         document.getElementById("managerGiveLeadPanel").classList.add("hidden");
         document.getElementById("managerAssociatesPanel").classList.add("hidden");
         document.getElementById("leadsBoardPanel").classList.remove("hidden");
-        document.getElementById("leadsBoardTitle").textContent = "📋 My Leads — Client Response & Result Update";
+        document.getElementById("leadsBoardTitle").textContent = "📋 My Leads — Follow-Up Output & Client History";
       }
 
       renderLeads(isFromPoll);
@@ -861,6 +907,9 @@ Password: ${a.pass}`);
         ? ((portalData.associates || {})[targetVal] || Object.values(portalData.associates || {}).find(a => (a.id || "") === targetVal) || {})
         : {};
 
+      const initialFollowup = document.getElementById("lFollowupDate").value;
+      const initialNote = document.getElementById("lManagerNote").value.trim();
+
       const id = "LD" + Date.now() + "_" + Math.floor(100 + Math.random() * 900);
       const leadObj = {
         id: id,
@@ -873,11 +922,12 @@ Password: ${a.pass}`);
         priority: document.getElementById("lPriority").value,
         budget: document.getElementById("lBudget").value.trim(),
         source: document.getElementById("lSource").value,
-        nextFollowup: document.getElementById("lFollowupDate").value,
-        managerNote: document.getElementById("lManagerNote").value.trim(),
+        nextFollowup: initialFollowup,
+        managerNote: initialNote,
         stage: "New Lead",
         clientResult: "",
         visitDate: "",
+        followupHistory: [],
         updatedBy: "",
         updatedAt: new Date().toISOString(),
         createdAt: new Date().toISOString()
@@ -914,25 +964,105 @@ Password: ${a.pass}`);
       if (b) b.classList.remove("hidden");
     }
 
+    function getTodayISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - off * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    async function setNextFollowupByManager(leadId) {
+      const fupEl = document.getElementById("mgrfup-" + leadId);
+      const noteEl = document.getElementById("mgrnote-" + leadId);
+      const newDate = fupEl ? fupEl.value : "";
+      const newNote = noteEl ? noteEl.value.trim() : "";
+
+      if (!newDate) {
+        return alert("⚠️ Pehle nayi Follow-Up Date select karein!");
+      }
+
+      const existing = (portalData.leads && portalData.leads[leadId]) || {};
+      const historyArr = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
+      const nextNum = historyArr.filter(h => h.type !== "MANAGER_SCHEDULE").length + 1;
+
+      historyArr.push({
+        type: "MANAGER_SCHEDULE",
+        followupNumber: nextNum,
+        followupLabel: getOrdinalLabel(nextNum),
+        scheduledDate: newDate,
+        date: getTodayISO(),
+        stage: existing.stage || "Follow-Up Scheduled",
+        result: newNote ? `Manager Scheduled ${getOrdinalLabel(nextNum)} (${newDate}) — Note: ${newNote}` : `Manager Scheduled ${getOrdinalLabel(nextNum)} for ${newDate}`,
+        by: `${currentUser.name} (${currentUser.id})`,
+        at: new Date().toISOString()
+      });
+
+      const patch = {
+        nextFollowup: newDate,
+        managerNote: newNote || existing.managerNote || "",
+        stage: existing.stage === "New Lead" ? "Follow-Up Scheduled" : (existing.stage || "Follow-Up Scheduled"),
+        followupHistory: historyArr,
+        updatedBy: `${currentUser.name} (${currentUser.id})`,
+        updatedAt: new Date().toISOString()
+      };
+
+      const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
+      if (ok) {
+        if (fupEl) fupEl.value = "";
+        if (noteEl) noteEl.value = "";
+        renderLeads(false);
+        alert(`✅ ${getOrdinalLabel(nextNum)} (${newDate}) set kar di gayi hai aur input box khali ho gaya!`);
+      }
+    }
+
     async function saveLeadOutcome(leadId) {
       const stgEl = document.getElementById("lstg-" + leadId);
       const resEl = document.getElementById("lres-" + leadId);
       const fupEl = document.getElementById("lfup-" + leadId);
       const vdtEl = document.getElementById("lvdt-" + leadId);
 
+      const existing = (portalData.leads && portalData.leads[leadId]) || {};
+      const newStage = stgEl ? stgEl.value : "New Lead";
+      const newResult = resEl ? resEl.value.trim() : "";
+      const newFollowup = fupEl ? fupEl.value : "";
+      const newVisitDate = vdtEl ? vdtEl.value : "";
+
+      if (existing.nextFollowup && !newResult) {
+        return alert("⚠️ Follow-Up Date par Client se baat karke Output / Client Response likhna zaroori hai!");
+      }
+
+      const historyArr = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
+      const completedCount = historyArr.filter(h => h.type !== "MANAGER_SCHEDULE").length + 1;
+      const label = getOrdinalLabel(completedCount);
+
+      historyArr.push({
+        type: "ASSOCIATE_UPDATE",
+        followupNumber: completedCount,
+        followupLabel: label,
+        followupAssignedDate: existing.nextFollowup || getTodayISO(),
+        nextFollowupDate: newFollowup || "",
+        date: getTodayISO(),
+        stage: newStage,
+        result: newResult || "Status updated",
+        by: `${currentUser.name} (${currentUser.id})`,
+        at: new Date().toISOString()
+      });
+
       delete dirtyDrafts[leadId];
 
       const patch = {
-        stage: stgEl ? stgEl.value : "New Lead",
-        clientResult: resEl ? resEl.value.trim() : "",
-        nextFollowup: fupEl ? fupEl.value : "",
-        visitDate: vdtEl ? vdtEl.value : "",
+        stage: newStage,
+        clientResult: newResult,
+        nextFollowup: newFollowup,
+        visitDate: newVisitDate,
+        followupCompletedOn: getTodayISO(),
+        followupHistory: historyArr,
         updatedBy: `${currentUser.name} (${currentUser.id})`,
         updatedAt: new Date().toISOString()
       };
 
       const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
-      if (ok) alert("✅ Client outcome & status updated!");
+      if (ok) alert(`✅ ${label} ka output save ho gaya aur client history me jud gaya!`);
     }
 
     async function claimAndSaveLead(leadId) {
@@ -941,15 +1071,37 @@ Password: ${a.pass}`);
       const fupEl = document.getElementById("lfup-" + leadId);
       const vdtEl = document.getElementById("lvdt-" + leadId);
 
+      const existing = (portalData.leads && portalData.leads[leadId]) || {};
+      const newResult = resEl ? resEl.value.trim() : "";
+      const newStage = stgEl && stgEl.value !== "New Lead" ? stgEl.value : "Called / Contacted";
+
+      const historyArr = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
+      if (newResult) {
+        const completedCount = historyArr.filter(h => h.type !== "MANAGER_SCHEDULE").length + 1;
+        historyArr.push({
+          type: "ASSOCIATE_UPDATE",
+          followupNumber: completedCount,
+          followupLabel: getOrdinalLabel(completedCount),
+          followupAssignedDate: existing.nextFollowup || getTodayISO(),
+          nextFollowupDate: fupEl ? fupEl.value : "",
+          date: getTodayISO(),
+          stage: newStage,
+          result: newResult,
+          by: `${currentUser.name} (${currentUser.id})`,
+          at: new Date().toISOString()
+        });
+      }
+
       delete dirtyDrafts[leadId];
 
       const patch = {
         assignedToId: currentUser.id,
         assignedToName: currentUser.name,
-        stage: stgEl && stgEl.value !== "New Lead" ? stgEl.value : "Called / Contacted",
-        clientResult: resEl ? resEl.value.trim() : "",
+        stage: newStage,
+        clientResult: newResult,
         nextFollowup: fupEl ? fupEl.value : "",
         visitDate: vdtEl ? vdtEl.value : "",
+        followupHistory: historyArr,
         updatedBy: `${currentUser.name} (${currentUser.id})`,
         updatedAt: new Date().toISOString()
       };
@@ -1004,17 +1156,30 @@ Password: ${a.pass}`);
         else if (stage === "Token / Booking Done") booked++;
 
         if (currentUser.role === "manager" && assocFilter && (ld.assignedToId || "") !== assocFilter) return;
-        if (stageFilter && stage !== stageFilter) return;
+        if (stageFilter && stageFilter !== "FOLLOWUP_DUE" && stage !== stageFilter) return;
         if (searchQ) {
           const hay = `${ld.clientName || ""} ${ld.clientPhone || ""} ${ld.project || ""} ${ld.clientResult || ""} ${ld.assignedToName || ""}`.toLowerCase();
           if (!hay.includes(searchQ)) return;
         }
 
-        shown++;
+        const todayStr = getTodayISO();
         const clientResultVal = draft ? draft.clientResult : (ld.clientResult || "");
         const nextFollowupVal = draft ? draft.nextFollowup : (ld.nextFollowup || "");
         const visitDateVal = draft ? draft.visitDate : (ld.visitDate || "");
         const prio = ld.priority || "Normal";
+
+        const isFollowupOverdue = Boolean(nextFollowupVal && nextFollowupVal < todayStr);
+        const isFollowupToday = Boolean(nextFollowupVal && nextFollowupVal === todayStr);
+        const isFollowupDue = isFollowupOverdue || isFollowupToday;
+
+        if (stageFilter === "FOLLOWUP_DUE" && !isFollowupDue) return;
+
+        shown++;
+
+        const historyList = Array.isArray(ld.followupHistory) ? ld.followupHistory : [];
+        const completedFollowups = historyList.filter(h => h.type !== "MANAGER_SCHEDULE");
+        const nextFollowupRoundNum = completedFollowups.length + 1;
+        const currentRoundLabel = getOrdinalLabel(nextFollowupRoundNum);
 
         const badgeColor = stage === "Token / Booking Done" ? "bg-emerald-100 text-emerald-800 border-emerald-200"
           : stage === "Site Visit Completed" || stage === "Site Visit Scheduled" ? "bg-blue-100 text-blue-800 border-blue-200"
@@ -1040,36 +1205,122 @@ Password: ${a.pass}`);
         const phoneClean = (ld.clientPhone || "").replace(/\D/g, "");
         const callHref = phoneClean ? `tel:${phoneClean}` : "#";
         const waLeadMsg = encodeURIComponent(
-          `*Helping Human Infratech — Lead Update*\n` +
-          `Client: ${ld.clientName || "—"} (${ld.clientPhone || "—"})\n` +
-          `Project: ${ld.project || "—"} • Budget: ${ld.budget || "—"}\n` +
-          `Associate: ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})\n` +
-          `Stage: ${stage}\n` +
-          `Client Outcome: ${clientResultVal || "Pending update"}`
+          `*Helping Human Infratech — Client Follow-Up Update*
+` +
+          `Client: ${ld.clientName || "—"} (${ld.clientPhone || "—"})
+` +
+          `Project: ${ld.project || "—"} • Budget: ${ld.budget || "—"}
+` +
+          `Associate: ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})
+` +
+          `Stage: ${stage}
+` +
+          `Latest Output (${completedFollowups.length ? getOrdinalLabel(completedFollowups.length) : "Initial"}): ${clientResultVal || "Pending"}`
         );
 
         html += `
-          <div class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-white shadow-sm space-y-3.5">
-            <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="border-2 border-slate-200/90 rounded-3xl p-4 sm:p-6 bg-white shadow-sm space-y-4">
+            <!-- Client Header -->
+            <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">${ld.clientName || "Client"}</h4>
-                  <span class="text-xs font-mono text-slate-500">(${ld.clientPhone || "—"})</span>
+                  <span class="text-xs font-mono font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">${ld.clientPhone || "—"}</span>
                   ${prioTag}
+                  <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    ${completedFollowups.length} Follow-Up Done
+                  </span>
                   <span id="ldirty-${ld._key}" class="${draft ? "" : "hidden"} px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">✏️ Unsaved — Click Save</span>
                 </div>
-                <p class="text-xs font-bold text-emerald-800 mt-0.5">${ld.project || "—"} ${ld.budget ? "• " + ld.budget : ""} • Source: ${ld.source || "—"}</p>
+                <p class="text-xs font-bold text-emerald-800 mt-1">${ld.project || "—"} ${ld.budget ? "• " + ld.budget : ""} • Source: ${ld.source || "—"}</p>
               </div>
               <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeColor}">${stage}</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-              <div>🤝 <b>Target:</b> ${targetBadge}</div>
-              <div>📌 <b>Manager Note:</b> ${ld.managerNote || "—"}</div>
-              <div>💬 <b>Latest Client Result:</b> <span class="font-semibold text-slate-900">${clientResultVal || "Abhi update nahi aaya"}</span></div>
-              ${ld.updatedBy ? `<div class="sm:col-span-2 lg:col-span-3 text-[11px] text-slate-500">Last updated by: <b>${ld.updatedBy}</b></div>` : ""}
+            <!-- Active Follow-Up Alert Banner -->
+            ${nextFollowupVal ? `
+              <div class="p-3 rounded-2xl border text-xs flex flex-wrap items-center justify-between gap-2 ${
+                isFollowupOverdue
+                  ? "bg-red-50 border-red-300 text-red-900"
+                  : isFollowupToday
+                  ? "bg-amber-50 border-amber-300 text-amber-950"
+                  : "bg-indigo-50/70 border-indigo-200 text-indigo-950"
+              }">
+                <div>
+                  <b>📅 ${currentRoundLabel} Date:</b> <span class="font-mono font-bold">${nextFollowupVal}</span>
+                  ${isFollowupOverdue ? `<span class="ml-2 px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold uppercase">⚠️ Pending / Overdue</span>` : ""}
+                  ${isFollowupToday ? `<span class="ml-2 px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-extrabold uppercase">📞 Aaj Baat Karni Hai</span>` : ""}
+                </div>
+                <span class="text-[11px] font-semibold">Client se baat karke <b>${currentRoundLabel} Output</b> neeche save karein</span>
+              </div>
+            ` : ""}
+
+            <!-- Manager Quick Schedule Next Follow-Up Box (Visible to Senior Associate Manager) -->
+            ${currentUser.role === "manager" ? `
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
+                <p class="text-xs font-extrabold text-emerald-950">🗓️ Manager Action: ${currentRoundLabel} Date Set / Update Karein</p>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+                  <div>
+                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Next Follow-Up Date (Enter dabayein)</label>
+                    <input type="date" id="mgrfup-${ld._key}" value="" onkeydown="if(event.key==='Enter'){event.preventDefault();setNextFollowupByManager('${ld._key}');}" class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs bg-white font-semibold" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Instruction for ${currentRoundLabel}</label>
+                    <input type="text" id="mgrnote-${ld._key}" value="" onkeydown="if(event.key==='Enter'){event.preventDefault();setNextFollowupByManager('${ld._key}');}" placeholder="e.g. Client se site visit time confirm karein" class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs bg-white" />
+                  </div>
+                  <button onclick="setNextFollowupByManager('${ld._key}')" class="w-full py-2 px-3 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition">
+                    📅 Set ${currentRoundLabel}
+                  </button>
+                </div>
+              </div>
+            ` : ""}
+
+            <!-- Single Client Complete Timeline / History Box -->
+            <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/90 space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-700">
+                <div>🤝 <b>Assigned To:</b> ${targetBadge}</div>
+                <div>📌 <b>Manager Note:</b> ${ld.managerNote || "—"}</div>
+                <div>💬 <b>Latest Output:</b> <span class="font-bold text-slate-900">${clientResultVal || "Abhi update nahi aaya"}</span></div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-200">
+                <p class="text-xs font-extrabold text-slate-800 mb-2">
+                  🗂️ Complete Client Follow-Up History — 1st Follow-Up Se Ab Tak (${historyList.length} Entry)
+                </p>
+                ${historyList.length ? `
+                  <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                    ${historyList.map((h, idx) => {
+                      const isMgrLog = h.type === "MANAGER_SCHEDULE";
+                      const badgeTxt = h.followupLabel || getOrdinalLabel(idx + 1);
+                      return `
+                        <div class="text-xs p-2.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 ${
+                          isMgrLog ? "bg-emerald-50/60 border-emerald-200 text-emerald-950" : "bg-white border-slate-200 text-slate-800"
+                        }">
+                          <div class="space-y-0.5">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase ${
+                                isMgrLog ? "bg-emerald-700 text-white" : "bg-indigo-700 text-white"
+                              }">${badgeTxt}</span>
+                              <span class="font-mono text-[11px] font-bold text-slate-600">${h.date || "—"}</span>
+                              <span class="text-[11px] font-semibold text-slate-500">• Stage: <b>${h.stage || "—"}</b></span>
+                              ${h.nextFollowupDate ? `<span class="text-[11px] text-purple-700 font-semibold">• Next Follow-Up: ${h.nextFollowupDate}</span>` : ""}
+                            </div>
+                            <p class="text-xs font-semibold text-slate-900 pt-0.5">Output: ${h.result || "—"}</p>
+                          </div>
+                          <span class="text-[10px] font-mono text-slate-400 shrink-0">${h.by || ""}</span>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                ` : `
+                  <p class="text-xs text-slate-400 italic bg-white px-3 py-2 rounded-xl border border-dashed border-slate-200">
+                    Abhi tak koi follow-up update nahi hua hai — niche 1st Follow-Up ka output darj karein.
+                  </p>
+                `}
+              </div>
             </div>
 
+            <!-- Associate / Manager Input Form for Current Follow-Up Output -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Lead Stage / Status</label>
@@ -1078,11 +1329,11 @@ Password: ${a.pass}`);
                 </select>
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Client Response / Result (Kya Baat Hui / Kya Result Aaya)</label>
-                <input type="text" id="lres-${ld._key}" oninput="markLeadDirty('${ld._key}')" value="${clientResultVal.replace(/"/g, '&quot;')}" placeholder="e.g. Kal 11 baje visit confirm, 2 Katha me interest" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">${currentRoundLabel} Output / Client Se Kya Baat Hui *</label>
+                <input type="text" id="lres-${ld._key}" oninput="markLeadDirty('${ld._key}')" value="" placeholder="e.g. 1st follow-up me client ne Sunday visit bola hai" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
               </div>
               <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Next Follow-Up Date</label>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Next Follow-Up Date (Optional)</label>
                 <input type="date" id="lfup-${ld._key}" onchange="markLeadDirty('${ld._key}')" value="${nextFollowupVal}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
               </div>
             </div>
@@ -1094,7 +1345,7 @@ Password: ${a.pass}`);
               </div>
               <div class="flex flex-wrap gap-2">
                 ${phoneClean ? `<a href="${callHref}" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-bold shadow-sm">📞 Call</a>` : ""}
-                <button onclick="saveLeadOutcome('${ld._key}')" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm">✅ Save Update</button>
+                <button onclick="saveLeadOutcome('${ld._key}')" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm">✅ Save ${currentRoundLabel} Output</button>
                 ${(currentUser.role === "associate" && isBroadcast) ? `<button onclick="claimAndSaveLead('${ld._key}')" class="px-4 py-2 bg-indigo-700 hover:bg-indigo-600 text-white rounded-xl text-xs font-bold shadow-sm">🔒 Claim Lead To Me</button>` : ""}
                 <a href="https://wa.me/?text=${waLeadMsg}" target="_blank" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white rounded-xl text-xs font-bold shadow-sm">📲 WhatsApp</a>
                 ${currentUser.role === "manager" ? `<button onclick="deleteLead('${ld._key}')" class="px-3.5 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold shadow-sm">🗑️</button>` : ""}
@@ -1119,23 +1370,27 @@ Password: ${a.pass}`);
     }
 
     function exportLeadsCSV() {
-      const rows = [["Lead ID", "Target Associate ID", "Target Associate Name", "Priority", "Client Name", "Phone", "Project", "Budget", "Source", "Stage", "Client Result", "Next Followup", "Visit Date", "Updated By", "Manager Note"]];
+      const rows = [["Lead ID", "Target Associate ID", "Target Associate Name", "Priority", "Client Name", "Phone", "Project", "Budget", "Source", "Stage", "Latest Output", "Follow-Up Count", "Complete Follow-Up History", "Next Followup", "Visit Date", "Updated By", "Manager Note"]];
       Object.values(portalData.leads || {}).forEach(ld => {
         const isBroadcast = (ld.assignedToId || "") === "ALL";
         const isMine = (ld.assignedToId || "").toLowerCase() === (currentUser.id || "").toLowerCase();
         if (currentUser && currentUser.role === "associate" && !isBroadcast && !isMine) return;
+        const hist = Array.isArray(ld.followupHistory) ? ld.followupHistory : [];
+        const histText = hist.map(h => `${h.followupLabel || ""} (${h.date || ""}): [${h.stage || ""}] ${h.result || ""}`).join(" | ");
         rows.push([
           ld.id || "", ld.assignedToId || "", ld.assignedToName || "", ld.priority || "Normal",
           ld.clientName || "", ld.clientPhone || "", ld.project || "",
           ld.budget || "", ld.source || "", ld.stage || "",
-          ld.clientResult || "", ld.nextFollowup || "", ld.visitDate || "", ld.updatedBy || "", ld.managerNote || ""
+          ld.clientResult || "", hist.filter(h => h.type !== "MANAGER_SCHEDULE").length, histText,
+          ld.nextFollowup || "", ld.visitDate || "", ld.updatedBy || "", ld.managerNote || ""
         ]);
       });
-      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("
+");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "Senior_Assoc_Leads_" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.download = "Senior_Assoc_Leads_History_" + new Date().toISOString().slice(0, 10) + ".csv";
       a.click();
     }
 
