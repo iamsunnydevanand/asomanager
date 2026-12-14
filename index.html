@@ -411,20 +411,11 @@
     }
 
     const EXACT_DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const FALLBACK_DB_URLS = [
-      EXACT_DB_URL,
-      localStorage.getItem("mv_custom_db_url"),
-      "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com",
-      "https://sunnydevanand-fe5ed-default-rtdb.europe-west1.firebasedatabase.app",
-      "https://sunnydevanand-fe5ed.firebaseio.com"
-    ].filter(Boolean);
-
     let ACTIVE_DB_URL = EXACT_DB_URL;
     let activeRole = "manager";
     let currentUser = null;
     let managerSubTab = "leads";
     let syncTimer = null;
-    let watchdogTimer = null;
     let isFetching = false;
     let dirtyDrafts = {};
 
@@ -467,10 +458,6 @@
     }
 
     function setSyncStatus(ok, msg) {
-      if (watchdogTimer) {
-        clearTimeout(watchdogTimer);
-        watchdogTimer = null;
-      }
       const badge = document.getElementById("syncBadge");
       const alertBox = document.getElementById("rulesAlert");
       if (ok) {
@@ -510,139 +497,98 @@
       refreshUI(true);
     }
 
-    function readJsonp(url, timeoutMs = 3000) {
+    function fetchViaXHR(url, timeoutMs = 6000) {
       return new Promise((resolve, reject) => {
-        const cbName = "__mv_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
-        const script = document.createElement("script");
-        let done = false;
-        const timer = setTimeout(() => {
-          if (done) return;
-          done = true;
-          cleanup();
-          reject(new Error("JSONP timeout"));
-        }, timeoutMs);
-
-        function cleanup() {
-          clearTimeout(timer);
-          if (script.parentNode) script.parentNode.removeChild(script);
-          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-        }
-
-        window[cbName] = (data) => {
-          if (done) return;
-          done = true;
-          cleanup();
-          resolve(data);
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", url, true);
+        xhr.timeout = timeoutMs;
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState === 4) {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                resolve({ ok: true, status: xhr.status, data: JSON.parse(xhr.responseText) });
+              } catch (e) {
+                reject(new Error("Invalid JSON response"));
+              }
+            } else {
+              resolve({ ok: false, status: xhr.status || 0, data: null });
+            }
+          }
         };
-
-        const sep = url.includes("?") ? "&" : "?";
-        script.src = `${url}${sep}callback=${cbName}&t=${Date.now()}`;
-        script.onerror = () => {
-          if (done) return;
-          done = true;
-          cleanup();
-          reject(new Error("JSONP load error"));
+        xhr.ontimeout = function () {
+          reject(new Error("Request Timeout"));
         };
-        document.body.appendChild(script);
+        xhr.onerror = function () {
+          reject(new Error("Network Error"));
+        };
+        xhr.send();
       });
-    }
-
-    function armWatchdog() {
-      if (watchdogTimer) clearTimeout(watchdogTimer);
-      watchdogTimer = setTimeout(() => {
-        isFetching = false;
-        const badge = document.getElementById("syncBadge");
-        if (badge && badge.textContent.includes("Connecting")) {
-          setSyncStatus(
-            false,
-            `Connection timed out for <code>${ACTIVE_DB_URL}</code>.<br/>1) Firebase Console → <b>Realtime Database → Rules</b> me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish karein.<br/>2) Ya niche exact Database URL paste karke <b>Connect URL</b> dabayein.`
-          );
-        }
-      }, 4500);
     }
 
     async function fetchViaREST() {
       if (isFetching) return false;
       isFetching = true;
-      armWatchdog();
 
-      const urlsToTry = Array.from(
-        new Set([normalizeBaseDbUrl(ACTIVE_DB_URL), ...FALLBACK_DB_URLS].map(normalizeBaseDbUrl).filter(Boolean))
-      );
-      let lastStatus = 0;
-      let lastReason = "";
+      const baseUrl = normalizeBaseDbUrl(ACTIVE_DB_URL || EXACT_DB_URL);
+      const reqUrl = `${baseUrl}/.json?t=${Date.now()}`;
 
       try {
-        for (const baseUrl of urlsToTry) {
-          try {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 3000);
-            const res = await fetch(`${baseUrl}/.json?t=${Date.now()}`, {
-              cache: "no-store",
-              signal: controller.signal
-            });
-            clearTimeout(timeoutId);
-            lastStatus = res.status;
-
-            if (res.ok) {
-              ACTIVE_DB_URL = baseUrl;
-              localStorage.setItem("mv_custom_db_url", baseUrl);
-              const data = await res.json();
-              setSyncStatus(true);
-              if (data === null) {
-                try {
-                  await fetch(`${baseUrl}/.json`, {
-                    method: "PUT",
-                    cache: "no-store",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                      samConfig: portalData.config,
-                      associates: portalData.associates,
-                      samLeads: {}
-                    })
-                  });
-                } catch (seedErr) {}
-                applyIncomingData({ samConfig: portalData.config, associates: portalData.associates, samLeads: {} });
-              } else {
-                applyIncomingData(data);
-              }
-              return true;
-            }
-
-            if (res.status === 401 || res.status === 403) {
-              ACTIVE_DB_URL = baseUrl;
-              localStorage.setItem("mv_custom_db_url", baseUrl);
-              setSyncStatus(
-                false,
-                `Permission Denied (HTTP ${res.status}) on <code>${baseUrl}</code> — Firebase Console → <b>Realtime Database → Rules</b> me <code>{ "rules": { ".read": true, ".write": true } }</code> likh kar <b>Publish</b> dabayein.`
-              );
-              return false;
-            }
-          } catch (err) {
-            lastReason = err && err.name === "AbortError" ? "Timeout" : (err && err.message ? err.message : "Network error");
+        let result = null;
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5000);
+          const res = await fetch(reqUrl, { cache: "no-store", signal: controller.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            result = { ok: true, status: res.status, data: await res.json() };
+          } else {
+            result = { ok: false, status: res.status, data: null };
           }
-
-          try {
-            const jData = await readJsonp(`${baseUrl}/.json`, 3000);
-            if (jData !== undefined) {
-              ACTIVE_DB_URL = baseUrl;
-              localStorage.setItem("mv_custom_db_url", baseUrl);
-              setSyncStatus(true);
-              if (jData === null) {
-                applyIncomingData({ samConfig: portalData.config, associates: portalData.associates, samLeads: {} });
-              } else {
-                applyIncomingData(jData);
-              }
-              return true;
-            }
-          } catch (jErr) {
-            lastReason = `${lastReason || "Fetch"} + JSONP fail`;
-          }
+        } catch (fetchErr) {
+          result = await fetchViaXHR(reqUrl, 5000);
         }
 
+        if (result && result.ok) {
+          ACTIVE_DB_URL = baseUrl;
+          localStorage.setItem("mv_custom_db_url", baseUrl);
+          setSyncStatus(true);
+          if (result.data === null) {
+            try {
+              await fetch(`${baseUrl}/.json`, {
+                method: "PUT",
+                cache: "no-store",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  samConfig: portalData.config,
+                  associates: portalData.associates,
+                  samLeads: {}
+                })
+              });
+            } catch (seedErr) {}
+            applyIncomingData({ samConfig: portalData.config, associates: portalData.associates, samLeads: {} });
+          } else {
+            applyIncomingData(result.data);
+          }
+          return true;
+        }
+
+        const st = result ? result.status : 0;
+        if (st === 401 || st === 403) {
+          setSyncStatus(
+            false,
+            `Permission Denied (HTTP ${st}) on <code>${baseUrl}</code> — Firebase Console → <b>Realtime Database → Rules</b> me <code>{ "rules": { ".read": true, ".write": true } }</code> likh kar <b>Publish</b> dabayein.`
+          );
+        } else {
+          setSyncStatus(
+            false,
+            `Sync failed (HTTP ${st || "Network Error"}) on <code>${baseUrl}</code>. Internet connection ya Firebase URL check karke <b>Connect URL</b> dabayein.`
+          );
+        }
+        return false;
+      } catch (err) {
         setSyncStatus(
           false,
-          `Sync failed (${lastStatus || lastReason || "Error"}) on <code>${urlsToTry.join(" , ")}</code>.<br/>Firebase Console → <b>Build → Realtime Database → Data</b> ke upar dikhne wala exact URL neeche paste karke <b>Connect URL</b> dabayein.`
+          `Connection failed (${err && err.message ? err.message : "Network Error"}) on <code>${baseUrl}</code>. Internet/VPN/Ad-blocker check karke <b>Sync Now</b> dabayein.`
         );
         return false;
       } finally {
@@ -651,7 +597,7 @@
     }
 
     async function writePathREST(path, payload, method = "PUT") {
-      const baseUrl = normalizeBaseDbUrl(ACTIVE_DB_URL);
+      const baseUrl = normalizeBaseDbUrl(ACTIVE_DB_URL || EXACT_DB_URL);
       const cleanPath = path ? `/${path.replace(/^\/+/, "")}` : "";
       const targetUrl = `${baseUrl}${cleanPath}.json`;
       try {
@@ -669,21 +615,9 @@
         await fetchViaREST();
         return true;
       } catch (err) {
-        try {
-          await fetch(targetUrl, {
-            method: method,
-            mode: "no-cors",
-            cache: "no-store",
-            headers: { "Content-Type": "text/plain;charset=UTF-8" },
-            body: method === "DELETE" ? undefined : JSON.stringify(payload)
-          });
-          setTimeout(fetchViaREST, 800);
-          return true;
-        } catch (e2) {
-          alert("Firebase se connect nahi ho pa raha. DB URL aur internet/rules check karein.");
-          setSyncStatus(false);
-          return false;
-        }
+        alert("Firebase par save nahi ho pa raha. Internet connection aur Firebase Rules check karein.");
+        setSyncStatus(false);
+        return false;
       }
     }
 
@@ -1380,8 +1314,7 @@ Password: ${a.pass}`);
           ld.nextFollowup || "", ld.visitDate || "", ld.updatedBy || "", ld.managerNote || ""
         ]);
       });
-      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("
-");
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
