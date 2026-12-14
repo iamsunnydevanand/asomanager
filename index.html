@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senior Associate Manager & Associate Lead Desk — Helping Human Infratech Pvt. Ltd.</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #ecfdf5 0%, #f8fafc 45%, #eef2ff 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+    }
+    .role-pill-active {
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 8px 20px -4px rgba(5, 150, 105, 0.35);
+      transform: translateY(-1px);
+    }
+    .subtab-active {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+    }
+    .logo-frame {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(16, 185, 129, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-20 selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-xl sticky top-0 z-40 border-b border-emerald-800/60">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="logo-frame w-12 h-12 sm:w-14 sm:h-14 rounded-2xl p-1.5 flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="./logo.png"
+            alt="Helping Human Infratech Logo"
+            class="w-full h-full object-contain"
+            onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Logo.png';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='./LOGO.PNG';}else if(this.dataset.s==='2'){this.dataset.s='3';this.src='logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+          />
+          <span style="display:none" class="w-full h-full items-center justify-center font-extrabold text-lg text-emerald-900 tracking-tighter">HH</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight text-white">
+              Helping Human Infratech Pvt. Ltd.
+            </h1>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+              Magadh Vatika • Lead Desk
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-emerald-200/90 mt-0.5 font-medium">
+            Senior Associate Manager & Associate Coordination Portal • Ashiyana Branch, Patna
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span id="syncBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm flex items-center gap-1.5">
+          ⏳ Connecting...
+        </span>
+        <button onclick="manualSync()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 active:scale-95 border border-white/25 transition flex items-center gap-1">
+          <span>🔄</span><span class="hidden sm:inline">Sync Now</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sync / Rules Banner -->
+  <div id="rulesAlert" class="hidden max-w-6xl mx-auto mt-4 px-4">
+    <div class="bg-red-50 border border-red-200 border-l-4 border-l-red-600 text-red-900 p-4 rounded-2xl shadow-sm text-xs sm:text-sm space-y-2.5">
+      <p class="font-bold">🔒 Firebase Database URL / Rules Check:</p>
+      <p id="rulesAlertText">Realtime Database Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish karein ya exact DB URL paste karein:</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <input type="text" id="customDbUrlInput" placeholder="https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 min-w-[240px] px-3 py-2 rounded-xl border border-red-300 bg-white text-xs font-mono text-slate-800" />
+        <button onclick="saveCustomDbUrl()" class="px-4 py-2 bg-red-700 hover:bg-red-800 text-white rounded-xl text-xs font-bold shadow-sm">Connect URL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- Panel Switcher: Senior Associate Manager (Admin) vs Associate -->
+    <div id="roleTabsBar" class="max-w-xl mx-auto grid grid-cols-2 gap-3 mb-6">
+      <button id="tab-manager" onclick="switchRole('manager')" class="role-btn role-pill-active py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm border bg-white transition-all flex items-center justify-center gap-2">
+        <span>🛡️</span><span>Senior Assoc. Manager</span>
+      </button>
+      <button id="tab-associate" onclick="switchRole('associate')" class="role-btn py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+        <span>👤</span><span>Associate Panel</span>
+      </button>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <section id="loginCard" class="max-w-md mx-auto glass-card rounded-3xl shadow-2xl shadow-slate-300/60 border border-slate-200/90 overflow-hidden">
+      <div class="w-full h-44 sm:h-48 bg-white border-b border-slate-100 flex items-center justify-center p-4 overflow-hidden">
+        <img
+          src="./logo.png"
+          alt="Helping Human Infratech Pvt. Ltd."
+          class="w-full h-full object-contain"
+          onerror="if(!this.dataset.s){this.dataset.s='1';this.src='./Logo.png';}else if(this.dataset.s==='1'){this.dataset.s='2';this.src='./LOGO.PNG';}else if(this.dataset.s==='2'){this.dataset.s='3';this.src='logo.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+        />
+        <span style="display:none" class="w-full h-full items-center justify-center font-extrabold text-3xl text-emerald-900">HH</span>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="p-6 sm:p-7 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username / ID</label>
+          <input type="text" id="loginUser" required placeholder="e.g. sam01 or amit01" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm bg-slate-50/80 focus:bg-white transition font-medium" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password</label>
+          <div class="relative">
+            <input type="password" id="loginPass" required placeholder="Enter your password" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm bg-slate-50/80 focus:bg-white pr-11 transition font-medium" />
+            <button type="button" onclick="togglePass()" class="absolute right-3.5 top-3 text-slate-500 hover:text-slate-800 text-sm">👁️</button>
+          </div>
+        </div>
+        <p id="loginError" class="text-xs text-red-600 font-semibold bg-red-50 p-3 rounded-xl border border-red-200 hidden"></p>
+        <button type="submit" id="loginBtn" class="w-full bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 active:scale-[0.99] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-900/20 transition text-sm">
+          Login to Senior Associate Manager Panel
+        </button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboardSection" class="hidden space-y-6">
+
+      <!-- Session Header -->
+      <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-md border border-slate-200/90 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="logo-frame w-12 h-12 rounded-2xl p-1.5 hidden sm:flex items-center justify-center shrink-0">
+            <img src="./logo.png" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'" />
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="roleBadge" class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-900 uppercase tracking-wider">ROLE</span>
+              <span id="sessionUserTag" class="text-xs font-mono font-semibold text-slate-500"></span>
+            </div>
+            <h2 id="welcomeHeading" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Welcome</h2>
+            <p id="subHeading" class="text-xs text-slate-500">Senior Associate Lead Allocation & Client Response Coordination</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportLeadsCSV()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white shadow-sm transition flex items-center gap-1.5">
+            <span>📥</span><span>Export Leads CSV</span>
+          </button>
+          <button onclick="logout()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 transition">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI COUNTERS -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Leads</p>
+          <p id="kpiTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">New / Calling</p>
+          <p id="kpiCalling" class="text-2xl font-extrabold text-amber-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-purple-200/80 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-purple-600">Follow-Up</p>
+          <p id="kpiFollowup" class="text-2xl font-extrabold text-purple-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blue-200/80 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Site Visit Done</p>
+          <p id="kpiVisit" class="text-2xl font-extrabold text-blue-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200/80 shadow-sm col-span-2 sm:col-span-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Booked / Closed</p>
+          <p id="kpiBooked" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- SENIOR ASSOCIATE MANAGER SUB-TABS -->
+      <div id="managerSubNav" class="hidden grid grid-cols-2 gap-2.5">
+        <button id="subbtn-leads" onclick="switchManagerTab('leads')" class="subtab-active py-3 px-4 rounded-2xl text-xs font-bold border transition">
+          1. Give Lead & Monitor Associate Outcomes
+        </button>
+        <button id="subbtn-associates" onclick="switchManagerTab('associates')" class="py-3 px-4 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          2. Manage Associates & Manager Login
+        </button>
+      </div>
+
+      <!-- SENIOR ASSOCIATE MANAGER: GIVE NEW LEAD FORM (INSTANTLY SYNCED TO ASSIGNED ASSOCIATE) -->
+      <div id="managerGiveLeadPanel" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold">📤</span>
+            Give New Lead to Associate (Live Sync)
+          </h3>
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+            Save karte hi Associate ke panel me lead turant show hogi
+          </span>
+        </div>
+
+        <form onsubmit="giveNewLead(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Assign To Associate *</label>
+            <select id="lAssignAssoc" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Client Name *</label>
+            <input type="text" id="lClientName" required placeholder="e.g. Rajesh Kumar" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Client Phone *</label>
+            <input type="tel" id="lClientPhone" required placeholder="10-digit mobile" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Project *</label>
+            <select id="lProject" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+              <option value="Magadh Vatika - Ashiyana Digha">Magadh Vatika - Ashiyana Digha</option>
+              <option value="Magadh Vatika Phase 2">Magadh Vatika Phase 2</option>
+              <option value="Sonpur Project">Sonpur Project</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Plot Size / Budget</label>
+            <input type="text" id="lBudget" placeholder="e.g. 2 Katha / ₹18 Lakh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Lead Source</label>
+            <select id="lSource" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+              <option value="Walk-in / Office">Walk-in / Office</option>
+              <option value="Facebook / Meta Ad">Facebook / Meta Ad</option>
+              <option value="WhatsApp / Call">WhatsApp / Call</option>
+              <option value="Reference">Reference</option>
+              <option value="Field / Site">Field / Site</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Next Follow-Up Date</label>
+            <input type="date" id="lFollowupDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Manager Instruction / Note</label>
+            <input type="text" id="lManagerNote" placeholder="e.g. Call today & pitch Phase 2 visit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-4 flex justify-end pt-1">
+            <button type="submit" id="giveLeadBtn" class="bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 text-white font-bold px-7 py-3 rounded-xl text-sm shadow-md transition">
+              📤 Send Lead to Associate
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- SENIOR ASSOCIATE MANAGER: MANAGE ASSOCIATES & MANAGER LOGIN -->
+      <div id="managerAssociatesPanel" class="hidden space-y-5">
+        <!-- Manager Credentials -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-3">
+          <h3 class="text-base font-extrabold text-slate-900">🔐 Senior Associate Manager Login Credentials</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Manager Username</label>
+              <input type="text" id="cfgMgrUser" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Manager Password</label>
+              <input type="text" id="cfgMgrPass" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
+            <button onclick="saveManagerCreds()" class="py-2.5 px-4 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm">
+              Save Manager Login
+            </button>
+          </div>
+        </div>
+
+        <!-- Add & Edit Associates -->
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">👥 Team Associates (Create / Edit / Delete)</h3>
+          <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Associate Name *</label>
+              <input type="text" id="newAssocName" required placeholder="e.g. Amit Kumar" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Username / ID *</label>
+              <input type="text" id="newAssocId" required placeholder="e.g. amit01" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Password *</label>
+              <input type="text" id="newAssocPass" required placeholder="e.g. 1234" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">WhatsApp No.</label>
+              <input type="tel" id="newAssocPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            </div>
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm">
+              + Add Associate
+            </button>
+          </form>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                  <th class="p-3">Name</th>
+                  <th class="p-3">Username / ID</th>
+                  <th class="p-3">Password</th>
+                  <th class="p-3">WhatsApp</th>
+                  <th class="p-3">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="associatesTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LEADS & CLIENT RESPONSE BOARD (For Senior Associate Manager & Associate) -->
+      <div id="leadsBoardPanel" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 id="leadsBoardTitle" class="text-base sm:text-lg font-extrabold text-slate-900">📋 Assigned Leads & Client Outcome Tracker</h3>
+            <p id="leadsCountLabel" class="text-xs font-bold text-emerald-700 mt-0.5">0 Lead(s)</p>
+          </div>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Filter by Associate</label>
+            <select id="filterAssoc" onchange="renderLeads(false)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+              <option value="">All Associates</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Filter by Client Response / Stage</label>
+            <select id="filterStage" onchange="renderLeads(false)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+              <option value="">All Stages</option>
+              <option value="New Lead">New Lead</option>
+              <option value="Called / Contacted">Called / Contacted</option>
+              <option value="Follow-Up Scheduled">Follow-Up Scheduled</option>
+              <option value="Site Visit Scheduled">Site Visit Scheduled</option>
+              <option value="Site Visit Completed">Site Visit Completed</option>
+              <option value="Token / Booking Done">Token / Booking Done</option>
+              <option value="Not Interested / Closed">Not Interested / Closed</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Search Client / Phone</label>
+            <input type="text" id="filterSearch" oninput="renderLeads(false)" placeholder="Client name or phone..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+          </div>
+          <div class="flex items-end">
+            <button onclick="clearLeadFilters()" class="w-full py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <!-- Lead Cards Container -->
+        <div id="leadsCardsContainer" class="space-y-4"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 pt-4 pb-8 text-center">
+    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm text-xs text-slate-600">
+      <img src="./logo.png" alt="" class="w-4 h-4 object-contain" onerror="this.style.display='none'" />
+      <span>Made by <b class="text-slate-800">Sunny Dev Anand</b> • Helping Human Infratech Pvt. Ltd.</span>
+    </div>
+  </footer>
+
+  <script>
+    const CANDIDATE_URLS = [
+      localStorage.getItem("mv_custom_db_url"),
+      "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com",
+      "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app",
+      "https://sunnydevanand-fe5ed-default-rtdb.europe-west1.firebasedatabase.app",
+      "https://sunnydevanand-fe5ed.firebaseio.com"
+    ].filter(Boolean);
+
+    let ACTIVE_DB_URL = CANDIDATE_URLS[0];
+    let activeRole = "manager";
+    let currentUser = null;
+    let managerSubTab = "leads";
+    let syncTimer = null;
+    let isFetching = false;
+    let dirtyDrafts = {};
+
+    let portalData = {
+      config: {
+        mgrUser: "sam01",
+        mgrPass: "999"
+      },
+      associates: {
+        "amit01": { id: "amit01", name: "Amit Kumar", pass: "1234", phone: "" },
+        "rahul123": { id: "rahul123", name: "Rahul", pass: "1234", phone: "" }
+      },
+      leads: {}
+    };
+
+    const STAGES = [
+      "New Lead",
+      "Called / Contacted",
+      "Follow-Up Scheduled",
+      "Site Visit Scheduled",
+      "Site Visit Completed",
+      "Token / Booking Done",
+      "Not Interested / Closed"
+    ];
+
+    function setSyncStatus(ok, msg) {
+      const badge = document.getElementById("syncBadge");
+      const alertBox = document.getElementById("rulesAlert");
+      if (ok) {
+        badge.textContent = "☁️ Live Sync";
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-white shadow-sm flex items-center gap-1.5";
+        alertBox.classList.add("hidden");
+      } else {
+        badge.textContent = "🔒 Sync Error";
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-600 text-white shadow-sm flex items-center gap-1.5";
+        alertBox.classList.remove("hidden");
+        if (msg) document.getElementById("rulesAlertText").innerHTML = msg;
+      }
+    }
+
+    function saveCustomDbUrl() {
+      const val = document.getElementById("customDbUrlInput").value.trim().replace(/\/+$/, "");
+      if (!val.startsWith("https://")) return alert("Valid https:// Firebase Realtime Database URL paste karein.");
+      localStorage.setItem("mv_custom_db_url", val);
+      ACTIVE_DB_URL = val;
+      manualSync();
+    }
+
+    function applyIncomingData(val) {
+      if (val && typeof val === "object") {
+        if (val.samConfig) {
+          portalData.config = Object.assign({ mgrUser: "sam01", mgrPass: "999" }, val.samConfig);
+        }
+        if (val.associates) {
+          portalData.associates = val.associates;
+        }
+        portalData.leads = val.samLeads || {};
+      }
+      populateAssociateDropdowns();
+      refreshUI(true);
+    }
+
+    async function fetchViaREST() {
+      if (isFetching) return true;
+      isFetching = true;
+      try {
+        const urlsToTry = [ACTIVE_DB_URL, ...CANDIDATE_URLS.filter(u => u !== ACTIVE_DB_URL)];
+        let lastStatus = 0;
+
+        for (const baseUrl of urlsToTry) {
+          try {
+            const res = await fetch(`${baseUrl}/.json?t=${Date.now()}`, { cache: "no-store" });
+            lastStatus = res.status;
+            if (res.ok) {
+              ACTIVE_DB_URL = baseUrl;
+              localStorage.setItem("mv_custom_db_url", baseUrl);
+              const data = await res.json();
+              setSyncStatus(true);
+              if (data === null) {
+                await writePathREST("", { samConfig: portalData.config, associates: portalData.associates, samLeads: {} }, "PATCH");
+              } else {
+                applyIncomingData(data);
+              }
+              return true;
+            }
+            if (res.status === 401 || res.status === 403) {
+              ACTIVE_DB_URL = baseUrl;
+              setSyncStatus(false, `Permission Denied (HTTP ${res.status}) on <code>${baseUrl}</code> — Firebase Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish karein.`);
+              return false;
+            }
+          } catch (err) {}
+        }
+
+        setSyncStatus(false, `HTTP ${lastStatus || "404"}: Firebase Console → <b>Build → Realtime Database → Data</b> me jaakar exact <code>https://...</code> URL neeche paste karke <b>Connect URL</b> dabayein.`);
+        return false;
+      } finally {
+        isFetching = false;
+      }
+    }
+
+    async function writePathREST(path, payload, method = "PUT") {
+      const cleanPath = path ? `/${path.replace(/^\/+/, "")}` : "";
+      const res = await fetch(`${ACTIVE_DB_URL}${cleanPath}.json`, {
+        method: method,
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: method === "DELETE" ? undefined : JSON.stringify(payload)
+      });
+      if (!res.ok) {
+        alert(`Save failed (HTTP ${res.status})! Firebase Rules me ".write": true check karein.`);
+        setSyncStatus(false);
+        return false;
+      }
+      await fetchViaREST();
+      return true;
+    }
+
+    function initSync() {
+      fetchViaREST();
+      if (syncTimer) clearInterval(syncTimer);
+      syncTimer = setInterval(fetchViaREST, 5000);
+    }
+
+    function manualSync() {
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = "⏳ Syncing...";
+      badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm";
+      fetchViaREST();
+    }
+
+    function switchRole(role) {
+      activeRole = role;
+      document.querySelectorAll(".role-btn").forEach(btn => {
+        btn.classList.remove("role-pill-active");
+        btn.classList.add("text-slate-700", "border-slate-200", "bg-white");
+      });
+      const activeBtn = document.getElementById("tab-" + role);
+      activeBtn.classList.add("role-pill-active");
+      activeBtn.classList.remove("text-slate-700", "border-slate-200", "bg-white");
+
+      const loginBtn = document.getElementById("loginBtn");
+      const userInp = document.getElementById("loginUser");
+      document.getElementById("loginError").classList.add("hidden");
+
+      if (role === "manager") {
+        userInp.placeholder = "e.g. sam01";
+        loginBtn.textContent = "Login to Senior Associate Manager Panel";
+      } else {
+        userInp.placeholder = "e.g. amit01";
+        loginBtn.textContent = "Login to Associate Panel";
+      }
+    }
+
+    function togglePass() {
+      const inp = document.getElementById("loginPass");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const rawUser = document.getElementById("loginUser").value.trim();
+      const pass = document.getElementById("loginPass").value.trim();
+      const err = document.getElementById("loginError");
+      err.classList.add("hidden");
+
+      if (activeRole === "manager") {
+        const expUser = (portalData.config.mgrUser || "sam01").toLowerCase();
+        if (rawUser.toLowerCase() === expUser && pass === String(portalData.config.mgrPass)) {
+          currentUser = { role: "manager", id: portalData.config.mgrUser, name: "Senior Associate Manager" };
+        } else {
+          err.textContent = "Galat Manager Username ya Password!";
+          err.classList.remove("hidden");
+          return;
+        }
+      } else {
+        const matchedKey = Object.keys(portalData.associates || {}).find(
+          k => k.toLowerCase() === rawUser.toLowerCase() || (portalData.associates[k].id || "").toLowerCase() === rawUser.toLowerCase()
+        );
+        const assoc = matchedKey ? portalData.associates[matchedKey] : null;
+        if (assoc && String(assoc.pass) === pass) {
+          currentUser = { role: "associate", id: assoc.id || matchedKey, name: assoc.name };
+        } else {
+          err.textContent = "Galat Associate Username ya Password!";
+          err.classList.remove("hidden");
+          return;
+        }
+      }
+
+      dirtyDrafts = {};
+      document.getElementById("loginCard").classList.add("hidden");
+      document.getElementById("roleTabsBar").classList.add("hidden");
+      document.getElementById("dashboardSection").classList.remove("hidden");
+      refreshUI(false);
+    }
+
+    function logout() {
+      currentUser = null;
+      dirtyDrafts = {};
+      document.getElementById("loginPass").value = "";
+      document.getElementById("dashboardSection").classList.add("hidden");
+      document.getElementById("loginCard").classList.remove("hidden");
+      document.getElementById("roleTabsBar").classList.remove("hidden");
+    }
+
+    function switchManagerTab(tab) {
+      managerSubTab = tab;
+      ["leads", "associates"].forEach(t => {
+        const btn = document.getElementById("subbtn-" + t);
+        if (t === tab) {
+          btn.className = "subtab-active py-3 px-4 rounded-2xl text-xs font-bold border transition";
+        } else {
+          btn.className = "py-3 px-4 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition";
+        }
+      });
+      refreshUI(false);
+    }
+
+    function refreshUI(isFromPoll = false) {
+      if (!currentUser) return;
+      const isMgr = currentUser.role === "manager";
+      document.getElementById("roleBadge").textContent = isMgr ? "SENIOR ASSOC. MANAGER" : "ASSOCIATE";
+      document.getElementById("sessionUserTag").textContent = `@${currentUser.id}`;
+      document.getElementById("welcomeHeading").textContent =
+        isMgr ? "🛡️ Senior Associate Manager Admin Panel" : "👤 Associate Lead Workspace — " + currentUser.name;
+      document.getElementById("subHeading").textContent =
+        isMgr
+          ? "Lead Allocation, Team Assignment & Live Client Outcome Tracking"
+          : "Apni Assigned Leads Par Kaam Karein Aur Client Ka Result / Response Update Karein";
+
+      document.getElementById("managerSubNav").classList.toggle("hidden", !isMgr);
+      document.getElementById("filterAssoc").parentElement.classList.toggle("hidden", !isMgr);
+
+      if (isMgr) {
+        document.getElementById("managerGiveLeadPanel").classList.toggle("hidden", managerSubTab !== "leads");
+        document.getElementById("leadsBoardPanel").classList.toggle("hidden", managerSubTab !== "leads");
+        document.getElementById("managerAssociatesPanel").classList.toggle("hidden", managerSubTab !== "associates");
+        document.getElementById("leadsBoardTitle").textContent = "📋 All Assigned Leads & Associate Client Outcomes";
+
+        if (!isFromPoll) {
+          document.getElementById("cfgMgrUser").value = portalData.config.mgrUser || "sam01";
+          document.getElementById("cfgMgrPass").value = portalData.config.mgrPass || "999";
+          renderAssociates();
+        }
+      } else {
+        document.getElementById("managerGiveLeadPanel").classList.add("hidden");
+        document.getElementById("managerAssociatesPanel").classList.add("hidden");
+        document.getElementById("leadsBoardPanel").classList.remove("hidden");
+        document.getElementById("leadsBoardTitle").textContent = "📋 My Assigned Leads — Client Response & Result Update";
+      }
+
+      renderLeads(isFromPoll);
+    }
+
+    function populateAssociateDropdowns() {
+      const assignSel = document.getElementById("lAssignAssoc");
+      const filterSel = document.getElementById("filterAssoc");
+      const curAssign = assignSel.value;
+      const curFilter = filterSel.value;
+
+      assignSel.innerHTML = "";
+      filterSel.innerHTML = `<option value="">All Associates</option>`;
+
+      Object.entries(portalData.associates || {}).forEach(([key, a]) => {
+        const uid = a.id || key;
+        const label = `${a.name} (${uid})`;
+        assignSel.innerHTML += `<option value="${uid}">${label}</option>`;
+        filterSel.innerHTML += `<option value="${uid}">${label}</option>`;
+      });
+
+      if (curAssign) assignSel.value = curAssign;
+      filterSel.value = curFilter;
+    }
+
+    async function saveManagerCreds() {
+      const u = document.getElementById("cfgMgrUser").value.trim();
+      const p = document.getElementById("cfgMgrPass").value.trim();
+      if (!u || !p) return alert("Username aur Password dono zaroori hain!");
+      const ok = await writePathREST("samConfig", { mgrUser: u, mgrPass: p }, "PATCH");
+      if (ok) alert("✅ Senior Associate Manager credentials updated!");
+    }
+
+    async function addAssociate(e) {
+      e.preventDefault();
+      const id = document.getElementById("newAssocId").value.trim();
+      const name = document.getElementById("newAssocName").value.trim();
+      const pass = document.getElementById("newAssocPass").value.trim();
+      const phone = document.getElementById("newAssocPhone").value.trim();
+
+      const ok = await writePathREST(`associates/${encodeURIComponent(id)}`, { id, name, pass, phone }, "PUT");
+      if (ok) e.target.reset();
+    }
+
+    async function updateAssociateRow(key) {
+      const name = document.getElementById("aname-" + key).value.trim();
+      const uid = document.getElementById("auid-" + key).value.trim();
+      const pass = document.getElementById("apass-" + key).value.trim();
+      const phone = document.getElementById("aphone-" + key).value.trim();
+      if (!name || !uid || !pass) return alert("Name, Username aur Password khali nahi chhod sakte!");
+
+      if (uid !== key) {
+        await writePathREST(`associates/${encodeURIComponent(key)}`, null, "DELETE");
+      }
+      const ok = await writePathREST(`associates/${encodeURIComponent(uid)}`, { id: uid, name, pass, phone }, "PUT");
+      if (ok) alert("✅ Associate credentials updated!");
+    }
+
+    async function removeAssociate(key) {
+      if (confirm("Associate " + key + " ko delete karein?")) {
+        await writePathREST(`associates/${encodeURIComponent(key)}`, null, "DELETE");
+      }
+    }
+
+    function renderAssociates() {
+      const tbody = document.getElementById("associatesTableBody");
+      tbody.innerHTML = "";
+      Object.entries(portalData.associates || {}).forEach(([key, a]) => {
+        const uid = a.id || key;
+        const msg = encodeURIComponent(`Helping Human Infratech - Associate Lead Panel\nLink: ${window.location.href}\nUsername: ${uid}\nPassword: ${a.pass}`);
+        const waUrl = a.phone ? `https://wa.me/${a.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5"><input type="text" id="aname-${key}" value="${(a.name || "").replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
+            <td class="p-2.5"><input type="text" id="auid-${key}" value="${uid.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-bold" /></td>
+            <td class="p-2.5"><input type="text" id="apass-${key}" value="${String(a.pass || "").replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" /></td>
+            <td class="p-2.5"><input type="text" id="aphone-${key}" value="${String(a.phone || "").replace(/"/g, '&quot;')}" placeholder="9198..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
+            <td class="p-2.5 flex flex-wrap gap-1.5">
+              <button onclick="updateAssociateRow('${key}')" class="px-2.5 py-1.5 bg-emerald-800 text-white rounded-lg text-xs font-bold">💾 Save</button>
+              <a href="${waUrl}" target="_blank" class="px-2.5 py-1.5 bg-green-600 text-white rounded-lg text-xs font-bold">📲 WhatsApp</a>
+              <button onclick="removeAssociate('${key}')" class="px-2.5 py-1.5 bg-red-100 text-red-700 rounded-lg text-xs font-bold">Delete</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    async function giveNewLead(e) {
+      e.preventDefault();
+      const btn = document.getElementById("giveLeadBtn");
+      btn.disabled = true;
+      btn.textContent = "Assigning Lead...";
+
+      const assocId = document.getElementById("lAssignAssoc").value;
+      const assocObj = (portalData.associates || {})[assocId] ||
+        Object.values(portalData.associates || {}).find(a => (a.id || "") === assocId) || {};
+
+      const id = "LD" + Date.now() + "_" + Math.floor(100 + Math.random() * 900);
+      const leadObj = {
+        id: id,
+        assignedToId: assocId,
+        assignedToName: assocObj.name || assocId,
+        assignedBy: currentUser.name,
+        clientName: document.getElementById("lClientName").value.trim(),
+        clientPhone: document.getElementById("lClientPhone").value.trim(),
+        project: document.getElementById("lProject").value,
+        budget: document.getElementById("lBudget").value.trim(),
+        source: document.getElementById("lSource").value,
+        nextFollowup: document.getElementById("lFollowupDate").value,
+        managerNote: document.getElementById("lManagerNote").value.trim(),
+        stage: "New Lead",
+        clientResult: "",
+        visitDate: "",
+        updatedAt: new Date().toISOString(),
+        createdAt: new Date().toISOString()
+      };
+
+      const ok = await writePathREST(`samLeads/${id}`, leadObj, "PUT");
+      btn.disabled = false;
+      btn.textContent = "📤 Send Lead to Associate";
+
+      if (ok) {
+        e.target.reset();
+        alert(`✅ Lead assigned to ${leadObj.assignedToName} (${assocId})!`);
+      }
+    }
+
+    function markLeadDirty(leadId) {
+      const stgEl = document.getElementById("lstg-" + leadId);
+      const resEl = document.getElementById("lres-" + leadId);
+      const fupEl = document.getElementById("lfup-" + leadId);
+      const vdtEl = document.getElementById("lvdt-" + leadId);
+      if (!stgEl || !resEl) return;
+
+      dirtyDrafts[leadId] = {
+        stage: stgEl.value,
+        clientResult: resEl.value,
+        nextFollowup: fupEl ? fupEl.value : "",
+        visitDate: vdtEl ? vdtEl.value : ""
+      };
+      const b = document.getElementById("ldirty-" + leadId);
+      if (b) b.classList.remove("hidden");
+    }
+
+    async function saveLeadOutcome(leadId) {
+      const stgEl = document.getElementById("lstg-" + leadId);
+      const resEl = document.getElementById("lres-" + leadId);
+      const fupEl = document.getElementById("lfup-" + leadId);
+      const vdtEl = document.getElementById("lvdt-" + leadId);
+
+      delete dirtyDrafts[leadId];
+
+      const patch = {
+        stage: stgEl ? stgEl.value : "New Lead",
+        clientResult: resEl ? resEl.value.trim() : "",
+        nextFollowup: fupEl ? fupEl.value : "",
+        visitDate: vdtEl ? vdtEl.value : "",
+        updatedAt: new Date().toISOString()
+      };
+
+      const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
+      if (ok) alert("✅ Client outcome & status updated!");
+    }
+
+    async function deleteLead(leadId) {
+      if (confirm("Is lead ko permanently delete karein?")) {
+        delete dirtyDrafts[leadId];
+        await writePathREST(`samLeads/${leadId}`, null, "DELETE");
+      }
+    }
+
+    function clearLeadFilters() {
+      document.getElementById("filterAssoc").value = "";
+      document.getElementById("filterStage").value = "";
+      document.getElementById("filterSearch").value = "";
+      renderLeads(false);
+    }
+
+    function renderLeads(isFromPoll = false) {
+      if (isFromPoll && document.activeElement && document.activeElement.closest("#leadsCardsContainer")) {
+        return;
+      }
+
+      const container = document.getElementById("leadsCardsContainer");
+      const assocFilter = document.getElementById("filterAssoc").value;
+      const stageFilter = document.getElementById("filterStage").value;
+      const searchQ = (document.getElementById("filterSearch").value || "").trim().toLowerCase();
+
+      const entries = Object.entries(portalData.leads || {}).map(([key, val]) => ({ ...val, _key: key }));
+      entries.sort((a, b) => (b.updatedAt || b.createdAt || b._key || "").localeCompare(a.updatedAt || a.createdAt || a._key || ""));
+
+      let total = 0, calling = 0, followup = 0, visitDone = 0, booked = 0, shown = 0;
+      let html = "";
+
+      entries.forEach(ld => {
+        if (currentUser.role === "associate" && (ld.assignedToId || "").toLowerCase() !== (currentUser.id || "").toLowerCase()) return;
+
+        const draft = dirtyDrafts[ld._key];
+        const stage = draft ? draft.stage : (ld.stage || "New Lead");
+
+        total++;
+        if (stage === "New Lead" || stage === "Called / Contacted") calling++;
+        else if (stage === "Follow-Up Scheduled") followup++;
+        else if (stage === "Site Visit Scheduled" || stage === "Site Visit Completed") visitDone++;
+        else if (stage === "Token / Booking Done") booked++;
+
+        if (currentUser.role === "manager" && assocFilter && (ld.assignedToId || "") !== assocFilter) return;
+        if (stageFilter && stage !== stageFilter) return;
+        if (searchQ) {
+          const hay = `${ld.clientName || ""} ${ld.clientPhone || ""} ${ld.project || ""} ${ld.clientResult || ""}`.toLowerCase();
+          if (!hay.includes(searchQ)) return;
+        }
+
+        shown++;
+        const clientResultVal = draft ? draft.clientResult : (ld.clientResult || "");
+        const nextFollowupVal = draft ? draft.nextFollowup : (ld.nextFollowup || "");
+        const visitDateVal = draft ? draft.visitDate : (ld.visitDate || "");
+
+        const badgeColor = stage === "Token / Booking Done" ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+          : stage === "Site Visit Completed" || stage === "Site Visit Scheduled" ? "bg-blue-100 text-blue-800 border-blue-200"
+          : stage === "Follow-Up Scheduled" ? "bg-purple-100 text-purple-800 border-purple-200"
+          : stage === "Not Interested / Closed" ? "bg-red-100 text-red-800 border-red-200"
+          : "bg-amber-100 text-amber-800 border-amber-200";
+
+        let stageOpts = "";
+        STAGES.forEach(s => {
+          stageOpts += `<option value="${s}" ${stage === s ? "selected" : ""}>${s}</option>`;
+        });
+
+        const waLeadMsg = encodeURIComponent(
+          `*Helping Human Infratech — Lead Update*\n` +
+          `Client: ${ld.clientName || "—"} (${ld.clientPhone || "—"})\n` +
+          `Project: ${ld.project || "—"} • Budget: ${ld.budget || "—"}\n` +
+          `Associate: ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})\n` +
+          `Stage: ${stage}\n` +
+          `Client Outcome: ${clientResultVal || "Pending update"}`
+        );
+
+        html += `
+          <div class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-white shadow-sm space-y-3.5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">${ld.clientName || "Client"}</h4>
+                  <span class="text-xs font-mono text-slate-500">(${ld.clientPhone || "—"})</span>
+                  <span id="ldirty-${ld._key}" class="${draft ? "" : "hidden"} px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">✏️ Unsaved — Click Save</span>
+                </div>
+                <p class="text-xs font-bold text-emerald-800 mt-0.5">${ld.project || "—"} ${ld.budget ? "• " + ld.budget : ""} • Source: ${ld.source || "—"}</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeColor}">${stage}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
+              <div>🤝 <b>Assigned Associate:</b> ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})</div>
+              <div>📌 <b>Manager Note:</b> ${ld.managerNote || "—"}</div>
+              <div>💬 <b>Latest Client Result:</b> <span class="font-semibold text-slate-900">${clientResultVal || "Abhi associate ne update nahi kiya"}</span></div>
+            </div>
+
+            <!-- Associate / Manager Action & Client Outcome Form -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Lead Stage / Status</label>
+                <select id="lstg-${ld._key}" onchange="markLeadDirty('${ld._key}')" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                  ${stageOpts}
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Client Response / Result (Kya Baat Hui / Kya Result Aaya)</label>
+                <input type="text" id="lres-${ld._key}" oninput="markLeadDirty('${ld._key}')" value="${clientResultVal.replace(/"/g, '&quot;')}" placeholder="e.g. Kal 11 baje Ashiyana visit confirm, 2 Katha me interest" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">Next Follow-Up Date</label>
+                <input type="date" id="lfup-${ld._key}" onchange="markLeadDirty('${ld._key}')" value="${nextFollowupVal}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex items-center gap-2 text-xs">
+                <label class="font-bold text-slate-600">Visit Date:</label>
+                <input type="date" id="lvdt-${ld._key}" onchange="markLeadDirty('${ld._key}')" value="${visitDateVal}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="saveLeadOutcome('${ld._key}')" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm">✅ Save Update</button>
+                <a href="https://wa.me/?text=${waLeadMsg}" target="_blank" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white rounded-xl text-xs font-bold shadow-sm">📲 WhatsApp</a>
+                ${currentUser.role === "manager" ? `<button onclick="deleteLead('${ld._key}')" class="px-3.5 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold shadow-sm">🗑️</button>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiCalling").textContent = calling;
+      document.getElementById("kpiFollowup").textContent = followup;
+      document.getElementById("kpiVisit").textContent = visitDone;
+      document.getElementById("kpiBooked").textContent = booked;
+      document.getElementById("leadsCountLabel").textContent = `Showing ${shown} of ${total} Lead(s)`;
+
+      if (!shown) {
+        container.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm border border-dashed border-slate-300 rounded-2xl">Koi lead record nahi mila.</div>`;
+      } else {
+        container.innerHTML = html;
+      }
+    }
+
+    function exportLeadsCSV() {
+      const rows = [["Lead ID", "Assigned Associate ID", "Associate Name", "Client Name", "Phone", "Project", "Budget", "Source", "Stage", "Client Result", "Next Followup", "Visit Date", "Manager Note"]];
+      Object.values(portalData.leads || {}).forEach(ld => {
+        if (currentUser && currentUser.role === "associate" && (ld.assignedToId || "").toLowerCase() !== (currentUser.id || "").toLowerCase()) return;
+        rows.push([
+          ld.id || "", ld.assignedToId || "", ld.assignedToName || "",
+          ld.clientName || "", ld.clientPhone || "", ld.project || "",
+          ld.budget || "", ld.source || "", ld.stage || "",
+          ld.clientResult || "", ld.nextFollowup || "", ld.visitDate || "", ld.managerNote || ""
+        ]);
+      });
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Senior_Assoc_Leads_" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.click();
+    }
+
+    initSync();
+  </script>
+</body>
+</html>
