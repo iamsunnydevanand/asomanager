@@ -166,26 +166,91 @@
         </div>
       </div>
 
+      <!-- KPI BAR -->
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Leads</p>
           <p id="kpiTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-amber-200/80 shadow-sm">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">New / Calling</p>
-          <p id="kpiCalling" class="text-2xl font-extrabold text-amber-700 mt-1">0</p>
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200/80 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Follow-Up Done ✅</p>
+          <p id="kpiTargetDone" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-purple-200/80 shadow-sm">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-purple-600">Follow-Up</p>
-          <p id="kpiFollowup" class="text-2xl font-extrabold text-purple-700 mt-1">0</p>
+        <div class="bg-white rounded-2xl p-4 border border-red-200/80 shadow-sm">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-red-600">Not Done ❌</p>
+          <p id="kpiTargetMissed" class="text-2xl font-extrabold text-red-700 mt-1">0</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-blue-200/80 shadow-sm">
           <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Site Visit Done</p>
           <p id="kpiVisit" class="text-2xl font-extrabold text-blue-700 mt-1">0</p>
         </div>
-        <div class="bg-white rounded-2xl p-4 border border-emerald-200/80 shadow-sm col-span-2 sm:col-span-1">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Booked / Closed</p>
-          <p id="kpiBooked" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+        <div class="bg-white rounded-2xl p-4 border border-purple-200/80 shadow-sm col-span-2 sm:col-span-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-purple-600">Booked / Closed</p>
+          <p id="kpiBooked" class="text-2xl font-extrabold text-purple-700 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- MANAGER TARGET COMPLIANCE MONITOR WITH 2 MAIN TOGGLE BUTTONS -->
+      <div id="managerTargetMonitor" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-200/90 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span>🎯</span><span>Manager Follow-Up Target Monitor (By Assigned Date)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Manager kisi bhi associate ko jo date deta hai, us date ke reference me dekhein kisne follow-up kar diya aur kisne nahi kiya
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-xs font-bold text-slate-700">Reference Date:</label>
+            <input type="date" id="targetReportDate" onchange="renderLeads(false)" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50" />
+            <button onclick="setTargetReportToday()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+              Today
+            </button>
+            <button onclick="setTargetReportAllDates()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 text-slate-800 transition">
+              All Dates
+            </button>
+          </div>
+        </div>
+
+        <!-- 2 PROMINENT BUTTONS: 1) JISNE FOLLOW-UP KAR DIYA  2) JISNE FOLLOW-UP NHI KIA -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            id="btnShowDoneAssociates"
+            onclick="selectTargetViewMode('DONE')"
+            class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-emerald-700 bg-gradient-to-r from-emerald-800 to-teal-700 text-white shadow-md transition flex items-center justify-between"
+          >
+            <span>✅ Jin Associates Ne Follow-Up Kar Diya</span>
+            <span id="badgeDoneCount" class="px-2.5 py-0.5 rounded-full bg-white/20 text-white font-mono text-xs">0</span>
+          </button>
+
+          <button
+            id="btnShowNotDoneAssociates"
+            onclick="selectTargetViewMode('NOT_DONE')"
+            class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-red-200 bg-red-50 text-red-800 hover:bg-red-100 transition flex items-center justify-between"
+          >
+            <span>❌ Jin Associates Ne Follow-Up Nahi Kiya</span>
+            <span id="badgeNotDoneCount" class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-mono text-xs">0</span>
+          </button>
+        </div>
+
+        <div id="targetListHeading" class="text-xs font-extrabold text-emerald-900 bg-emerald-50/70 px-3.5 py-2 rounded-xl border border-emerald-200">
+          Showing: Jin Associates Ne Follow-Up Kar Diya (Manager Ki Di Gayi Date Ke Reference Me)
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-[11px] uppercase">
+                <th class="p-3">Associate</th>
+                <th class="p-3">Manager Target Date</th>
+                <th class="p-3">Client / Project</th>
+                <th class="p-3">Follow-Up Status / Output</th>
+                <th class="p-3">Action</th>
+              </tr>
+            </thead>
+            <tbody id="targetComplianceBody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
         </div>
       </div>
 
@@ -253,7 +318,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">1st Follow-Up Date</label>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">1st Follow-Up Target Date</label>
             <input type="date" id="lFollowupDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
           <div class="sm:col-span-2 lg:col-span-3">
@@ -343,9 +408,12 @@
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold text-slate-600 mb-1">Filter by Client Response / Stage</label>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Filter by Target / Stage</label>
             <select id="filterStage" onchange="renderLeads(false)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
-              <option value="">All Stages</option>
+              <option value="">All Stages & Targets</option>
+              <option value="TARGET_DONE">✅ Follow-Up Done (Ho Gaya)</option>
+              <option value="TARGET_NOT_DONE">❌ Follow-Up Not Done (Nahi Kiya)</option>
+              <option value="FOLLOWUP_DUE">⏰ Aaj Ya Overdue Target</option>
               <option value="New Lead">New Lead</option>
               <option value="Called / Contacted">Called / Contacted</option>
               <option value="Follow-Up Scheduled">Follow-Up Scheduled</option>
@@ -353,7 +421,6 @@
               <option value="Site Visit Completed">Site Visit Completed</option>
               <option value="Token / Booking Done">Token / Booking Done</option>
               <option value="Not Interested / Closed">Not Interested / Closed</option>
-              <option value="FOLLOWUP_DUE">⏰ Follow-Up Due / Aaj Ya Pending</option>
             </select>
           </div>
           <div>
@@ -415,6 +482,7 @@
     let activeRole = "manager";
     let currentUser = null;
     let managerSubTab = "leads";
+    let targetViewMode = "DONE"; // "DONE" or "NOT_DONE"
     let syncTimer = null;
     let isFetching = false;
     let dirtyDrafts = {};
@@ -596,7 +664,43 @@
       }
     }
 
+    function applyOptimisticLocalChange(path, payload, method) {
+      const parts = String(path || "").replace(/^\/+/, "").split("/").filter(Boolean);
+      if (!parts.length) return;
+
+      if (parts[0] === "samLeads" && parts[1]) {
+        const leadId = decodeURIComponent(parts[1]);
+        if (!portalData.leads || typeof portalData.leads !== "object") portalData.leads = {};
+        if (method === "DELETE" || payload === null) {
+          delete portalData.leads[leadId];
+        } else if (method === "PATCH") {
+          portalData.leads[leadId] = Object.assign({}, portalData.leads[leadId] || {}, payload);
+        } else {
+          portalData.leads[leadId] = payload;
+        }
+        renderLeads(false);
+      } else if (parts[0] === "associates" && parts[1]) {
+        const assocId = decodeURIComponent(parts[1]);
+        if (!portalData.associates || typeof portalData.associates !== "object") portalData.associates = {};
+        if (method === "DELETE" || payload === null) {
+          delete portalData.associates[assocId];
+        } else if (method === "PATCH") {
+          portalData.associates[assocId] = Object.assign({}, portalData.associates[assocId] || {}, payload);
+        } else {
+          portalData.associates[assocId] = payload;
+        }
+        populateAssociateDropdowns();
+        renderAssociates();
+      } else if (parts[0] === "samConfig") {
+        if (method === "PATCH" || method === "PUT") {
+          portalData.config = Object.assign({}, portalData.config || {}, payload || {});
+        }
+      }
+    }
+
     async function writePathREST(path, payload, method = "PUT") {
+      applyOptimisticLocalChange(path, payload, method);
+
       const baseUrl = normalizeBaseDbUrl(ACTIVE_DB_URL || EXACT_DB_URL);
       const cleanPath = path ? `/${path.replace(/^\/+/, "")}` : "";
       const targetUrl = `${baseUrl}${cleanPath}.json`;
@@ -612,7 +716,8 @@
           setSyncStatus(false);
           return false;
         }
-        await fetchViaREST();
+        setSyncStatus(true);
+        fetchViaREST();
         return true;
       } catch (err) {
         alert("Firebase par save nahi ho pa raha. Internet connection aur Firebase Rules check karein.");
@@ -717,17 +822,18 @@
         isMgr ? "🛡️ Senior Associate Manager Admin Panel" : "👤 Associate Lead Workspace — " + currentUser.name;
       document.getElementById("subHeading").textContent =
         isMgr
-          ? "Lead Allocation, All-Associate Broadcast & Live Client Follow-Up History"
-          : "Har Follow-Up Date Par Client Se Baat Karke Output / Result Update Karein";
+          ? "Lead Allocation, Target Compliance Monitor & Client Follow-Up History"
+          : "Manager Di Gayi Target Date Par Client Se Baat Karke Output Save Karein";
 
       document.getElementById("managerSubNav").classList.toggle("hidden", !isMgr);
       document.getElementById("filterAssoc").parentElement.classList.toggle("hidden", !isMgr);
+      document.getElementById("managerTargetMonitor").classList.toggle("hidden", !isMgr || managerSubTab !== "leads");
 
       if (isMgr) {
         document.getElementById("managerGiveLeadPanel").classList.toggle("hidden", managerSubTab !== "leads");
         document.getElementById("leadsBoardPanel").classList.toggle("hidden", managerSubTab !== "leads");
         document.getElementById("managerAssociatesPanel").classList.toggle("hidden", managerSubTab !== "associates");
-        document.getElementById("leadsBoardTitle").textContent = "📋 All Assigned & Broadcast Leads — Follow-Up History & Outcomes";
+        document.getElementById("leadsBoardTitle").textContent = "📋 All Assigned & Broadcast Leads — Target & Follow-Up Tracker";
 
         if (!isFromPoll) {
           document.getElementById("cfgMgrUser").value = portalData.config.mgrUser || "sam01";
@@ -738,7 +844,7 @@
         document.getElementById("managerGiveLeadPanel").classList.add("hidden");
         document.getElementById("managerAssociatesPanel").classList.add("hidden");
         document.getElementById("leadsBoardPanel").classList.remove("hidden");
-        document.getElementById("leadsBoardTitle").textContent = "📋 My Leads — Follow-Up Output & Client History";
+        document.getElementById("leadsBoardTitle").textContent = "📋 My Leads — Target Follow-Up Output & Client History";
       }
 
       renderLeads(isFromPoll);
@@ -843,6 +949,21 @@ Password: ${a.pass}`);
 
       const initialFollowup = document.getElementById("lFollowupDate").value;
       const initialNote = document.getElementById("lManagerNote").value.trim();
+      const initHist = [];
+      if (initialFollowup) {
+        initHist.push({
+          type: "MANAGER_SCHEDULE",
+          followupNumber: 1,
+          followupLabel: "1st Follow-Up",
+          scheduledDate: initialFollowup,
+          scheduledTime: "",
+          date: getTodayISO(),
+          stage: "New Lead",
+          result: `Manager ne 1st Follow-Up Target Date ${initialFollowup} di${initialNote ? " — " + initialNote : ""}`,
+          by: `${currentUser.name} (${currentUser.id})`,
+          at: new Date().toISOString()
+        });
+      }
 
       const id = "LD" + Date.now() + "_" + Math.floor(100 + Math.random() * 900);
       const leadObj = {
@@ -857,11 +978,13 @@ Password: ${a.pass}`);
         budget: document.getElementById("lBudget").value.trim(),
         source: document.getElementById("lSource").value,
         nextFollowup: initialFollowup,
+        targetFollowupDate: initialFollowup,
+        targetFollowupDone: false,
         managerNote: initialNote,
         stage: "New Lead",
         clientResult: "",
         visitDate: "",
-        followupHistory: [],
+        followupHistory: initHist,
         updatedBy: "",
         updatedAt: new Date().toISOString(),
         createdAt: new Date().toISOString()
@@ -873,11 +996,13 @@ Password: ${a.pass}`);
 
       if (ok) {
         e.target.reset();
-        alert(
-          isBroadcastAll
-            ? "✅ Lead sabhi Associates ke panel me bhej di gayi hai!"
-            : `✅ Lead ${leadObj.assignedToName} (${targetVal}) ko assign kar di gayi hai!`
-        );
+        setTimeout(() => {
+          alert(
+            isBroadcastAll
+              ? "✅ Lead sabhi Associates ke panel me bhej di gayi hai!"
+              : `✅ Lead ${leadObj.assignedToName} (${targetVal}) ko assign kar di gayi hai!`
+          );
+        }, 20);
       }
     }
 
@@ -907,32 +1032,41 @@ Password: ${a.pass}`);
 
     async function setNextFollowupByManager(leadId) {
       const fupEl = document.getElementById("mgrfup-" + leadId);
+      const timeEl = document.getElementById("mgrtime-" + leadId);
       const noteEl = document.getElementById("mgrnote-" + leadId);
+
       const newDate = fupEl ? fupEl.value : "";
+      const newTime = timeEl ? timeEl.value.trim() : "";
       const newNote = noteEl ? noteEl.value.trim() : "";
 
       if (!newDate) {
-        return alert("⚠️ Pehle nayi Follow-Up Date select karein!");
+        return alert("⚠️ Pehle nayi Follow-Up Target Date select karein!");
       }
 
       const existing = (portalData.leads && portalData.leads[leadId]) || {};
       const historyArr = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
       const nextNum = historyArr.filter(h => h.type !== "MANAGER_SCHEDULE").length + 1;
+      const roundLabel = getOrdinalLabel(nextNum);
+      const timeText = newTime ? ` at ${newTime}` : "";
 
       historyArr.push({
         type: "MANAGER_SCHEDULE",
         followupNumber: nextNum,
-        followupLabel: getOrdinalLabel(nextNum),
+        followupLabel: roundLabel,
         scheduledDate: newDate,
+        scheduledTime: newTime,
         date: getTodayISO(),
         stage: existing.stage || "Follow-Up Scheduled",
-        result: newNote ? `Manager Scheduled ${getOrdinalLabel(nextNum)} (${newDate}) — Note: ${newNote}` : `Manager Scheduled ${getOrdinalLabel(nextNum)} for ${newDate}`,
+        result: `Manager ne ${roundLabel} ki target date ${newDate}${timeText} di${newNote ? " — Kab/Kya karna hai: " + newNote : ""}`,
         by: `${currentUser.name} (${currentUser.id})`,
         at: new Date().toISOString()
       });
 
       const patch = {
         nextFollowup: newDate,
+        targetFollowupDate: newDate,
+        targetFollowupDone: false,
+        nextFollowupTime: newTime,
         managerNote: newNote || existing.managerNote || "",
         stage: existing.stage === "New Lead" ? "Follow-Up Scheduled" : (existing.stage || "Follow-Up Scheduled"),
         followupHistory: historyArr,
@@ -940,12 +1074,14 @@ Password: ${a.pass}`);
         updatedAt: new Date().toISOString()
       };
 
+      if (fupEl) fupEl.value = "";
+      if (timeEl) timeEl.value = "";
+      if (noteEl) noteEl.value = "";
+
       const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
       if (ok) {
-        if (fupEl) fupEl.value = "";
-        if (noteEl) noteEl.value = "";
         renderLeads(false);
-        alert(`✅ ${getOrdinalLabel(nextNum)} (${newDate}) set kar di gayi hai aur input box khali ho gaya!`);
+        setTimeout(() => alert(`✅ ${roundLabel} Target (${newDate}${timeText}) set ho gaya!`), 20);
       }
     }
 
@@ -962,7 +1098,7 @@ Password: ${a.pass}`);
       const newVisitDate = vdtEl ? vdtEl.value : "";
 
       if (existing.nextFollowup && !newResult) {
-        return alert("⚠️ Follow-Up Date par Client se baat karke Output / Client Response likhna zaroori hai!");
+        return alert("⚠️ Target Date par Client se baat karke Output / Client Response likhna zaroori hai!");
       }
 
       const historyArr = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
@@ -973,7 +1109,7 @@ Password: ${a.pass}`);
         type: "ASSOCIATE_UPDATE",
         followupNumber: completedCount,
         followupLabel: label,
-        followupAssignedDate: existing.nextFollowup || getTodayISO(),
+        followupAssignedDate: existing.targetFollowupDate || existing.nextFollowup || getTodayISO(),
         nextFollowupDate: newFollowup || "",
         date: getTodayISO(),
         stage: newStage,
@@ -988,6 +1124,7 @@ Password: ${a.pass}`);
         stage: newStage,
         clientResult: newResult,
         nextFollowup: newFollowup,
+        targetFollowupDone: true,
         visitDate: newVisitDate,
         followupCompletedOn: getTodayISO(),
         followupHistory: historyArr,
@@ -996,7 +1133,9 @@ Password: ${a.pass}`);
       };
 
       const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
-      if (ok) alert(`✅ ${label} ka output save ho gaya aur client history me jud gaya!`);
+      if (ok) {
+        setTimeout(() => alert(`✅ ${label} ka output save ho gaya aur Target Done mark ho gaya!`), 20);
+      }
     }
 
     async function claimAndSaveLead(leadId) {
@@ -1016,7 +1155,7 @@ Password: ${a.pass}`);
           type: "ASSOCIATE_UPDATE",
           followupNumber: completedCount,
           followupLabel: getOrdinalLabel(completedCount),
-          followupAssignedDate: existing.nextFollowup || getTodayISO(),
+          followupAssignedDate: existing.targetFollowupDate || existing.nextFollowup || getTodayISO(),
           nextFollowupDate: fupEl ? fupEl.value : "",
           date: getTodayISO(),
           stage: newStage,
@@ -1034,6 +1173,8 @@ Password: ${a.pass}`);
         stage: newStage,
         clientResult: newResult,
         nextFollowup: fupEl ? fupEl.value : "",
+        targetFollowupDone: Boolean(newResult),
+        followupCompletedOn: newResult ? getTodayISO() : (existing.followupCompletedOn || ""),
         visitDate: vdtEl ? vdtEl.value : "",
         followupHistory: historyArr,
         updatedBy: `${currentUser.name} (${currentUser.id})`,
@@ -1041,13 +1182,55 @@ Password: ${a.pass}`);
       };
 
       const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
-      if (ok) alert(`✅ Lead aapke naam (${currentUser.name}) par lock & update ho gayi!`);
+      if (ok) {
+        setTimeout(() => alert(`✅ Lead aapke naam (${currentUser.name}) par lock & update ho gayi!`), 20);
+      }
     }
 
     async function deleteLead(leadId) {
       if (confirm("Is lead ko permanently delete karein?")) {
         delete dirtyDrafts[leadId];
         await writePathREST(`samLeads/${leadId}`, null, "DELETE");
+      }
+    }
+
+    function selectTargetViewMode(mode) {
+      targetViewMode = mode === "NOT_DONE" ? "NOT_DONE" : "DONE";
+      const btnDone = document.getElementById("btnShowDoneAssociates");
+      const btnNotDone = document.getElementById("btnShowNotDoneAssociates");
+      const heading = document.getElementById("targetListHeading");
+
+      if (targetViewMode === "DONE") {
+        btnDone.className = "py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-emerald-700 bg-gradient-to-r from-emerald-800 to-teal-700 text-white shadow-md transition flex items-center justify-between";
+        btnNotDone.className = "py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-red-200 bg-red-50 text-red-800 hover:bg-red-100 transition flex items-center justify-between";
+        heading.className = "text-xs font-extrabold text-emerald-900 bg-emerald-50/70 px-3.5 py-2 rounded-xl border border-emerald-200";
+        heading.textContent = "Showing: Jin Associates Ne Follow-Up Kar Diya (Manager Ki Di Gayi Date Ke Reference Me)";
+      } else {
+        btnNotDone.className = "py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-red-700 bg-gradient-to-r from-red-700 to-rose-600 text-white shadow-md transition flex items-center justify-between";
+        btnDone.className = "py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 transition flex items-center justify-between";
+        heading.className = "text-xs font-extrabold text-red-900 bg-red-50/80 px-3.5 py-2 rounded-xl border border-red-200";
+        heading.textContent = "Showing: Jin Associates Ne Follow-Up Nahi Kiya (Manager Ki Di Gayi Date Ke Reference Me)";
+      }
+
+      renderLeads(false);
+    }
+
+    function setTargetReportToday() {
+      const el = document.getElementById("targetReportDate");
+      if (el) el.value = getTodayISO();
+      renderLeads(false);
+    }
+
+    function setTargetReportAllDates() {
+      const el = document.getElementById("targetReportDate");
+      if (el) el.value = "";
+      renderLeads(false);
+    }
+
+    function jumpToLeadCard(leadId) {
+      const el = document.getElementById("lead-card-" + leadId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }
 
@@ -1071,8 +1254,14 @@ Password: ${a.pass}`);
       const entries = Object.entries(portalData.leads || {}).map(([key, val]) => ({ ...val, _key: key }));
       entries.sort((a, b) => (b.updatedAt || b.createdAt || b._key || "").localeCompare(a.updatedAt || a.createdAt || a._key || ""));
 
-      let total = 0, calling = 0, followup = 0, visitDone = 0, booked = 0, shown = 0;
+      const todayStr = getTodayISO();
+      const targetFilterDate = (document.getElementById("targetReportDate") && document.getElementById("targetReportDate").value) || "";
+
+      let total = 0, targetDoneCount = 0, targetMissedCount = 0, visitDone = 0, booked = 0, shown = 0;
       let html = "";
+
+      const doneRows = [];
+      const notDoneRows = [];
 
       entries.forEach(ld => {
         const isBroadcast = (ld.assignedToId || "") === "ALL";
@@ -1082,38 +1271,79 @@ Password: ${a.pass}`);
 
         const draft = dirtyDrafts[ld._key];
         const stage = draft ? draft.stage : (ld.stage || "New Lead");
-
-        total++;
-        if (stage === "New Lead" || stage === "Called / Contacted") calling++;
-        else if (stage === "Follow-Up Scheduled") followup++;
-        else if (stage === "Site Visit Scheduled" || stage === "Site Visit Completed") visitDone++;
-        else if (stage === "Token / Booking Done") booked++;
-
-        if (currentUser.role === "manager" && assocFilter && (ld.assignedToId || "") !== assocFilter) return;
-        if (stageFilter && stageFilter !== "FOLLOWUP_DUE" && stage !== stageFilter) return;
-        if (searchQ) {
-          const hay = `${ld.clientName || ""} ${ld.clientPhone || ""} ${ld.project || ""} ${ld.clientResult || ""} ${ld.assignedToName || ""}`.toLowerCase();
-          if (!hay.includes(searchQ)) return;
-        }
-
-        const todayStr = getTodayISO();
         const clientResultVal = draft ? draft.clientResult : (ld.clientResult || "");
         const nextFollowupVal = draft ? draft.nextFollowup : (ld.nextFollowup || "");
+        const nextFollowupTimeVal = ld.nextFollowupTime || "";
         const visitDateVal = draft ? draft.visitDate : (ld.visitDate || "");
         const prio = ld.priority || "Normal";
-
-        const isFollowupOverdue = Boolean(nextFollowupVal && nextFollowupVal < todayStr);
-        const isFollowupToday = Boolean(nextFollowupVal && nextFollowupVal === todayStr);
-        const isFollowupDue = isFollowupOverdue || isFollowupToday;
-
-        if (stageFilter === "FOLLOWUP_DUE" && !isFollowupDue) return;
-
-        shown++;
 
         const historyList = Array.isArray(ld.followupHistory) ? ld.followupHistory : [];
         const completedFollowups = historyList.filter(h => h.type !== "MANAGER_SCHEDULE");
         const nextFollowupRoundNum = completedFollowups.length + 1;
         const currentRoundLabel = getOrdinalLabel(nextFollowupRoundNum);
+
+        const targetDate = ld.targetFollowupDate || nextFollowupVal || "";
+        const lastMgrSched = historyList.slice().reverse().find(h => h.type === "MANAGER_SCHEDULE");
+        const lastAssocUpd = historyList.slice().reverse().find(h => h.type === "ASSOCIATE_UPDATE");
+
+        let isTargetDone = Boolean(ld.targetFollowupDone);
+        if (!isTargetDone && targetDate && lastAssocUpd) {
+          if (!lastMgrSched || (lastAssocUpd.at || "") >= (lastMgrSched.at || "")) {
+            isTargetDone = true;
+          }
+        }
+        const hasTarget = Boolean(targetDate);
+        const isTargetNotDone = hasTarget && !isTargetDone;
+
+        total++;
+        if (hasTarget && (!targetFilterDate || targetDate === targetFilterDate)) {
+          const assocLabel = isBroadcast ? "All Associates (Broadcast)" : `${ld.assignedToName || ld.assignedToId || "—"} (${ld.assignedToId || "—"})`;
+          const clientProj = `${ld.clientName || "Client"} • ${ld.project || "—"}`;
+          if (isTargetDone) {
+            targetDoneCount++;
+            doneRows.push({
+              key: ld._key,
+              assocLabel,
+              targetDate,
+              timeVal: nextFollowupTimeVal,
+              clientProj,
+              detail: clientResultVal || (lastAssocUpd && lastAssocUpd.result) || "Follow-Up Completed",
+              completedOn: ld.followupCompletedOn || (lastAssocUpd && lastAssocUpd.date) || ""
+            });
+          } else {
+            targetMissedCount++;
+            notDoneRows.push({
+              key: ld._key,
+              assocLabel,
+              targetDate,
+              timeVal: nextFollowupTimeVal,
+              clientProj,
+              detail: ld.managerNote || "Follow-Up abhi tak nahi kiya gaya",
+              overdue: targetDate < todayStr
+            });
+          }
+        }
+
+        if (stage === "Site Visit Scheduled" || stage === "Site Visit Completed") visitDone++;
+        else if (stage === "Token / Booking Done") booked++;
+
+        if (currentUser.role === "manager" && assocFilter && (ld.assignedToId || "") !== assocFilter) return;
+        if (targetFilterDate && targetDate !== targetFilterDate) return;
+        if (stageFilter === "TARGET_DONE" && !isTargetDone) return;
+        if (stageFilter === "TARGET_NOT_DONE" && !isTargetNotDone) return;
+        if (stageFilter && stageFilter !== "FOLLOWUP_DUE" && stageFilter !== "TARGET_DONE" && stageFilter !== "TARGET_NOT_DONE" && stage !== stageFilter) return;
+        if (searchQ) {
+          const hay = `${ld.clientName || ""} ${ld.clientPhone || ""} ${ld.project || ""} ${ld.clientResult || ""} ${ld.assignedToName || ""}`.toLowerCase();
+          if (!hay.includes(searchQ)) return;
+        }
+
+        const isFollowupOverdue = Boolean(targetDate && targetDate < todayStr && !isTargetDone);
+        const isFollowupToday = Boolean(targetDate && targetDate === todayStr && !isTargetDone);
+        const isFollowupDue = isFollowupOverdue || isFollowupToday;
+
+        if (stageFilter === "FOLLOWUP_DUE" && !isFollowupDue) return;
+
+        shown++;
 
         const badgeColor = stage === "Token / Booking Done" ? "bg-emerald-100 text-emerald-800 border-emerald-200"
           : stage === "Site Visit Completed" || stage === "Site Visit Scheduled" ? "bg-blue-100 text-blue-800 border-blue-200"
@@ -1147,21 +1377,28 @@ Password: ${a.pass}`);
 ` +
           `Associate: ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})
 ` +
+          `Target Date: ${targetDate || "—"} (${isTargetDone ? "Done" : "Not Done"})
+` +
           `Stage: ${stage}
 ` +
-          `Latest Output (${completedFollowups.length ? getOrdinalLabel(completedFollowups.length) : "Initial"}): ${clientResultVal || "Pending"}`
+          `Latest Output: ${clientResultVal || "Pending"}`
         );
 
         html += `
-          <div class="border-2 border-slate-200/90 rounded-3xl p-4 sm:p-6 bg-white shadow-sm space-y-4">
+          <div id="lead-card-${ld._key}" class="border-2 ${isTargetNotDone && isFollowupOverdue ? "border-red-300" : isTargetDone ? "border-emerald-200" : "border-slate-200/90"} rounded-3xl p-4 sm:p-6 bg-white shadow-sm space-y-4">
             <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">${ld.clientName || "Client"}</h4>
                   <span class="text-xs font-mono font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">${ld.clientPhone || "—"}</span>
                   ${prioTag}
-                  <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    ${completedFollowups.length} Follow-Up Done
+                  ${hasTarget ? (
+                    isTargetDone
+                      ? `<span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-600 text-white uppercase">✅ Follow-Up Done (${targetDate})</span>`
+                      : `<span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-red-600 text-white uppercase">❌ Follow-Up Not Done (${targetDate})</span>`
+                  ) : ""}
+                  <span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-100 text-slate-800 border border-slate-200">
+                    ${completedFollowups.length} Total Updates
                   </span>
                   <span id="ldirty-${ld._key}" class="${draft ? "" : "hidden"} px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">✏️ Unsaved — Click Save</span>
                 </div>
@@ -1170,37 +1407,54 @@ Password: ${a.pass}`);
               <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${badgeColor}">${stage}</span>
             </div>
 
-            ${nextFollowupVal ? `
-              <div class="p-3 rounded-2xl border text-xs flex flex-wrap items-center justify-between gap-2 ${
-                isFollowupOverdue
+            ${targetDate ? `
+              <div class="p-3.5 rounded-2xl border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+                isTargetDone
+                  ? "bg-emerald-50 border-emerald-300 text-emerald-950"
+                  : isFollowupOverdue
                   ? "bg-red-50 border-red-300 text-red-900"
                   : isFollowupToday
                   ? "bg-amber-50 border-amber-300 text-amber-950"
-                  : "bg-indigo-50/70 border-indigo-200 text-indigo-950"
+                  : "bg-indigo-50/80 border-indigo-200 text-indigo-950"
               }">
-                <div>
-                  <b>📅 ${currentRoundLabel} Date:</b> <span class="font-mono font-bold">${nextFollowupVal}</span>
-                  ${isFollowupOverdue ? `<span class="ml-2 px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold uppercase">⚠️ Pending / Overdue</span>` : ""}
-                  ${isFollowupToday ? `<span class="ml-2 px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-extrabold uppercase">📞 Aaj Baat Karni Hai</span>` : ""}
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <b>🎯 Target Follow-Up Date:</b>
+                    <span class="font-mono font-extrabold px-2 py-0.5 rounded bg-white/80 border border-current/20">${targetDate}</span>
+                    ${nextFollowupTimeVal ? `<span>⏰ <b>Kab / Samay:</b> <span class="font-mono font-bold">${nextFollowupTimeVal}</span></span>` : ""}
+                    ${isTargetDone
+                      ? `<span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-extrabold uppercase">✅ Follow-Up Completed ${ld.followupCompletedOn ? "(" + ld.followupCompletedOn + ")" : ""}</span>`
+                      : isFollowupOverdue
+                      ? `<span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold uppercase">❌ Missed / Not Done</span>`
+                      : isFollowupToday
+                      ? `<span class="px-2 py-0.5 rounded bg-amber-600 text-white text-[10px] font-extrabold uppercase">📞 Aaj Target Hai — Pending</span>`
+                      : `<span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[10px] font-extrabold uppercase">⏳ Upcoming Target</span>`
+                    }
+                  </div>
+                  ${ld.managerNote ? `<p class="text-[11px] font-semibold">📝 <b>Manager Ne Kya Karne Ko Bola:</b> ${ld.managerNote}</p>` : ""}
                 </div>
-                <span class="text-[11px] font-semibold">Client se baat karke <b>${currentRoundLabel} Output</b> neeche save karein</span>
+                <span class="text-[11px] font-bold shrink-0">${isTargetDone ? "Target Complete ✅" : `Baat karke <b>${currentRoundLabel} Output</b> save karein`}</span>
               </div>
             ` : ""}
 
             ${currentUser.role === "manager" ? `
               <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
-                <p class="text-xs font-extrabold text-emerald-950">🗓️ Manager Action: ${currentRoundLabel} Date Set / Update Karein</p>
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+                <p class="text-xs font-extrabold text-emerald-950">🗓️ Manager Action: ${currentRoundLabel} Target Date & Kab Karna Hai Set Karein</p>
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 items-end">
                   <div>
-                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Next Follow-Up Date (Enter dabayein)</label>
+                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Target Date (Enter)</label>
                     <input type="date" id="mgrfup-${ld._key}" value="" onkeydown="if(event.key==='Enter'){event.preventDefault();setNextFollowupByManager('${ld._key}');}" class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs bg-white font-semibold" />
                   </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Kab / Time (Optional)</label>
+                    <input type="text" id="mgrtime-${ld._key}" value="" onkeydown="if(event.key==='Enter'){event.preventDefault();setNextFollowupByManager('${ld._key}');}" placeholder="e.g. 11:30 AM / Sham 4 baje" class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs bg-white" />
+                  </div>
                   <div class="sm:col-span-2">
-                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Instruction for ${currentRoundLabel}</label>
-                    <input type="text" id="mgrnote-${ld._key}" value="" onkeydown="if(event.key==='Enter'){event.preventDefault();setNextFollowupByManager('${ld._key}');}" placeholder="e.g. Client se site visit time confirm karein" class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs bg-white" />
+                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Follow-Up Me Kya Karna Hai</label>
+                    <input type="text" id="mgrnote-${ld._key}" value="" onkeydown="if(event.key==='Enter'){event.preventDefault();setNextFollowupByManager('${ld._key}');}" placeholder="e.g. Client se site visit aur token baat confirm karein" class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs bg-white" />
                   </div>
                   <button onclick="setNextFollowupByManager('${ld._key}')" class="w-full py-2 px-3 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition">
-                    📅 Set ${currentRoundLabel}
+                    🎯 Set ${currentRoundLabel}
                   </button>
                 </div>
               </div>
@@ -1285,11 +1539,47 @@ Password: ${a.pass}`);
       });
 
       document.getElementById("kpiTotal").textContent = total;
-      document.getElementById("kpiCalling").textContent = calling;
-      document.getElementById("kpiFollowup").textContent = followup;
+      document.getElementById("kpiTargetDone").textContent = targetDoneCount;
+      document.getElementById("kpiTargetMissed").textContent = targetMissedCount;
       document.getElementById("kpiVisit").textContent = visitDone;
       document.getElementById("kpiBooked").textContent = booked;
       document.getElementById("leadsCountLabel").textContent = `Showing ${shown} of ${total} Lead(s)`;
+
+      const bDone = document.getElementById("badgeDoneCount");
+      const bNotDone = document.getElementById("badgeNotDoneCount");
+      if (bDone) bDone.textContent = doneRows.length;
+      if (bNotDone) bNotDone.textContent = notDoneRows.length;
+
+      const compBody = document.getElementById("targetComplianceBody");
+      if (compBody) {
+        const activeList = targetViewMode === "NOT_DONE" ? notDoneRows : doneRows;
+        if (!activeList.length) {
+          compBody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400 text-xs">${
+            targetViewMode === "NOT_DONE"
+              ? "Is target date par sabhi associates ne follow-up kar diya hai!"
+              : "Is target date par abhi kisi associate ka follow-up complete nahi hua."
+          }</td></tr>`;
+        } else {
+          compBody.innerHTML = activeList.map(item => `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-slate-900">${item.assocLabel}</td>
+              <td class="p-3 font-mono font-bold text-slate-800">${item.targetDate}${item.timeVal ? " <span class='text-[11px] text-indigo-700'>(" + item.timeVal + ")</span>" : ""}</td>
+              <td class="p-3 text-xs font-semibold text-slate-700">${item.clientProj}</td>
+              <td class="p-3 text-xs">
+                ${targetViewMode === "DONE"
+                  ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold text-[10px] mr-1">✅ DONE ${item.completedOn ? "(" + item.completedOn + ")" : ""}</span><span class="font-semibold text-slate-800">${item.detail}</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-extrabold text-[10px] mr-1">❌ NOT DONE${item.overdue ? " (OVERDUE)" : ""}</span><span class="text-slate-600">${item.detail}</span>`
+                }
+              </td>
+              <td class="p-3">
+                <button onclick="jumpToLeadCard('${item.key}')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">
+                  View Card
+                </button>
+              </td>
+            </tr>
+          `).join("");
+        }
+      }
 
       if (!shown) {
         container.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm border border-dashed border-slate-300 rounded-2xl">Koi lead record nahi mila.</div>`;
@@ -1299,26 +1589,28 @@ Password: ${a.pass}`);
     }
 
     function exportLeadsCSV() {
-      const rows = [["Lead ID", "Target Associate ID", "Target Associate Name", "Priority", "Client Name", "Phone", "Project", "Budget", "Source", "Stage", "Latest Output", "Follow-Up Count", "Complete Follow-Up History", "Next Followup", "Visit Date", "Updated By", "Manager Note"]];
+      const rows = [["Lead ID", "Target Associate ID", "Target Associate Name", "Priority", "Client Name", "Phone", "Project", "Budget", "Source", "Target Date", "Target Status", "Stage", "Latest Output", "Follow-Up Count", "Complete Follow-Up History", "Visit Date", "Updated By", "Manager Note"]];
       Object.values(portalData.leads || {}).forEach(ld => {
         const isBroadcast = (ld.assignedToId || "") === "ALL";
         const isMine = (ld.assignedToId || "").toLowerCase() === (currentUser.id || "").toLowerCase();
         if (currentUser && currentUser.role === "associate" && !isBroadcast && !isMine) return;
         const hist = Array.isArray(ld.followupHistory) ? ld.followupHistory : [];
         const histText = hist.map(h => `${h.followupLabel || ""} (${h.date || ""}): [${h.stage || ""}] ${h.result || ""}`).join(" | ");
+        const tDate = ld.targetFollowupDate || ld.nextFollowup || "";
+        const tStatus = tDate ? (ld.targetFollowupDone ? "Follow-Up Done" : "Follow-Up Not Done") : "No Target";
         rows.push([
           ld.id || "", ld.assignedToId || "", ld.assignedToName || "", ld.priority || "Normal",
           ld.clientName || "", ld.clientPhone || "", ld.project || "",
-          ld.budget || "", ld.source || "", ld.stage || "",
+          ld.budget || "", ld.source || "", tDate, tStatus, ld.stage || "",
           ld.clientResult || "", hist.filter(h => h.type !== "MANAGER_SCHEDULE").length, histText,
-          ld.nextFollowup || "", ld.visitDate || "", ld.updatedBy || "", ld.managerNote || ""
+          ld.visitDate || "", ld.updatedBy || "", ld.managerNote || ""
         ]);
       });
       const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "Senior_Assoc_Leads_History_" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.download = "Senior_Assoc_Target_Report_" + new Date().toISOString().slice(0, 10) + ".csv";
       a.click();
     }
 
