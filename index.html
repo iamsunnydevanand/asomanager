@@ -39,7 +39,6 @@
 </head>
 <body class="min-h-screen text-slate-800 pb-20 selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- Top Header -->
   <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-xl sticky top-0 z-40 border-b border-emerald-800/60">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
@@ -78,22 +77,19 @@
     </div>
   </header>
 
-  <!-- Sync / Rules Banner -->
   <div id="rulesAlert" class="hidden max-w-6xl mx-auto mt-4 px-4">
     <div class="bg-red-50 border border-red-200 border-l-4 border-l-red-600 text-red-900 p-4 rounded-2xl shadow-sm text-xs sm:text-sm space-y-2.5">
       <p class="font-bold">🔒 Firebase Database URL / Rules Check:</p>
       <p id="rulesAlertText">Realtime Database Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish karein ya exact DB URL paste karein:</p>
       <div class="flex flex-wrap gap-2 pt-1">
-        <input type="text" id="customDbUrlInput" placeholder="https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 min-w-[240px] px-3 py-2 rounded-xl border border-red-300 bg-white text-xs font-mono text-slate-800" />
+        <input type="text" id="customDbUrlInput" placeholder="https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app" value="https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 min-w-[240px] px-3 py-2 rounded-xl border border-red-300 bg-white text-xs font-mono text-slate-800" />
         <button onclick="saveCustomDbUrl()" class="px-4 py-2 bg-red-700 hover:bg-red-800 text-white rounded-xl text-xs font-bold shadow-sm">Connect URL</button>
       </div>
     </div>
   </div>
 
-  <!-- Main Container -->
   <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
 
-    <!-- Panel Switcher: Senior Associate Manager vs Associate -->
     <div id="roleTabsBar" class="max-w-xl mx-auto grid grid-cols-2 gap-3 mb-6">
       <button id="tab-manager" onclick="switchRole('manager')" class="role-btn role-pill-active py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm border bg-white transition-all flex items-center justify-center gap-2">
         <span>🛡️</span><span>Senior Assoc. Manager</span>
@@ -103,7 +99,6 @@
       </button>
     </div>
 
-    <!-- LOGIN CARD -->
     <section id="loginCard" class="max-w-md mx-auto glass-card rounded-3xl shadow-2xl shadow-slate-300/60 border border-slate-200/90 overflow-hidden">
       <div class="w-full h-44 sm:h-48 bg-white border-b border-slate-100 flex items-center justify-center p-4 overflow-hidden">
         <img
@@ -134,10 +129,8 @@
       </form>
     </section>
 
-    <!-- DASHBOARD SECTION -->
     <section id="dashboardSection" class="hidden space-y-6">
 
-      <!-- Session Header -->
       <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-md border border-slate-200/90 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3.5">
           <div class="logo-frame w-12 h-12 rounded-2xl p-1.5 hidden sm:flex items-center justify-center shrink-0">
@@ -163,7 +156,6 @@
         </div>
       </div>
 
-      <!-- KPI COUNTERS -->
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
         <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Leads</p>
@@ -187,7 +179,6 @@
         </div>
       </div>
 
-      <!-- SENIOR ASSOCIATE MANAGER SUB-TABS -->
       <div id="managerSubNav" class="hidden grid grid-cols-2 gap-2.5">
         <button id="subbtn-leads" onclick="switchManagerTab('leads')" class="subtab-active py-3 px-4 rounded-2xl text-xs font-bold border transition">
           1. Give Lead & Monitor Associate Outcomes
@@ -197,7 +188,6 @@
         </button>
       </div>
 
-      <!-- SENIOR ASSOCIATE MANAGER: GIVE NEW LEAD FORM (SPECIFIC OR ALL ASSOCIATES) -->
       <div id="managerGiveLeadPanel" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2.5">
@@ -268,7 +258,6 @@
         </form>
       </div>
 
-      <!-- SENIOR ASSOCIATE MANAGER: MANAGE ASSOCIATES & MANAGER LOGIN -->
       <div id="managerAssociatesPanel" class="hidden space-y-5">
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-3">
           <h3 class="text-base font-extrabold text-slate-900">🔐 Senior Associate Manager Login Credentials</h3>
@@ -328,7 +317,6 @@
         </div>
       </div>
 
-      <!-- LEADS & CLIENT RESPONSE BOARD -->
       <div id="leadsBoardPanel" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -337,7 +325,6 @@
           </div>
         </div>
 
-        <!-- Filter Bar -->
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Filter by Associate</label>
@@ -369,7 +356,6 @@
           </div>
         </div>
 
-        <!-- Lead Cards Container -->
         <div id="leadsCardsContainer" class="space-y-4"></div>
       </div>
 
@@ -384,15 +370,16 @@
   </footer>
 
   <script>
+    const PRIMARY_DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app";
     const CANDIDATE_URLS = [
+      PRIMARY_DB_URL,
       localStorage.getItem("mv_custom_db_url"),
-      "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app",
       "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com",
       "https://sunnydevanand-fe5ed-default-rtdb.europe-west1.firebasedatabase.app",
       "https://sunnydevanand-fe5ed.firebaseio.com"
     ].filter(Boolean);
 
-    let ACTIVE_DB_URL = CANDIDATE_URLS[0];
+    let ACTIVE_DB_URL = PRIMARY_DB_URL;
     let activeRole = "manager";
     let currentUser = null;
     let managerSubTab = "leads";
@@ -472,7 +459,7 @@
       refreshUI(true);
     }
 
-    function readJsonp(url, timeoutMs = 6000) {
+    function readJsonp(url, timeoutMs = 4500) {
       return new Promise((resolve, reject) => {
         const cbName = "__mv_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
         const script = document.createElement("script");
@@ -513,17 +500,17 @@
       if (isFetching) return true;
       isFetching = true;
       try {
-        const uniqueUrls = Array.from(
-          new Set([ACTIVE_DB_URL, ...CANDIDATE_URLS].map(normalizeBaseDbUrl).filter(Boolean))
+        const primaryUrl = normalizeBaseDbUrl(ACTIVE_DB_URL);
+        const fallbackUrls = Array.from(
+          new Set([primaryUrl, ...CANDIDATE_URLS].map(normalizeBaseDbUrl).filter(Boolean))
         );
         let lastStatus = 0;
         let lastReason = "";
 
-        for (const baseUrl of uniqueUrls) {
-          // 1) Try standard fetch first
+        for (const baseUrl of fallbackUrls) {
           try {
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 5000);
+            const timeoutId = setTimeout(() => controller.abort(), 3500);
             const res = await fetch(`${baseUrl}/.json?t=${Date.now()}`, {
               cache: "no-store",
               signal: controller.signal
@@ -537,16 +524,18 @@
               const data = await res.json();
               setSyncStatus(true);
               if (data === null) {
-                await fetch(`${baseUrl}/.json`, {
-                  method: "PUT",
-                  cache: "no-store",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    samConfig: portalData.config,
-                    associates: portalData.associates,
-                    samLeads: {}
-                  })
-                });
+                try {
+                  await fetch(`${baseUrl}/.json`, {
+                    method: "PUT",
+                    cache: "no-store",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      samConfig: portalData.config,
+                      associates: portalData.associates,
+                      samLeads: {}
+                    })
+                  });
+                } catch (seedErr) {}
                 applyIncomingData({ samConfig: portalData.config, associates: portalData.associates, samLeads: {} });
               } else {
                 applyIncomingData(data);
@@ -564,12 +553,11 @@
               return false;
             }
           } catch (err) {
-            lastReason = err && err.name === "AbortError" ? "Timeout" : (err && err.message ? err.message : "Fetch blocked");
+            lastReason = err && err.name === "AbortError" ? "Timeout" : (err && err.message ? err.message : "Fetch error");
           }
 
-          // 2) Fallback JSONP read in case ISP/firewall/extension blocks fetch on some hosts
           try {
-            const jData = await readJsonp(`${baseUrl}/.json`, 5000);
+            const jData = await readJsonp(`${baseUrl}/.json`, 3000);
             if (jData !== undefined) {
               ACTIVE_DB_URL = baseUrl;
               localStorage.setItem("mv_custom_db_url", baseUrl);
@@ -581,13 +569,18 @@
               }
               return true;
             }
-          } catch (jErr) {}
+          } catch (jErr) {
+            lastReason = `${lastReason || "Fetch"} + JSONP fail`;
+          }
         }
 
         setSyncStatus(
           false,
-          `Sync nahi ho pa raha (${lastStatus || lastReason || "Error"}). Firebase Console → <b>Build → Realtime Database → Data</b> ke upar dikhne wala exact <code>https://...</code> URL neeche paste karke <b>Connect URL</b> dabayein (aur Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish rakhein).`
+          `Sync failed (${lastStatus || lastReason || "Error"}) for URLs: <code>${fallbackUrls.join(", ")}</code>.<br/>Firebase Console → <b>Build → Realtime Database → Data</b> ke upar dikhne wala exact URL neeche paste karke <b>Connect URL</b> dabayein (aur Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish rakhein).`
         );
+        return false;
+      } catch (outerErr) {
+        setSyncStatus(false, "Unexpected sync error. Please click Sync Now.");
         return false;
       } finally {
         isFetching = false;
@@ -613,7 +606,6 @@
         await fetchViaREST();
         return true;
       } catch (err) {
-        // Fallback no-cors write if response body is opaque on restricted networks
         try {
           await fetch(targetUrl, {
             method: method,
