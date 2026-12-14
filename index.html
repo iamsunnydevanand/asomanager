@@ -472,6 +472,43 @@
       refreshUI(true);
     }
 
+    function readJsonp(url, timeoutMs = 6000) {
+      return new Promise((resolve, reject) => {
+        const cbName = "__mv_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        const script = document.createElement("script");
+        let done = false;
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error("JSONP timeout"));
+        }, timeoutMs);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        }
+
+        window[cbName] = (data) => {
+          if (done) return;
+          done = true;
+          cleanup();
+          resolve(data);
+        };
+
+        const sep = url.includes("?") ? "&" : "?";
+        script.src = `${url}${sep}callback=${cbName}&t=${Date.now()}`;
+        script.onerror = () => {
+          if (done) return;
+          done = true;
+          cleanup();
+          reject(new Error("JSONP load error"));
+        };
+        document.body.appendChild(script);
+      });
+    }
+
     async function fetchViaREST() {
       if (isFetching) return true;
       isFetching = true;
@@ -483,9 +520,10 @@
         let lastReason = "";
 
         for (const baseUrl of uniqueUrls) {
+          // 1) Try standard fetch first
           try {
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 7000);
+            const timeoutId = setTimeout(() => controller.abort(), 5000);
             const res = await fetch(`${baseUrl}/.json?t=${Date.now()}`, {
               cache: "no-store",
               signal: controller.signal
@@ -526,13 +564,29 @@
               return false;
             }
           } catch (err) {
-            lastReason = err && err.name === "AbortError" ? "Timeout" : (err && err.message ? err.message : "Network error");
+            lastReason = err && err.name === "AbortError" ? "Timeout" : (err && err.message ? err.message : "Fetch blocked");
           }
+
+          // 2) Fallback JSONP read in case ISP/firewall/extension blocks fetch on some hosts
+          try {
+            const jData = await readJsonp(`${baseUrl}/.json`, 5000);
+            if (jData !== undefined) {
+              ACTIVE_DB_URL = baseUrl;
+              localStorage.setItem("mv_custom_db_url", baseUrl);
+              setSyncStatus(true);
+              if (jData === null) {
+                applyIncomingData({ samConfig: portalData.config, associates: portalData.associates, samLeads: {} });
+              } else {
+                applyIncomingData(jData);
+              }
+              return true;
+            }
+          } catch (jErr) {}
         }
 
         setSyncStatus(
           false,
-          `Connection failed (${lastStatus || lastReason || "404"}). Firebase Console → <b>Build → Realtime Database → Data</b> ke upar dikhne wala exact URL (jaise <code>https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app</code>) neeche paste karke <b>Connect URL</b> dabayein.`
+          `Sync nahi ho pa raha (${lastStatus || lastReason || "Error"}). Firebase Console → <b>Build → Realtime Database → Data</b> ke upar dikhne wala exact <code>https://...</code> URL neeche paste karke <b>Connect URL</b> dabayein (aur Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish rakhein).`
         );
         return false;
       } finally {
@@ -543,8 +597,9 @@
     async function writePathREST(path, payload, method = "PUT") {
       const baseUrl = normalizeBaseDbUrl(ACTIVE_DB_URL);
       const cleanPath = path ? `/${path.replace(/^\/+/, "")}` : "";
+      const targetUrl = `${baseUrl}${cleanPath}.json`;
       try {
-        const res = await fetch(`${baseUrl}${cleanPath}.json`, {
+        const res = await fetch(targetUrl, {
           method: method,
           cache: "no-store",
           headers: { "Content-Type": "application/json" },
@@ -558,9 +613,22 @@
         await fetchViaREST();
         return true;
       } catch (err) {
-        alert("Network error while saving to Firebase. Internet ya DB URL check karein.");
-        setSyncStatus(false);
-        return false;
+        // Fallback no-cors write if response body is opaque on restricted networks
+        try {
+          await fetch(targetUrl, {
+            method: method,
+            mode: "no-cors",
+            cache: "no-store",
+            headers: { "Content-Type": "text/plain;charset=UTF-8" },
+            body: method === "DELETE" ? undefined : JSON.stringify(payload)
+          });
+          setTimeout(fetchViaREST, 800);
+          return true;
+        } catch (e2) {
+          alert("Firebase se connect nahi ho pa raha. DB URL aur internet/rules check karein.");
+          setSyncStatus(false);
+          return false;
+        }
       }
     }
 
