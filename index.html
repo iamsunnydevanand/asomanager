@@ -93,7 +93,7 @@
   <!-- Main Container -->
   <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
 
-    <!-- Panel Switcher: Senior Associate Manager (Admin) vs Associate -->
+    <!-- Panel Switcher: Senior Associate Manager vs Associate -->
     <div id="roleTabsBar" class="max-w-xl mx-auto grid grid-cols-2 gap-3 mb-6">
       <button id="tab-manager" onclick="switchRole('manager')" class="role-btn role-pill-active py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm border bg-white transition-all flex items-center justify-center gap-2">
         <span>🛡️</span><span>Senior Assoc. Manager</span>
@@ -197,22 +197,22 @@
         </button>
       </div>
 
-      <!-- SENIOR ASSOCIATE MANAGER: GIVE NEW LEAD FORM (INSTANTLY SYNCED TO ASSIGNED ASSOCIATE) -->
+      <!-- SENIOR ASSOCIATE MANAGER: GIVE NEW LEAD FORM (SPECIFIC OR ALL ASSOCIATES) -->
       <div id="managerGiveLeadPanel" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2.5">
             <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold">📤</span>
-            Give New Lead to Associate (Live Sync)
+            Give Lead — Specific Associate Ya Sabhi Associates Ko Ek Saath
           </h3>
           <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-            Save karte hi Associate ke panel me lead turant show hogi
+            "All Associates (Broadcast)" chunne par har associate ke panel me lead jayegi
           </span>
         </div>
 
         <form onsubmit="giveNewLead(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">Assign To Associate *</label>
-            <select id="lAssignAssoc" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none"></select>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Target Associate(s) *</label>
+            <select id="lAssignAssoc" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none font-semibold"></select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Client Name *</label>
@@ -228,6 +228,14 @@
               <option value="Magadh Vatika - Ashiyana Digha">Magadh Vatika - Ashiyana Digha</option>
               <option value="Magadh Vatika Phase 2">Magadh Vatika Phase 2</option>
               <option value="Sonpur Project">Sonpur Project</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Priority</label>
+            <select id="lPriority" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+              <option value="Normal">Normal</option>
+              <option value="Hot / Urgent">🔥 Hot / Urgent</option>
+              <option value="Site Visit Ready">🚗 Site Visit Ready</option>
             </select>
           </div>
           <div>
@@ -248,13 +256,13 @@
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Next Follow-Up Date</label>
             <input type="date" id="lFollowupDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
-          <div>
+          <div class="sm:col-span-2 lg:col-span-3">
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Manager Instruction / Note</label>
             <input type="text" id="lManagerNote" placeholder="e.g. Call today & pitch Phase 2 visit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
-          <div class="sm:col-span-2 lg:col-span-4 flex justify-end pt-1">
-            <button type="submit" id="giveLeadBtn" class="bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 text-white font-bold px-7 py-3 rounded-xl text-sm shadow-md transition">
-              📤 Send Lead to Associate
+          <div class="flex items-end">
+            <button type="submit" id="giveLeadBtn" class="w-full bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 text-white font-bold py-3 px-5 rounded-xl text-sm shadow-md transition">
+              📤 Send Lead
             </button>
           </div>
         </form>
@@ -262,7 +270,6 @@
 
       <!-- SENIOR ASSOCIATE MANAGER: MANAGE ASSOCIATES & MANAGER LOGIN -->
       <div id="managerAssociatesPanel" class="hidden space-y-5">
-        <!-- Manager Credentials -->
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-3">
           <h3 class="text-base font-extrabold text-slate-900">🔐 Senior Associate Manager Login Credentials</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
@@ -280,7 +287,6 @@
           </div>
         </div>
 
-        <!-- Add & Edit Associates -->
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
           <h3 class="text-base font-extrabold text-slate-900">👥 Team Associates (Create / Edit / Delete)</h3>
           <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
@@ -322,7 +328,7 @@
         </div>
       </div>
 
-      <!-- LEADS & CLIENT RESPONSE BOARD (For Senior Associate Manager & Associate) -->
+      <!-- LEADS & CLIENT RESPONSE BOARD -->
       <div id="leadsBoardPanel" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -484,7 +490,7 @@
           } catch (err) {}
         }
 
-        setSyncStatus(false, `HTTP ${lastStatus || "404"}: Firebase Console → <b>Build → Realtime Database → Data</b> me jaakar exact <code>https://...</code> URL neeche paste karke <b>Connect URL</b> dabayein.`);
+        setSyncStatus(false, `HTTP ${lastStatus || "404"}: Firebase Console → <b>Build → Realtime Database → Data</b> me jaakar upar dikhne wala exact <code>https://...</code> URL neeche paste karke <b>Connect URL</b> dabayein.`);
         return false;
       } finally {
         isFetching = false;
@@ -617,8 +623,8 @@
         isMgr ? "🛡️ Senior Associate Manager Admin Panel" : "👤 Associate Lead Workspace — " + currentUser.name;
       document.getElementById("subHeading").textContent =
         isMgr
-          ? "Lead Allocation, Team Assignment & Live Client Outcome Tracking"
-          : "Apni Assigned Leads Par Kaam Karein Aur Client Ka Result / Response Update Karein";
+          ? "Lead Allocation, All-Associate Broadcast & Live Client Outcome Tracking"
+          : "Apni Assigned / Broadcast Leads Par Kaam Karein Aur Client Ka Result Update Karein";
 
       document.getElementById("managerSubNav").classList.toggle("hidden", !isMgr);
       document.getElementById("filterAssoc").parentElement.classList.toggle("hidden", !isMgr);
@@ -627,7 +633,7 @@
         document.getElementById("managerGiveLeadPanel").classList.toggle("hidden", managerSubTab !== "leads");
         document.getElementById("leadsBoardPanel").classList.toggle("hidden", managerSubTab !== "leads");
         document.getElementById("managerAssociatesPanel").classList.toggle("hidden", managerSubTab !== "associates");
-        document.getElementById("leadsBoardTitle").textContent = "📋 All Assigned Leads & Associate Client Outcomes";
+        document.getElementById("leadsBoardTitle").textContent = "📋 All Assigned & Broadcast Leads — Client Outcomes";
 
         if (!isFromPoll) {
           document.getElementById("cfgMgrUser").value = portalData.config.mgrUser || "sam01";
@@ -638,7 +644,7 @@
         document.getElementById("managerGiveLeadPanel").classList.add("hidden");
         document.getElementById("managerAssociatesPanel").classList.add("hidden");
         document.getElementById("leadsBoardPanel").classList.remove("hidden");
-        document.getElementById("leadsBoardTitle").textContent = "📋 My Assigned Leads — Client Response & Result Update";
+        document.getElementById("leadsBoardTitle").textContent = "📋 My Leads — Client Response & Result Update";
       }
 
       renderLeads(isFromPoll);
@@ -650,8 +656,8 @@
       const curAssign = assignSel.value;
       const curFilter = filterSel.value;
 
-      assignSel.innerHTML = "";
-      filterSel.innerHTML = `<option value="">All Associates</option>`;
+      assignSel.innerHTML = `<option value="ALL">📢 All Associates (Sabhi Associates Ko)</option>`;
+      filterSel.innerHTML = `<option value="">All Associates</option><option value="ALL">Broadcast (All Associates)</option>`;
 
       Object.entries(portalData.associates || {}).forEach(([key, a]) => {
         const uid = a.id || key;
@@ -708,7 +714,10 @@
       tbody.innerHTML = "";
       Object.entries(portalData.associates || {}).forEach(([key, a]) => {
         const uid = a.id || key;
-        const msg = encodeURIComponent(`Helping Human Infratech - Associate Lead Panel\nLink: ${window.location.href}\nUsername: ${uid}\nPassword: ${a.pass}`);
+        const msg = encodeURIComponent(`Helping Human Infratech - Associate Lead Panel
+Link: ${window.location.href}
+Username: ${uid}
+Password: ${a.pass}`);
         const waUrl = a.phone ? `https://wa.me/${a.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
         tbody.innerHTML += `
           <tr class="hover:bg-slate-50">
@@ -730,21 +739,24 @@
       e.preventDefault();
       const btn = document.getElementById("giveLeadBtn");
       btn.disabled = true;
-      btn.textContent = "Assigning Lead...";
+      btn.textContent = "Sending...";
 
-      const assocId = document.getElementById("lAssignAssoc").value;
-      const assocObj = (portalData.associates || {})[assocId] ||
-        Object.values(portalData.associates || {}).find(a => (a.id || "") === assocId) || {};
+      const targetVal = document.getElementById("lAssignAssoc").value;
+      const isBroadcastAll = targetVal === "ALL";
+      const assocObj = !isBroadcastAll
+        ? ((portalData.associates || {})[targetVal] || Object.values(portalData.associates || {}).find(a => (a.id || "") === targetVal) || {})
+        : {};
 
       const id = "LD" + Date.now() + "_" + Math.floor(100 + Math.random() * 900);
       const leadObj = {
         id: id,
-        assignedToId: assocId,
-        assignedToName: assocObj.name || assocId,
+        assignedToId: isBroadcastAll ? "ALL" : targetVal,
+        assignedToName: isBroadcastAll ? "All Associates (Broadcast)" : (assocObj.name || targetVal),
         assignedBy: currentUser.name,
         clientName: document.getElementById("lClientName").value.trim(),
         clientPhone: document.getElementById("lClientPhone").value.trim(),
         project: document.getElementById("lProject").value,
+        priority: document.getElementById("lPriority").value,
         budget: document.getElementById("lBudget").value.trim(),
         source: document.getElementById("lSource").value,
         nextFollowup: document.getElementById("lFollowupDate").value,
@@ -752,17 +764,22 @@
         stage: "New Lead",
         clientResult: "",
         visitDate: "",
+        updatedBy: "",
         updatedAt: new Date().toISOString(),
         createdAt: new Date().toISOString()
       };
 
       const ok = await writePathREST(`samLeads/${id}`, leadObj, "PUT");
       btn.disabled = false;
-      btn.textContent = "📤 Send Lead to Associate";
+      btn.textContent = "📤 Send Lead";
 
       if (ok) {
         e.target.reset();
-        alert(`✅ Lead assigned to ${leadObj.assignedToName} (${assocId})!`);
+        alert(
+          isBroadcastAll
+            ? "✅ Lead sabhi Associates ke panel me bhej di gayi hai!"
+            : `✅ Lead ${leadObj.assignedToName} (${targetVal}) ko assign kar di gayi hai!`
+        );
       }
     }
 
@@ -796,11 +813,35 @@
         clientResult: resEl ? resEl.value.trim() : "",
         nextFollowup: fupEl ? fupEl.value : "",
         visitDate: vdtEl ? vdtEl.value : "",
+        updatedBy: `${currentUser.name} (${currentUser.id})`,
         updatedAt: new Date().toISOString()
       };
 
       const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
       if (ok) alert("✅ Client outcome & status updated!");
+    }
+
+    async function claimAndSaveLead(leadId) {
+      const stgEl = document.getElementById("lstg-" + leadId);
+      const resEl = document.getElementById("lres-" + leadId);
+      const fupEl = document.getElementById("lfup-" + leadId);
+      const vdtEl = document.getElementById("lvdt-" + leadId);
+
+      delete dirtyDrafts[leadId];
+
+      const patch = {
+        assignedToId: currentUser.id,
+        assignedToName: currentUser.name,
+        stage: stgEl && stgEl.value !== "New Lead" ? stgEl.value : "Called / Contacted",
+        clientResult: resEl ? resEl.value.trim() : "",
+        nextFollowup: fupEl ? fupEl.value : "",
+        visitDate: vdtEl ? vdtEl.value : "",
+        updatedBy: `${currentUser.name} (${currentUser.id})`,
+        updatedAt: new Date().toISOString()
+      };
+
+      const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
+      if (ok) alert(`✅ Lead aapke naam (${currentUser.name}) par lock & update ho gayi!`);
     }
 
     async function deleteLead(leadId) {
@@ -834,7 +875,10 @@
       let html = "";
 
       entries.forEach(ld => {
-        if (currentUser.role === "associate" && (ld.assignedToId || "").toLowerCase() !== (currentUser.id || "").toLowerCase()) return;
+        const isBroadcast = (ld.assignedToId || "") === "ALL";
+        const isMine = (ld.assignedToId || "").toLowerCase() === (currentUser.id || "").toLowerCase();
+
+        if (currentUser.role === "associate" && !isBroadcast && !isMine) return;
 
         const draft = dirtyDrafts[ld._key];
         const stage = draft ? draft.stage : (ld.stage || "New Lead");
@@ -848,7 +892,7 @@
         if (currentUser.role === "manager" && assocFilter && (ld.assignedToId || "") !== assocFilter) return;
         if (stageFilter && stage !== stageFilter) return;
         if (searchQ) {
-          const hay = `${ld.clientName || ""} ${ld.clientPhone || ""} ${ld.project || ""} ${ld.clientResult || ""}`.toLowerCase();
+          const hay = `${ld.clientName || ""} ${ld.clientPhone || ""} ${ld.project || ""} ${ld.clientResult || ""} ${ld.assignedToName || ""}`.toLowerCase();
           if (!hay.includes(searchQ)) return;
         }
 
@@ -856,6 +900,7 @@
         const clientResultVal = draft ? draft.clientResult : (ld.clientResult || "");
         const nextFollowupVal = draft ? draft.nextFollowup : (ld.nextFollowup || "");
         const visitDateVal = draft ? draft.visitDate : (ld.visitDate || "");
+        const prio = ld.priority || "Normal";
 
         const badgeColor = stage === "Token / Booking Done" ? "bg-emerald-100 text-emerald-800 border-emerald-200"
           : stage === "Site Visit Completed" || stage === "Site Visit Scheduled" ? "bg-blue-100 text-blue-800 border-blue-200"
@@ -863,17 +908,34 @@
           : stage === "Not Interested / Closed" ? "bg-red-100 text-red-800 border-red-200"
           : "bg-amber-100 text-amber-800 border-amber-200";
 
+        const prioTag = prio.includes("Hot")
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-600 text-white uppercase">🔥 Hot</span>`
+          : prio.includes("Visit")
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-600 text-white uppercase">🚗 Visit Ready</span>`
+          : "";
+
+        const targetBadge = isBroadcast
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-purple-100 text-purple-800 border border-purple-200">📢 All Associates</span>`
+          : `<span class="text-xs font-bold text-slate-700">${ld.assignedToName || "—"} (${ld.assignedToId || "—"})</span>`;
+
         let stageOpts = "";
         STAGES.forEach(s => {
           stageOpts += `<option value="${s}" ${stage === s ? "selected" : ""}>${s}</option>`;
         });
 
+        const phoneClean = (ld.clientPhone || "").replace(/\D/g, "");
+        const callHref = phoneClean ? `tel:${phoneClean}` : "#";
         const waLeadMsg = encodeURIComponent(
-          `*Helping Human Infratech — Lead Update*\n` +
-          `Client: ${ld.clientName || "—"} (${ld.clientPhone || "—"})\n` +
-          `Project: ${ld.project || "—"} • Budget: ${ld.budget || "—"}\n` +
-          `Associate: ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})\n` +
-          `Stage: ${stage}\n` +
+          `*Helping Human Infratech — Lead Update*
+` +
+          `Client: ${ld.clientName || "—"} (${ld.clientPhone || "—"})
+` +
+          `Project: ${ld.project || "—"} • Budget: ${ld.budget || "—"}
+` +
+          `Associate: ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})
+` +
+          `Stage: ${stage}
+` +
           `Client Outcome: ${clientResultVal || "Pending update"}`
         );
 
@@ -884,6 +946,7 @@
                 <div class="flex items-center gap-2 flex-wrap">
                   <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">${ld.clientName || "Client"}</h4>
                   <span class="text-xs font-mono text-slate-500">(${ld.clientPhone || "—"})</span>
+                  ${prioTag}
                   <span id="ldirty-${ld._key}" class="${draft ? "" : "hidden"} px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">✏️ Unsaved — Click Save</span>
                 </div>
                 <p class="text-xs font-bold text-emerald-800 mt-0.5">${ld.project || "—"} ${ld.budget ? "• " + ld.budget : ""} • Source: ${ld.source || "—"}</p>
@@ -892,12 +955,12 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-              <div>🤝 <b>Assigned Associate:</b> ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})</div>
+              <div>🤝 <b>Target:</b> ${targetBadge}</div>
               <div>📌 <b>Manager Note:</b> ${ld.managerNote || "—"}</div>
-              <div>💬 <b>Latest Client Result:</b> <span class="font-semibold text-slate-900">${clientResultVal || "Abhi associate ne update nahi kiya"}</span></div>
+              <div>💬 <b>Latest Client Result:</b> <span class="font-semibold text-slate-900">${clientResultVal || "Abhi update nahi aaya"}</span></div>
+              ${ld.updatedBy ? `<div class="sm:col-span-2 lg:col-span-3 text-[11px] text-slate-500">Last updated by: <b>${ld.updatedBy}</b></div>` : ""}
             </div>
 
-            <!-- Associate / Manager Action & Client Outcome Form -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Lead Stage / Status</label>
@@ -907,7 +970,7 @@
               </div>
               <div class="sm:col-span-2">
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Client Response / Result (Kya Baat Hui / Kya Result Aaya)</label>
-                <input type="text" id="lres-${ld._key}" oninput="markLeadDirty('${ld._key}')" value="${clientResultVal.replace(/"/g, '&quot;')}" placeholder="e.g. Kal 11 baje Ashiyana visit confirm, 2 Katha me interest" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                <input type="text" id="lres-${ld._key}" oninput="markLeadDirty('${ld._key}')" value="${clientResultVal.replace(/"/g, '&quot;')}" placeholder="e.g. Kal 11 baje visit confirm, 2 Katha me interest" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-600 mb-1">Next Follow-Up Date</label>
@@ -921,7 +984,9 @@
                 <input type="date" id="lvdt-${ld._key}" onchange="markLeadDirty('${ld._key}')" value="${visitDateVal}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
               </div>
               <div class="flex flex-wrap gap-2">
+                ${phoneClean ? `<a href="${callHref}" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-bold shadow-sm">📞 Call</a>` : ""}
                 <button onclick="saveLeadOutcome('${ld._key}')" class="px-4 py-2 bg-emerald-800 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm">✅ Save Update</button>
+                ${(currentUser.role === "associate" && isBroadcast) ? `<button onclick="claimAndSaveLead('${ld._key}')" class="px-4 py-2 bg-indigo-700 hover:bg-indigo-600 text-white rounded-xl text-xs font-bold shadow-sm">🔒 Claim Lead To Me</button>` : ""}
                 <a href="https://wa.me/?text=${waLeadMsg}" target="_blank" class="px-4 py-2 bg-green-600 hover:bg-green-500 text-white rounded-xl text-xs font-bold shadow-sm">📲 WhatsApp</a>
                 ${currentUser.role === "manager" ? `<button onclick="deleteLead('${ld._key}')" class="px-3.5 py-2 bg-red-600 hover:bg-red-500 text-white rounded-xl text-xs font-bold shadow-sm">🗑️</button>` : ""}
               </div>
@@ -945,17 +1010,20 @@
     }
 
     function exportLeadsCSV() {
-      const rows = [["Lead ID", "Assigned Associate ID", "Associate Name", "Client Name", "Phone", "Project", "Budget", "Source", "Stage", "Client Result", "Next Followup", "Visit Date", "Manager Note"]];
+      const rows = [["Lead ID", "Target Associate ID", "Target Associate Name", "Priority", "Client Name", "Phone", "Project", "Budget", "Source", "Stage", "Client Result", "Next Followup", "Visit Date", "Updated By", "Manager Note"]];
       Object.values(portalData.leads || {}).forEach(ld => {
-        if (currentUser && currentUser.role === "associate" && (ld.assignedToId || "").toLowerCase() !== (currentUser.id || "").toLowerCase()) return;
+        const isBroadcast = (ld.assignedToId || "") === "ALL";
+        const isMine = (ld.assignedToId || "").toLowerCase() === (currentUser.id || "").toLowerCase();
+        if (currentUser && currentUser.role === "associate" && !isBroadcast && !isMine) return;
         rows.push([
-          ld.id || "", ld.assignedToId || "", ld.assignedToName || "",
+          ld.id || "", ld.assignedToId || "", ld.assignedToName || "", ld.priority || "Normal",
           ld.clientName || "", ld.clientPhone || "", ld.project || "",
           ld.budget || "", ld.source || "", ld.stage || "",
-          ld.clientResult || "", ld.nextFollowup || "", ld.visitDate || "", ld.managerNote || ""
+          ld.clientResult || "", ld.nextFollowup || "", ld.visitDate || "", ld.updatedBy || "", ld.managerNote || ""
         ]);
       });
-      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("
+");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
