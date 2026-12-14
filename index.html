@@ -370,20 +370,21 @@
   </footer>
 
   <script>
-    const PRIMARY_DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const CANDIDATE_URLS = [
-      PRIMARY_DB_URL,
+    const EXACT_DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const FALLBACK_DB_URLS = [
+      EXACT_DB_URL,
       localStorage.getItem("mv_custom_db_url"),
       "https://sunnydevanand-fe5ed-default-rtdb.firebaseio.com",
       "https://sunnydevanand-fe5ed-default-rtdb.europe-west1.firebasedatabase.app",
       "https://sunnydevanand-fe5ed.firebaseio.com"
     ].filter(Boolean);
 
-    let ACTIVE_DB_URL = PRIMARY_DB_URL;
+    let ACTIVE_DB_URL = EXACT_DB_URL;
     let activeRole = "manager";
     let currentUser = null;
     let managerSubTab = "leads";
     let syncTimer = null;
+    let watchdogTimer = null;
     let isFetching = false;
     let dirtyDrafts = {};
 
@@ -420,6 +421,10 @@
     }
 
     function setSyncStatus(ok, msg) {
+      if (watchdogTimer) {
+        clearTimeout(watchdogTimer);
+        watchdogTimer = null;
+      }
       const badge = document.getElementById("syncBadge");
       const alertBox = document.getElementById("rulesAlert");
       if (ok) {
@@ -459,7 +464,7 @@
       refreshUI(true);
     }
 
-    function readJsonp(url, timeoutMs = 4500) {
+    function readJsonp(url, timeoutMs = 2500) {
       return new Promise((resolve, reject) => {
         const cbName = "__mv_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
         const script = document.createElement("script");
@@ -496,21 +501,36 @@
       });
     }
 
-    async function fetchViaREST() {
-      if (isFetching) return true;
-      isFetching = true;
-      try {
-        const primaryUrl = normalizeBaseDbUrl(ACTIVE_DB_URL);
-        const fallbackUrls = Array.from(
-          new Set([primaryUrl, ...CANDIDATE_URLS].map(normalizeBaseDbUrl).filter(Boolean))
-        );
-        let lastStatus = 0;
-        let lastReason = "";
+    function armWatchdog() {
+      if (watchdogTimer) clearTimeout(watchdogTimer);
+      watchdogTimer = setTimeout(() => {
+        isFetching = false;
+        const badge = document.getElementById("syncBadge");
+        if (badge && badge.textContent.includes("Connecting")) {
+          setSyncStatus(
+            false,
+            `Connection timed out for <code>${ACTIVE_DB_URL}</code>.<br/>1) Firebase Console → <b>Realtime Database → Rules</b> me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish karein.<br/>2) Ya niche exact Database URL paste karke <b>Connect URL</b> dabayein.`
+          );
+        }
+      }, 4000);
+    }
 
-        for (const baseUrl of fallbackUrls) {
+    async function fetchViaREST() {
+      if (isFetching) return false;
+      isFetching = true;
+      armWatchdog();
+
+      const urlsToTry = Array.from(
+        new Set([normalizeBaseDbUrl(ACTIVE_DB_URL), ...FALLBACK_DB_URLS].map(normalizeBaseDbUrl).filter(Boolean))
+      );
+      let lastStatus = 0;
+      let lastReason = "";
+
+      try {
+        for (const baseUrl of urlsToTry) {
           try {
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 3500);
+            const timeoutId = setTimeout(() => controller.abort(), 2500);
             const res = await fetch(`${baseUrl}/.json?t=${Date.now()}`, {
               cache: "no-store",
               signal: controller.signal
@@ -553,11 +573,11 @@
               return false;
             }
           } catch (err) {
-            lastReason = err && err.name === "AbortError" ? "Timeout" : (err && err.message ? err.message : "Fetch error");
+            lastReason = err && err.name === "AbortError" ? "Timeout" : (err && err.message ? err.message : "Network error");
           }
 
           try {
-            const jData = await readJsonp(`${baseUrl}/.json`, 3000);
+            const jData = await readJsonp(`${baseUrl}/.json`, 2500);
             if (jData !== undefined) {
               ACTIVE_DB_URL = baseUrl;
               localStorage.setItem("mv_custom_db_url", baseUrl);
@@ -576,11 +596,8 @@
 
         setSyncStatus(
           false,
-          `Sync failed (${lastStatus || lastReason || "Error"}) for URLs: <code>${fallbackUrls.join(", ")}</code>.<br/>Firebase Console → <b>Build → Realtime Database → Data</b> ke upar dikhne wala exact URL neeche paste karke <b>Connect URL</b> dabayein (aur Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish rakhein).`
+          `Sync failed (${lastStatus || lastReason || "Error"}) on <code>${urlsToTry.join(" , ")}</code>.<br/>Firebase Console → <b>Build → Realtime Database → Data</b> ke upar dikhne wala exact URL neeche paste karke <b>Connect URL</b> dabayein.`
         );
-        return false;
-      } catch (outerErr) {
-        setSyncStatus(false, "Unexpected sync error. Please click Sync Now.");
         return false;
       } finally {
         isFetching = false;
@@ -1023,16 +1040,11 @@ Password: ${a.pass}`);
         const phoneClean = (ld.clientPhone || "").replace(/\D/g, "");
         const callHref = phoneClean ? `tel:${phoneClean}` : "#";
         const waLeadMsg = encodeURIComponent(
-          `*Helping Human Infratech — Lead Update*
-` +
-          `Client: ${ld.clientName || "—"} (${ld.clientPhone || "—"})
-` +
-          `Project: ${ld.project || "—"} • Budget: ${ld.budget || "—"}
-` +
-          `Associate: ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})
-` +
-          `Stage: ${stage}
-` +
+          `*Helping Human Infratech — Lead Update*\n` +
+          `Client: ${ld.clientName || "—"} (${ld.clientPhone || "—"})\n` +
+          `Project: ${ld.project || "—"} • Budget: ${ld.budget || "—"}\n` +
+          `Associate: ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})\n` +
+          `Stage: ${stage}\n` +
           `Client Outcome: ${clientResultVal || "Pending update"}`
         );
 
@@ -1119,8 +1131,7 @@ Password: ${a.pass}`);
           ld.clientResult || "", ld.nextFollowup || "", ld.visitDate || "", ld.updatedBy || "", ld.managerNote || ""
         ]);
       });
-      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("
-");
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -1128,15 +1139,28 @@ Password: ${a.pass}`);
       a.click();
     }
 
+    function manualSync() {
+      isFetching = false;
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = "⏳ Connecting...";
+      badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm flex items-center gap-1.5";
+      fetchViaREST();
+    }
+
     function initSync() {
       fetchViaREST();
       if (syncTimer) clearInterval(syncTimer);
-      syncTimer = setInterval(fetchViaREST, 5000);
+      syncTimer = setInterval(() => {
+        if (!isFetching) fetchViaREST();
+      }, 5000);
     }
 
     const savedUrl = normalizeBaseDbUrl(localStorage.getItem("mv_custom_db_url") || ACTIVE_DB_URL);
-    if (savedUrl && document.getElementById("customDbUrlInput")) document.getElementById("customDbUrlInput").value = savedUrl;
+    if (savedUrl && document.getElementById("customDbUrlInput")) {
+      document.getElementById("customDbUrlInput").value = savedUrl;
+    }
     initSync();
   </script>
+
 </body>
 </html>
