@@ -13,6 +13,7 @@
     body {
       font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top left, #ecfdf5 0%, #f8fafc 45%, #eef2ff 100%);
+      overflow-anchor: none;
     }
     .glass-card {
       background: rgba(255, 255, 255, 0.96);
@@ -213,7 +214,6 @@
           </div>
         </div>
 
-        <!-- 2 PROMINENT BUTTONS: 1) JISNE FOLLOW-UP KAR DIYA  2) JISNE FOLLOW-UP NHI KIA -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button
             id="btnShowDoneAssociates"
@@ -482,10 +482,11 @@
     let activeRole = "manager";
     let currentUser = null;
     let managerSubTab = "leads";
-    let targetViewMode = "DONE"; // "DONE" or "NOT_DONE"
+    let targetViewMode = "DONE";
     let syncTimer = null;
     let isFetching = false;
     let dirtyDrafts = {};
+    let lastRenderedLeadsSnapshot = "";
 
     let portalData = {
       config: {
@@ -552,6 +553,7 @@
     }
 
     function applyIncomingData(val) {
+      const prevAssocJson = JSON.stringify(portalData.associates || {});
       if (val && typeof val === "object") {
         if (val.samConfig) {
           portalData.config = Object.assign({ mgrUser: "sam01", mgrPass: "999" }, val.samConfig);
@@ -561,7 +563,9 @@
         }
         portalData.leads = val.samLeads || {};
       }
-      populateAssociateDropdowns();
+      if (JSON.stringify(portalData.associates || {}) !== prevAssocJson) {
+        populateAssociateDropdowns();
+      }
       refreshUI(true);
     }
 
@@ -785,6 +789,7 @@
       }
 
       dirtyDrafts = {};
+      lastRenderedLeadsSnapshot = "";
       document.getElementById("loginCard").classList.add("hidden");
       document.getElementById("roleTabsBar").classList.add("hidden");
       document.getElementById("dashboardSection").classList.remove("hidden");
@@ -794,6 +799,7 @@
     function logout() {
       currentUser = null;
       dirtyDrafts = {};
+      lastRenderedLeadsSnapshot = "";
       document.getElementById("loginPass").value = "";
       document.getElementById("dashboardSection").classList.add("hidden");
       document.getElementById("loginCard").classList.remove("hidden");
@@ -802,6 +808,7 @@
 
     function switchManagerTab(tab) {
       managerSubTab = tab;
+      lastRenderedLeadsSnapshot = "";
       ["leads", "associates"].forEach(t => {
         const btn = document.getElementById("subbtn-" + t);
         if (t === tab) {
@@ -914,17 +921,14 @@
       tbody.innerHTML = "";
       Object.entries(portalData.associates || {}).forEach(([key, a]) => {
         const uid = a.id || key;
-        const msg = encodeURIComponent(`Helping Human Infratech - Associate Lead Panel
-Link: ${window.location.href}
-Username: ${uid}
-Password: ${a.pass}`);
+        const msg = encodeURIComponent(`Helping Human Infratech - Associate Lead Panel\nLink: ${window.location.href}\nUsername: ${uid}\nPassword: ${a.pass}`);
         const waUrl = a.phone ? `https://wa.me/${a.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
         tbody.innerHTML += `
           <tr class="hover:bg-slate-50">
-            <td class="p-2.5"><input type="text" id="aname-${key}" value="${(a.name || "").replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
-            <td class="p-2.5"><input type="text" id="auid-${key}" value="${uid.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-bold" /></td>
-            <td class="p-2.5"><input type="text" id="apass-${key}" value="${String(a.pass || "").replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" /></td>
-            <td class="p-2.5"><input type="text" id="aphone-${key}" value="${String(a.phone || "").replace(/"/g, '&quot;')}" placeholder="9198..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
+            <td class="p-2.5"><input type="text" id="aname-${key}" value="${(a.name || "").replace(/"/g, '"')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
+            <td class="p-2.5"><input type="text" id="auid-${key}" value="${uid.replace(/"/g, '"')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-bold" /></td>
+            <td class="p-2.5"><input type="text" id="apass-${key}" value="${String(a.pass || "").replace(/"/g, '"')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" /></td>
+            <td class="p-2.5"><input type="text" id="aphone-${key}" value="${String(a.phone || "").replace(/"/g, '"')}" placeholder="9198..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
             <td class="p-2.5 flex flex-wrap gap-1.5">
               <button onclick="updateAssociateRow('${key}')" class="px-2.5 py-1.5 bg-emerald-800 text-white rounded-lg text-xs font-bold">💾 Save</button>
               <a href="${waUrl}" target="_blank" class="px-2.5 py-1.5 bg-green-600 text-white rounded-lg text-xs font-bold">📲 WhatsApp</a>
@@ -1196,6 +1200,7 @@ Password: ${a.pass}`);
 
     function selectTargetViewMode(mode) {
       targetViewMode = mode === "NOT_DONE" ? "NOT_DONE" : "DONE";
+      lastRenderedLeadsSnapshot = "";
       const btnDone = document.getElementById("btnShowDoneAssociates");
       const btnNotDone = document.getElementById("btnShowNotDoneAssociates");
       const heading = document.getElementById("targetListHeading");
@@ -1218,12 +1223,14 @@ Password: ${a.pass}`);
     function setTargetReportToday() {
       const el = document.getElementById("targetReportDate");
       if (el) el.value = getTodayISO();
+      lastRenderedLeadsSnapshot = "";
       renderLeads(false);
     }
 
     function setTargetReportAllDates() {
       const el = document.getElementById("targetReportDate");
       if (el) el.value = "";
+      lastRenderedLeadsSnapshot = "";
       renderLeads(false);
     }
 
@@ -1238,24 +1245,45 @@ Password: ${a.pass}`);
       document.getElementById("filterAssoc").value = "";
       document.getElementById("filterStage").value = "";
       document.getElementById("filterSearch").value = "";
+      lastRenderedLeadsSnapshot = "";
       renderLeads(false);
     }
 
     function renderLeads(isFromPoll = false) {
-      if (isFromPoll && document.activeElement && document.activeElement.closest("#leadsCardsContainer")) {
-        return;
+      if (isFromPoll) {
+        if (Object.keys(dirtyDrafts).length > 0) return;
+        if (document.activeElement && document.activeElement.closest("#leadsCardsContainer")) return;
       }
 
       const container = document.getElementById("leadsCardsContainer");
       const assocFilter = document.getElementById("filterAssoc").value;
       const stageFilter = document.getElementById("filterStage").value;
       const searchQ = (document.getElementById("filterSearch").value || "").trim().toLowerCase();
+      const targetFilterDate = (document.getElementById("targetReportDate") && document.getElementById("targetReportDate").value) || "";
+
+      const currentSnapshot = JSON.stringify({
+        leads: portalData.leads || {},
+        assocFilter,
+        stageFilter,
+        searchQ,
+        targetFilterDate,
+        targetViewMode,
+        role: currentUser && currentUser.role,
+        uid: currentUser && currentUser.id
+      });
+
+      if (isFromPoll && currentSnapshot === lastRenderedLeadsSnapshot) {
+        return;
+      }
+      lastRenderedLeadsSnapshot = currentSnapshot;
+
+      const savedScrollX = window.scrollX;
+      const savedScrollY = window.scrollY;
 
       const entries = Object.entries(portalData.leads || {}).map(([key, val]) => ({ ...val, _key: key }));
       entries.sort((a, b) => (b.updatedAt || b.createdAt || b._key || "").localeCompare(a.updatedAt || a.createdAt || a._key || ""));
 
       const todayStr = getTodayISO();
-      const targetFilterDate = (document.getElementById("targetReportDate") && document.getElementById("targetReportDate").value) || "";
 
       let total = 0, targetDoneCount = 0, targetMissedCount = 0, visitDone = 0, booked = 0, shown = 0;
       let html = "";
@@ -1369,18 +1397,12 @@ Password: ${a.pass}`);
         const phoneClean = (ld.clientPhone || "").replace(/\D/g, "");
         const callHref = phoneClean ? `tel:${phoneClean}` : "#";
         const waLeadMsg = encodeURIComponent(
-          `*Helping Human Infratech — Client Follow-Up Update*
-` +
-          `Client: ${ld.clientName || "—"} (${ld.clientPhone || "—"})
-` +
-          `Project: ${ld.project || "—"} • Budget: ${ld.budget || "—"}
-` +
-          `Associate: ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})
-` +
-          `Target Date: ${targetDate || "—"} (${isTargetDone ? "Done" : "Not Done"})
-` +
-          `Stage: ${stage}
-` +
+          `*Helping Human Infratech — Client Follow-Up Update*\n` +
+          `Client: ${ld.clientName || "—"} (${ld.clientPhone || "—"})\n` +
+          `Project: ${ld.project || "—"} • Budget: ${ld.budget || "—"}\n` +
+          `Associate: ${ld.assignedToName || "—"} (${ld.assignedToId || "—"})\n` +
+          `Target Date: ${targetDate || "—"} (${isTargetDone ? "Done" : "Not Done"})\n` +
+          `Stage: ${stage}\n` +
           `Latest Output: ${clientResultVal || "Pending"}`
         );
 
@@ -1586,6 +1608,8 @@ Password: ${a.pass}`);
       } else {
         container.innerHTML = html;
       }
+
+      window.scrollTo(savedScrollX, savedScrollY);
     }
 
     function exportLeadsCSV() {
@@ -1616,6 +1640,7 @@ Password: ${a.pass}`);
 
     function manualSync() {
       isFetching = false;
+      lastRenderedLeadsSnapshot = "";
       const badge = document.getElementById("syncBadge");
       badge.textContent = "⏳ Connecting...";
       badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm flex items-center gap-1.5";
