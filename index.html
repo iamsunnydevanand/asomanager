@@ -316,7 +316,7 @@
         <form onsubmit="giveNewLead(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Target Associate(s) *</label>
-            <select id="lAssignAssoc" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none font-semibold"></select>
+            <select id="lAssignAssoc" required onchange="onAssignAssocChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none font-semibold"></select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Client Name *</label>
@@ -368,7 +368,11 @@
             <label class="block text-xs font-bold text-slate-600 mb-1.5">1st Follow-Up Target Date</label>
             <input type="date" id="lFollowupDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
-          <div class="sm:col-span-2 lg:col-span-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Associate Telegram ID</label>
+            <input type="text" id="lAssocTgId" placeholder="e.g. 5528821619" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/40 focus:bg-white text-sm font-mono focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-2">
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Manager Instruction / Note</label>
             <input type="text" id="lManagerNote" placeholder="e.g. Call today & pitch Phase 2 visit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
@@ -1044,6 +1048,18 @@ Password: ${a.pass}`);
       });
     }
 
+        function onAssignAssocChange() {
+      const sel = document.getElementById("lAssignAssoc");
+      const tgInp = document.getElementById("lAssocTgId");
+      if (!sel || !tgInp) return;
+      const assocId = sel.value;
+      if (!assocId) {
+        tgInp.value = "";
+        return;
+      }
+      tgInp.value = getAssociateChatId(assocId);
+    }
+
     async function giveNewLead(e) {
       e.preventDefault();
       const btn = document.getElementById("giveLeadBtn");
@@ -1107,7 +1123,17 @@ Password: ${a.pass}`);
       btn.textContent = "📤 Send Lead";
 
       if (ok) {
-        const assocChatId = getAssociateChatId(targetVal);
+        const tgInp = document.getElementById("lAssocTgId");
+        const manualTgId = tgInp ? tgInp.value.trim() : "";
+        const assocChatId = manualTgId || getAssociateChatId(targetVal);
+        if (manualTgId && targetVal) {
+          const updatedAssoc = Object.assign({}, assocObj, {
+            id: assocObj.id || targetVal,
+            name: assocObj.name || targetVal,
+            tgChatId: manualTgId
+          });
+          writePathREST(`associates/${encodeURIComponent(targetVal)}`, updatedAssoc, "PATCH");
+        }
         if (assocChatId) {
           sendTelegramMessage(
             assocChatId,
@@ -1115,6 +1141,7 @@ Password: ${a.pass}`);
           );
         }
         e.target.reset();
+        if (tgInp) tgInp.value = "";
         setTimeout(() => {
           alert(`✅ Lead ${leadObj.assignedToName} (${targetVal}) ko assign kar di gayi hai!`);
         }, 20);
