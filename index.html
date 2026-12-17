@@ -1167,9 +1167,19 @@ Password: ${a.pass}`);
     async function markTargetLeadDone(leadId) {
       const existing = (portalData.leads && portalData.leads[leadId]) || {};
       const historyArr = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
+
+      const chatInp = document.getElementById("chat-input-" + leadId);
+      const typedDraft = chatInp ? chatInp.value.trim() : "";
+
       const lastAssocMsg = historyArr.slice().reverse().find(h => h.type !== "MANAGER_SCHEDULE" && h.senderRole !== "manager");
-      const summaryText = (lastAssocMsg && (lastAssocMsg.text || lastAssocMsg.result))
-        ? `✅ Lead Done (Target Complete) — ${lastAssocMsg.text || lastAssocMsg.result}`
+      const prevMsgText = (lastAssocMsg && (lastAssocMsg.text || lastAssocMsg.result))
+        ? String(lastAssocMsg.text || lastAssocMsg.result).replace(/^✅\s*Lead Done\s*(?:\(Target Complete\))?\s*[—:-]*\s*/i, "").trim()
+        : "";
+
+      const finalOutputText = typedDraft || prevMsgText || (existing.clientResult && existing.clientResult !== "Lead Done" ? existing.clientResult : "");
+
+      const chatDisplayText = finalOutputText
+        ? `✅ Lead Done — Output: ${finalOutputText}`
         : `✅ Lead Done — Target Completed`;
 
       const completedCount = historyArr.filter(h => h.type !== "MANAGER_SCHEDULE").length + 1;
@@ -1181,16 +1191,18 @@ Password: ${a.pass}`);
         followupLabel: "Lead Done",
         date: getTodayISO(),
         stage: existing.stage || "Follow-Up Completed",
-        text: summaryText,
-        result: summaryText,
+        text: chatDisplayText,
+        result: chatDisplayText,
         by: currentUser.name || currentUser.id,
         at: new Date().toISOString()
       });
 
+      if (chatInp) chatInp.value = "";
+
       const patch = {
         targetFollowupDone: true,
         followupCompletedOn: getTodayISO(),
-        clientResult: (lastAssocMsg && (lastAssocMsg.text || lastAssocMsg.result)) || existing.clientResult || "Lead Done",
+        clientResult: finalOutputText || "Lead Done",
         followupHistory: historyArr,
         updatedBy: `${currentUser.name} (${currentUser.id})`,
         updatedAt: new Date().toISOString()
@@ -1200,10 +1212,13 @@ Password: ${a.pass}`);
       if (ok) {
         sendTelegramMessage(
           MANAGER_TG_CHAT_ID,
-          `✅ Lead Done Notification!\nAssociate: ${currentUser.name || currentUser.id} (${currentUser.id})\nClient: ${existing.clientName || "—"} (${existing.clientPhone || "—"})\nProject: ${existing.project || "—"}\nTarget Date: ${existing.targetFollowupDate || existing.nextFollowup || "—"}\nDate: ${getTodayISO()}`
+          `✅ Lead Done Notification!\nAssociate: ${currentUser.name || currentUser.id} (${currentUser.id})\nClient: ${existing.clientName || "—"} (${existing.clientPhone || "—"})\nProject: ${existing.project || "—"}\nTarget Date: ${existing.targetFollowupDate || existing.nextFollowup || "—"}${finalOutputText ? "\nOutput: " + finalOutputText : ""}\nDate: ${getTodayISO()}`
         );
       }
-      setTimeout(() => alert("✅ Lead Done mark ho gaya! Ab Manager panel me Done show hoga."), 20);
+      renderLeads(false);
+      const scroller = document.getElementById("chat-scroll-" + leadId);
+      if (scroller) scroller.scrollTop = scroller.scrollHeight;
+      setTimeout(() => alert("✅ Lead Done aur Output chat me save ho gaya!"), 20);
     }
 
     async function setNextFollowupByManager(leadId) {
@@ -1614,7 +1629,7 @@ Please follow up and click Lead Done on the portal.`);
                   type="text"
                   id="chat-input-${ld._key}"
                   onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatMessage('${ld._key}');}"
-                  placeholder="${currentUser.role === 'manager' ? otherName + ' ko message bhejein...' : 'Manager ko message bhejein...'}"
+                  placeholder="${currentUser.role === 'manager' ? otherName + ' ko message bhejein...' : 'Message ya follow-up output likhein...'}"
                   class="flex-1 px-3.5 py-2 rounded-full border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition"
                 />
                 <button
