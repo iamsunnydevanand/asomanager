@@ -557,9 +557,41 @@
       return "";
     }
 
+    async function resolveTelegramChatId(rawId) {
+      const cleaned = String(rawId || "").trim();
+      if (!cleaned) return "";
+      if (/^-?\d+$/.test(cleaned)) return cleaned;
+      const uname = cleaned.replace(/^@+/, "").toLowerCase();
+      if (!uname || !TG_BOT_TOKEN) return cleaned;
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/getUpdates?limit=100`, { cache: "no-store" });
+        const data = await res.json().catch(() => null);
+        if (data && data.ok && Array.isArray(data.result)) {
+          for (let i = data.result.length - 1; i >= 0; i--) {
+            const upd = data.result[i] || {};
+            const msg = upd.message || upd.edited_message || upd.callback_query?.message || {};
+            const chat = msg.chat || upd.my_chat_member?.chat || {};
+            const from = msg.from || upd.my_chat_member?.from || {};
+            const cUser = String(chat.username || from.username || "").toLowerCase().replace(/^@+/, "");
+            if (cUser && cUser === uname && chat.id) {
+              return String(chat.id);
+            }
+          }
+        }
+      } catch (e) {}
+      return cleaned;
+    }
+
     async function sendTelegramMessage(chatId, text) {
-      const targetChat = String(chatId || "").trim();
+      const resolvedChat = await resolveTelegramChatId(chatId);
+      const targetChat = String(resolvedChat || "").trim();
       if (!TG_BOT_TOKEN || !targetChat || !text) return { ok: false, description: "Missing Chat ID or token" };
+      if (!/^-?\d+$/.test(targetChat)) {
+        return {
+          ok: false,
+          description: `Username (${targetChat}) ka numeric Chat ID nahi mila. Us user se bot ko /start karwayein ya numeric Chat ID daalein.`
+        };
+      }
       try {
         const res = await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
           method: "POST",
@@ -573,7 +605,7 @@
         if (!res.ok || !data.ok) {
           return { ok: false, description: (data && data.description) || `HTTP ${res.status}` };
         }
-        return { ok: true };
+        return { ok: true, chatId: targetChat };
       } catch (e) {
         return { ok: false, description: (e && e.message) || "Network error" };
       }
