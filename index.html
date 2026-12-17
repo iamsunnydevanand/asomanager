@@ -571,6 +571,7 @@
     let targetViewMode = "DONE";
     let syncTimer = null;
     let isFetching = false;
+    let needsRefetchAfterCurrent = false;
     let dirtyDrafts = {};
     let lastRenderedLeadsSnapshot = "";
 
@@ -751,6 +752,10 @@
         return false;
       } finally {
         isFetching = false;
+        if (needsRefetchAfterCurrent) {
+          needsRefetchAfterCurrent = false;
+          setTimeout(() => fetchViaREST(), 120);
+        }
       }
     }
 
@@ -808,7 +813,13 @@
           return false;
         }
         setSyncStatus(true);
-        fetchViaREST();
+        if (isFetching) {
+          needsRefetchAfterCurrent = true;
+        } else {
+          fetchViaREST();
+        }
+        lastRenderedLeadsSnapshot = "";
+        renderLeads(false);
         return true;
       } catch (err) {
         alert("Firebase par save nahi ho pa raha. Internet connection aur Firebase Rules check karein.");
