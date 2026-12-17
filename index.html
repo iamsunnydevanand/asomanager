@@ -295,10 +295,10 @@
 
       <div id="managerSubNav" class="hidden grid grid-cols-2 gap-2.5">
         <button id="subbtn-leads" onclick="switchManagerTab('leads')" class="subtab-active py-3 px-4 rounded-2xl text-xs font-bold border transition-all active:scale-95">
-          1. Give Lead &amp; Monitor Associate Outcomes
+1. Give Lead &amp; Monitor Associate Outcomes
         </button>
         <button id="subbtn-associates" onclick="switchManagerTab('associates')" class="py-3 px-4 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all active:scale-95">
-          2. Manage Associates &amp; Manager Login
+2. Manage Associates &amp; Manager Login
         </button>
       </div>
 
@@ -399,8 +399,8 @@
         </div>
 
         <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4 anim-card">
-          <h3 class="text-base font-extrabold text-slate-900">👥 Team Associates (Create / Edit / Delete)</h3>
-          <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900">👥 Team Associates (Create / Edit / Delete + Telegram ID)</h3>
+          <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-6 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
             <div>
               <label class="block text-xs font-bold text-slate-600 mb-1">Associate Name *</label>
               <input type="text" id="newAssocName" required placeholder="e.g. Amit Kumar" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
@@ -417,6 +417,10 @@
               <label class="block text-xs font-bold text-slate-600 mb-1">WhatsApp No.</label>
               <input type="tel" id="newAssocPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
             </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Telegram Chat ID</label>
+              <input type="text" id="newAssocTgId" placeholder="e.g. 5528821619" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
             <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm transition">
               + Add Associate
             </button>
@@ -430,6 +434,7 @@
                   <th class="p-3">Username / ID</th>
                   <th class="p-3">Password</th>
                   <th class="p-3">WhatsApp</th>
+                  <th class="p-3">Telegram ID</th>
                   <th class="p-3">Actions</th>
                 </tr>
               </thead>
@@ -530,6 +535,34 @@
       });
     });
 
+    const TG_BOT_TOKEN = "9105051060:AAEDbcKC10W2VthTennNxGzHk-7kQYZziqM";
+    const MANAGER_TG_CHAT_ID = "5528821619";
+
+    function getAssociateChatId(assocId) {
+      if (!assocId) return "";
+      const direct = (portalData.associates || {})[assocId];
+      if (direct && direct.tgChatId) return String(direct.tgChatId).trim();
+      const found = Object.values(portalData.associates || {}).find(
+        a => (a && (a.id === assocId || a.name === assocId)) && a.tgChatId
+      );
+      return found ? String(found.tgChatId).trim() : "";
+    }
+
+    async function sendTelegramMessage(chatId, text) {
+      const targetChat = String(chatId || "").trim();
+      if (!TG_BOT_TOKEN || !targetChat || !text) return;
+      try {
+        await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: targetChat,
+            text: text
+          })
+        });
+      } catch (e) {}
+    }
+
     const EXACT_DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app";
     let ACTIVE_DB_URL = EXACT_DB_URL;
     let activeRole = "manager";
@@ -547,8 +580,8 @@
         mgrPass: "999"
       },
       associates: {
-        "amit01": { id: "amit01", name: "Amit Kumar", pass: "1234", phone: "" },
-        "rahul123": { id: "rahul123", name: "Rahul", pass: "1234", phone: "" }
+        "amit01": { id: "amit01", name: "Amit Kumar", pass: "1234", phone: "", tgChatId: "" },
+        "rahul123": { id: "rahul123", name: "Rahul", pass: "1234", phone: "", tgChatId: "" }
       },
       leads: {}
     };
@@ -945,8 +978,9 @@
       const name = document.getElementById("newAssocName").value.trim();
       const pass = document.getElementById("newAssocPass").value.trim();
       const phone = document.getElementById("newAssocPhone").value.trim();
+      const tgChatId = document.getElementById("newAssocTgId").value.trim();
 
-      const ok = await writePathREST(`associates/${encodeURIComponent(id)}`, { id, name, pass, phone }, "PUT");
+      const ok = await writePathREST(`associates/${encodeURIComponent(id)}`, { id, name, pass, phone, tgChatId }, "PUT");
       if (ok) e.target.reset();
     }
 
@@ -955,12 +989,14 @@
       const uid = document.getElementById("auid-" + key).value.trim();
       const pass = document.getElementById("apass-" + key).value.trim();
       const phone = document.getElementById("aphone-" + key).value.trim();
+      const tgEl = document.getElementById("atgid-" + key);
+      const tgChatId = tgEl ? tgEl.value.trim() : "";
       if (!name || !uid || !pass) return alert("Name, Username aur Password khali nahi chhod sakte!");
 
       if (uid !== key) {
         await writePathREST(`associates/${encodeURIComponent(key)}`, null, "DELETE");
       }
-      const ok = await writePathREST(`associates/${encodeURIComponent(uid)}`, { id: uid, name, pass, phone }, "PUT");
+      const ok = await writePathREST(`associates/${encodeURIComponent(uid)}`, { id: uid, name, pass, phone, tgChatId }, "PUT");
       if (ok) alert("✅ Associate credentials updated!");
     }
 
@@ -986,6 +1022,7 @@ Password: ${a.pass}`);
             <td class="p-2.5"><input type="text" id="auid-${key}" value="${uid.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-bold" /></td>
             <td class="p-2.5"><input type="text" id="apass-${key}" value="${String(a.pass || "").replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" /></td>
             <td class="p-2.5"><input type="text" id="aphone-${key}" value="${String(a.phone || "").replace(/"/g, '&quot;')}" placeholder="9198..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
+            <td class="p-2.5"><input type="text" id="atgid-${key}" value="${String(a.tgChatId || "").replace(/"/g, '&quot;')}" placeholder="Telegram ID" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" /></td>
             <td class="p-2.5 flex flex-wrap gap-1.5">
               <button onclick="updateAssociateRow('${key}')" class="px-2.5 py-1.5 bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-white rounded-lg text-xs font-bold transition">💾 Save</button>
               <a href="${waUrl}" target="_blank" class="px-2.5 py-1.5 bg-green-600 hover:bg-green-500 active:scale-95 text-white rounded-lg text-xs font-bold transition">📲 WhatsApp</a>
@@ -1059,6 +1096,13 @@ Password: ${a.pass}`);
       btn.textContent = "📤 Send Lead";
 
       if (ok) {
+        const assocChatId = getAssociateChatId(targetVal);
+        if (assocChatId) {
+          sendTelegramMessage(
+            assocChatId,
+            `📥 Nayi Lead Assign Hui Hai!\nAssociate: ${leadObj.assignedToName} (${targetVal})\nClient: ${leadObj.clientName} (${leadObj.clientPhone})\nProject: ${leadObj.project}${leadObj.budget ? "\nBudget: " + leadObj.budget : ""}${initialFollowup ? "\nTarget Date: " + initialFollowup : ""}${initialNote ? "\nNote: " + initialNote : ""}`
+          );
+        }
         e.target.reset();
         setTimeout(() => {
           alert(`✅ Lead ${leadObj.assignedToName} (${targetVal}) ko assign kar di gayi hai!`);
@@ -1141,7 +1185,13 @@ Password: ${a.pass}`);
         updatedAt: new Date().toISOString()
       };
 
-      await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
+      const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
+      if (ok) {
+        sendTelegramMessage(
+          MANAGER_TG_CHAT_ID,
+          `✅ Lead Done Notification!\nAssociate: ${currentUser.name || currentUser.id} (${currentUser.id})\nClient: ${existing.clientName || "—"} (${existing.clientPhone || "—"})\nProject: ${existing.project || "—"}\nTarget Date: ${existing.targetFollowupDate || existing.nextFollowup || "—"}\nDate: ${getTodayISO()}`
+        );
+      }
       setTimeout(() => alert("✅ Lead Done mark ho gaya! Ab Manager panel me Done show hoga."), 20);
     }
 
@@ -1197,6 +1247,13 @@ Password: ${a.pass}`);
 
       const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
       if (ok) {
+        const assocChatId = getAssociateChatId(existing.assignedToId);
+        if (assocChatId) {
+          sendTelegramMessage(
+            assocChatId,
+            `🎯 Naya Follow-Up Target Set Hua Hai!\nClient: ${existing.clientName || "—"} (${existing.clientPhone || "—"})\nProject: ${existing.project || "—"}\nTarget Date: ${newDate}${timeText}${newNote ? "\nNote: " + newNote : ""}`
+          );
+        }
         renderLeads(false);
         setTimeout(() => alert(`✅ ${roundLabel} Target (${newDate}${timeText}) set ho gaya!`), 20);
       }
@@ -1204,12 +1261,23 @@ Password: ${a.pass}`);
 
     async function reassignLead(leadId, newAssocId) {
       if (!newAssocId) return;
+      const existing = (portalData.leads && portalData.leads[leadId]) || {};
       const assoc = (portalData.associates || {})[newAssocId] || Object.values(portalData.associates || {}).find(a => (a.id || "") === newAssocId) || {};
-      await writePathREST(`samLeads/${leadId}`, {
+      const newName = assoc.name || newAssocId;
+      const ok = await writePathREST(`samLeads/${leadId}`, {
         assignedToId: newAssocId,
-        assignedToName: assoc.name || newAssocId,
+        assignedToName: newName,
         updatedAt: new Date().toISOString()
       }, "PATCH");
+      if (ok) {
+        const assocChatId = getAssociateChatId(newAssocId);
+        if (assocChatId) {
+          sendTelegramMessage(
+            assocChatId,
+            `🔁 Lead Reassign Hui Hai!\nClient: ${existing.clientName || "—"} (${existing.clientPhone || "—"})\nProject: ${existing.project || "—"}\nTarget Date: ${existing.targetFollowupDate || existing.nextFollowup || "—"}`
+          );
+        }
+      }
     }
 
     function sendWhatsAppReminder(leadId) {
