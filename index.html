@@ -1267,7 +1267,7 @@ Project: ${project}${budget ? "\nBudget: " + budget : ""}${followupDate ? "\nFol
         btn.textContent = "📤 Send Lead";
         return alert("Please select an Associate!");
       }
-      const assocObj = (portalData.associates || {})[targetVal] || Object.values(portalData.associates || {}).find(a => (a.id || "") === targetVal) || {};
+      const assocObj = (portalData.associates || {})[targetVal] || Object.values(portalData.associates || {}).find(a => a && String(a.id || "").trim().toLowerCase() === String(targetVal).trim().toLowerCase()) || {};
 
       const initialFollowup = document.getElementById("lFollowupDate").value;
       const initialNote = document.getElementById("lManagerNote").value.trim();
@@ -1375,6 +1375,7 @@ Project: ${project}${budget ? "\nBudget: " + budget : ""}${followupDate ? "\nFol
       };
 
       if (inp) inp.value = "";
+      delete dirtyDrafts[leadId];
       await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
       renderLeads(false);
       const scroller = document.getElementById("chat-scroll-" + leadId);
@@ -1415,6 +1416,7 @@ Project: ${project}${budget ? "\nBudget: " + budget : ""}${followupDate ? "\nFol
       });
 
       if (chatInp) chatInp.value = "";
+      delete dirtyDrafts[leadId];
 
       const resolvedTargetDate = existing.targetFollowupDate || existing.nextFollowup || getTodayISO();
       const patch = {
@@ -1488,6 +1490,7 @@ Project: ${project}${budget ? "\nBudget: " + budget : ""}${followupDate ? "\nFol
       };
 
       if (fupEl) fupEl.value = "";
+      delete dirtyDrafts[leadId];
       if (timeEl) timeEl.value = "";
       if (noteEl) noteEl.value = "";
 
