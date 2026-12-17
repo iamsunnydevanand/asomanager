@@ -2,254 +2,533 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lead Desk — Helping Human Infratech Pvt. Ltd.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Senior Associate Manager & Associate Lead Desk — Helping Human Infratech Pvt. Ltd.</title>
   <link rel="icon" type="image/png" href="./logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top left, #ecfdf5 0%, #f8fafc 45%, #eef2ff 100%);
       overflow-anchor: none;
     }
-    .tab-active {
-      background: #065f46;
-      color: #fff;
-      border-color: #065f46;
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes cardSlideUp {
+      0% { opacity: 0; transform: translateY(16px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes bubbleSpring {
+      0% { opacity: 0; transform: translateY(8px) scale(0.95); }
+      70% { opacity: 1; transform: translateY(-1px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(240%) skewX(-18deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+    }
+    @keyframes popInBadge {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .anim-card {
+      animation: cardSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .anim-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 32px -12px rgba(6, 78, 59, 0.16);
+    }
+    .anim-bubble {
+      animation: bubbleSpring 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .anim-float {
+      animation: floatSoft 3.6s ease-in-out infinite;
+    }
+    .anim-badge {
+      animation: popInBadge 0.24s ease-out both;
+    }
+    .sync-live-pulse {
+      animation: pulseGlow 2s infinite;
+    }
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: shimmerSweep 2.8s infinite;
+      pointer-events: none;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+    }
+    .role-pill-active {
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 10px 22px -4px rgba(5, 150, 105, 0.38);
+      transform: translateY(-1px);
+    }
+    .subtab-active {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 6px 14px rgba(4, 120, 87, 0.28);
+      transform: translateY(-1px);
+    }
+    .logo-frame {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(16, 185, 129, 0.18);
     }
   </style>
 </head>
-<body class="min-h-screen text-slate-800 pb-16">
+<body class="min-h-screen text-slate-800 pb-20 selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- SIMPLE HEADER -->
-  <header class="bg-emerald-950 text-white sticky top-0 z-40 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
-          <img src="./logo.png" alt="Logo" class="w-full h-full object-contain" onerror="handleLogoFallback(this)" />
-          <span style="display:none" class="font-extrabold text-sm text-emerald-900">HH</span>
-        </div>
-        <div>
-          <h1 class="text-sm sm:text-base font-extrabold leading-tight">Helping Human Infratech Pvt. Ltd.</h1>
-          <p class="text-[11px] text-emerald-200">Magadh Vatika • Lead Desk</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <span id="syncBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white">⏳ Connecting...</span>
-        <button onclick="manualSync()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white/15 hover:bg-white/25 transition">🔄</button>
-      </div>
+  <!-- MINIMAL TOP NAV BAR: ONLY LIVE SYNC + SYNC NOW -->
+  <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white shadow-xl sticky top-0 z-40 border-b border-emerald-800/60">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-end gap-2.5">
+      <span id="syncBadge" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm flex items-center gap-1.5 transition-all">
+        ⏳ Connecting...
+      </span>
+      <button onclick="manualSync()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 active:scale-95 border border-white/25 transition-all flex items-center gap-1.5">
+        <span>🔄</span><span>Sync Now</span>
+      </button>
     </div>
   </header>
 
-  <!-- DB ERROR ALERT -->
-  <div id="rulesAlert" class="hidden max-w-5xl mx-auto mt-3 px-4">
-    <div class="bg-red-50 border border-red-300 text-red-900 p-3 rounded-xl text-xs space-y-2">
-      <p id="rulesAlertText" class="font-bold">Firebase URL / Rules check karein:</p>
-      <div class="flex flex-wrap gap-2">
-        <input type="text" id="customDbUrlInput" value="https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 min-w-[220px] px-3 py-1.5 rounded-lg border border-red-300 bg-white font-mono text-xs" />
-        <button onclick="saveCustomDbUrl()" class="px-3.5 py-1.5 bg-red-700 text-white rounded-lg font-bold text-xs">Connect</button>
+  <div id="rulesAlert" class="hidden max-w-6xl mx-auto mt-4 px-4">
+    <div class="bg-red-50 border border-red-200 border-l-4 border-l-red-600 text-red-900 p-4 rounded-2xl shadow-sm text-xs sm:text-sm space-y-2.5 anim-card">
+      <p class="font-bold">🔒 Firebase Database URL / Rules Check:</p>
+      <p id="rulesAlertText">Realtime Database Rules me <code>{ "rules": { ".read": true, ".write": true } }</code> Publish karein ya exact DB URL paste karein:</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <input type="text" id="customDbUrlInput" placeholder="https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app" value="https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 min-w-[240px] px-3 py-2 rounded-xl border border-red-300 bg-white text-xs font-mono text-slate-800" />
+        <button onclick="saveCustomDbUrl()" class="px-4 py-2 bg-red-700 hover:bg-red-800 active:scale-95 text-white rounded-xl text-xs font-bold shadow-sm transition">Connect URL</button>
       </div>
     </div>
   </div>
 
-  <main class="max-w-5xl mx-auto px-4 py-6">
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
 
-    <!-- ROLE SWITCH -->
-    <div id="roleTabsBar" class="max-w-sm mx-auto grid grid-cols-2 gap-2 mb-4">
-      <button id="tab-manager" onclick="switchRole('manager')" class="tab-active py-2.5 rounded-xl font-bold text-xs border transition">
-        Manager
+    <div id="roleTabsBar" class="max-w-xl mx-auto grid grid-cols-2 gap-3 mb-6 anim-card">
+      <button id="tab-manager" onclick="switchRole('manager')" class="role-btn role-pill-active py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm border bg-white transition-all duration-200 active:scale-95 flex items-center justify-center gap-2">
+        <span>🛡️</span><span>Senior Assoc. Manager</span>
       </button>
-      <button id="tab-associate" onclick="switchRole('associate')" class="py-2.5 rounded-xl font-bold text-xs border border-slate-300 bg-white text-slate-700 transition">
-        Associate
+      <button id="tab-associate" onclick="switchRole('associate')" class="role-btn py-3 px-4 rounded-2xl font-bold text-xs sm:text-sm border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition-all duration-200 active:scale-95 flex items-center justify-center gap-2">
+        <span>👤</span><span>Associate Panel</span>
       </button>
     </div>
 
-    <!-- LOGIN CARD -->
-    <section id="loginCard" class="max-w-sm mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="h-28 bg-white border-b border-slate-100 flex items-center justify-center p-4">
-        <img src="./logo.png" alt="Logo" class="h-full object-contain" onerror="handleLogoFallback(this)" />
-        <span style="display:none" class="font-extrabold text-xl text-emerald-900">Helping Human Infratech</span>
-      </div>
-      <form onsubmit="handleLogin(event)" class="p-5 space-y-3">
-        <input type="text" id="loginUser" required placeholder="Username / ID (e.g. sam01)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
-        <div class="relative">
-          <input type="password" id="loginPass" required placeholder="Password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm pr-10 focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
-          <button type="button" onclick="togglePass()" class="absolute right-3 top-2.5 text-slate-400 text-sm">👁️</button>
+    <!-- TALLER CREATIVE LOGIN DIALOG BOX (LOGO KEPT EXACTLY AS BEFORE) -->
+    <section id="loginCard" class="max-w-md mx-auto min-h-[500px] flex flex-col justify-between glass-card rounded-3xl shadow-2xl shadow-emerald-950/15 border border-emerald-200/80 overflow-hidden anim-card">
+      <div class="w-full h-52 sm:h-56 bg-gradient-to-b from-white via-emerald-50/40 to-teal-50/50 border-b border-slate-100 flex items-center justify-center p-6 overflow-hidden relative">
+        <img
+          src="./logo.png"
+          alt="Helping Human Infratech Pvt. Ltd."
+          class="w-full h-full object-contain anim-float"
+          onerror="handleLogoFallback(this)"
+        />
+        <div style="display:none" class="w-full h-full flex-col items-center justify-center text-center anim-float">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-800 to-teal-700 text-white flex flex-col items-center justify-center shadow-lg mb-2.5">
+            <span class="font-extrabold text-2xl tracking-tighter leading-none">HH</span>
+            <span class="text-[8px] font-bold tracking-widest uppercase text-emerald-200 mt-0.5">GROUP</span>
+          </div>
+          <p class="font-extrabold text-base text-emerald-950 tracking-tight">Helping Human Infratech Pvt. Ltd.</p>
+          <p class="text-[11px] font-semibold text-emerald-700 mt-0.5">Magadh Vatika • Lead Coordination Desk</p>
         </div>
-        <p id="loginError" class="text-xs text-red-600 font-semibold hidden"></p>
-        <button type="submit" id="loginBtn" class="w-full bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm transition">
-          Login as Manager
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="flex-1 flex flex-col justify-between p-6 sm:p-8 space-y-5">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Username / ID</label>
+            <input type="text" id="loginUser" required placeholder="e.g. sam01 or amit01" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm bg-slate-50/80 focus:bg-white transition font-medium" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Password</label>
+            <div class="relative">
+              <input type="password" id="loginPass" required placeholder="Enter your password" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 text-sm bg-slate-50/80 focus:bg-white pr-11 transition font-medium" />
+              <button type="button" onclick="togglePass()" class="absolute right-3.5 top-3 text-slate-500 hover:text-slate-800 active:scale-90 transition text-sm">👁️</button>
+            </div>
+          </div>
+          <p id="loginError" class="text-xs text-red-600 font-semibold bg-red-50 p-3 rounded-xl border border-red-200 hidden anim-badge"></p>
+        </div>
+
+        <button type="submit" id="loginBtn" class="btn-shimmer w-full bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 active:scale-[0.98] text-white font-bold py-3.5 rounded-xl shadow-lg shadow-emerald-900/25 transition-all text-sm">
+          Login to Senior Associate Manager Panel
         </button>
       </form>
     </section>
 
-    <!-- DASHBOARD -->
-    <section id="dashboardSection" class="hidden space-y-4">
+    <section id="dashboardSection" class="hidden space-y-6">
 
-      <!-- TOP BAR -->
-      <div class="bg-white rounded-2xl px-4 py-3 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span id="roleBadge" class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 text-emerald-900 uppercase">ROLE</span>
-          <h2 id="welcomeHeading" class="text-sm sm:text-base font-extrabold text-slate-900">Welcome</h2>
+      <div class="glass-card rounded-3xl p-4 sm:p-5 shadow-md border border-slate-200/90 flex flex-wrap items-center justify-between gap-4 anim-card">
+        <div class="flex items-center gap-3.5">
+          <div class="logo-frame w-12 h-12 rounded-2xl p-1.5 hidden sm:flex items-center justify-center shrink-0">
+            <img src="./logo.png" alt="Logo" class="w-full h-full object-contain" onerror="handleLogoFallback(this)" />
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="roleBadge" class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-emerald-100 text-emerald-900 uppercase tracking-wider anim-badge">ROLE</span>
+              <span id="sessionUserTag" class="text-xs font-mono font-semibold text-slate-500"></span>
+            </div>
+            <h2 id="welcomeHeading" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Welcome</h2>
+            <p id="subHeading" class="text-xs text-slate-500">Senior Associate Lead Allocation &amp; Client Response Coordination</p>
+          </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="exportLeadsCSV()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white">Export CSV</button>
-          <button onclick="logout()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-red-50 text-red-700 border border-red-200">Logout</button>
-        </div>
-      </div>
 
-      <!-- MANAGER SUB NAV -->
-      <div id="managerSubNav" class="hidden grid grid-cols-2 gap-2">
-        <button id="subbtn-leads" onclick="switchManagerTab('leads')" class="tab-active py-2 rounded-xl text-xs font-bold border transition">
-          Leads &amp; Follow-Up
-        </button>
-        <button id="subbtn-associates" onclick="switchManagerTab('associates')" class="py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 transition">
-          Team &amp; Login
-        </button>
-      </div>
-
-      <!-- MANAGER: GIVE LEAD -->
-      <div id="managerGiveLeadPanel" class="hidden bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
-        <h3 class="text-sm font-extrabold text-slate-900">➕ New Lead</h3>
-        <form onsubmit="giveNewLead(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <select id="lAssignAssoc" required class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-semibold"></select>
-          <input type="text" id="lClientName" required placeholder="Client Name *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          <input type="tel" id="lClientPhone" required placeholder="Phone *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          <input type="text" id="lProject" list="projectSuggestions" required placeholder="Project *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
-          <datalist id="projectSuggestions">
-            <option value="Magadh Vatika - Ashiyana Digha"></option>
-            <option value="Magadh Vatika Phase 2"></option>
-            <option value="Sonpur Project"></option>
-          </datalist>
-          <select id="lPriority" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
-            <option value="Normal">Normal</option>
-            <option value="Hot / Urgent">🔥 Hot / Urgent</option>
-            <option value="Site Visit Ready">🚗 Site Visit Ready</option>
-          </select>
-          <input type="text" id="lBudget" placeholder="Plot / Budget" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          <select id="lSource" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
-            <option value="Walk-in / Office">Walk-in / Office</option>
-            <option value="Facebook / Meta Ad">Facebook / Meta Ad</option>
-            <option value="WhatsApp / Call">WhatsApp / Call</option>
-            <option value="Reference">Reference</option>
-            <option value="Field / Site">Field / Site</option>
-          </select>
-          <input type="date" id="lFollowupDate" title="Follow-Up Target Date" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          <input type="text" id="lManagerNote" placeholder="Short instruction / note" class="sm:col-span-2 lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-          <button type="submit" id="giveLeadBtn" class="bg-emerald-800 hover:bg-emerald-700 text-white font-bold py-2 px-4 rounded-xl text-xs transition">
-            Send Lead
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportLeadsCSV()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 active:scale-95 text-white shadow-sm transition-all flex items-center gap-1.5">
+            <span>📥</span><span>Export Leads CSV</span>
           </button>
+          <button onclick="logout()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-red-50 hover:bg-red-100 active:scale-95 text-red-700 border border-red-200 transition-all">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI BAR -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm anim-card" style="animation-delay:0.03s">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Leads</p>
+          <p id="kpiTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-emerald-200/80 shadow-sm anim-card" style="animation-delay:0.06s">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Follow-Up Done ✅</p>
+          <p id="kpiTargetDone" class="text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-red-200/80 shadow-sm anim-card" style="animation-delay:0.09s">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-red-600">Not Done ❌</p>
+          <p id="kpiTargetMissed" class="text-2xl font-extrabold text-red-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-blue-200/80 shadow-sm anim-card" style="animation-delay:0.12s">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Site Visit Done</p>
+          <p id="kpiVisit" class="text-2xl font-extrabold text-blue-700 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-purple-200/80 shadow-sm col-span-2 sm:col-span-1 anim-card" style="animation-delay:0.15s">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-purple-600">Booked / Closed</p>
+          <p id="kpiBooked" class="text-2xl font-extrabold text-purple-700 mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- MANAGER TARGET COMPLIANCE MONITOR WITH 2 MAIN TOGGLE BUTTONS -->
+      <div id="managerTargetMonitor" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border-2 border-emerald-200/90 space-y-4 anim-card">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <span>🎯</span><span>Manager Follow-Up Target Monitor (By Assigned Date)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Manager kisi bhi associate ko jo date deta hai, us date ke reference me dekhein kisne follow-up kar diya aur kisne nahi kiya
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-xs font-bold text-slate-700">Reference Date:</label>
+            <input type="date" id="targetReportDate" onchange="renderLeads(false)" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50" />
+            <button onclick="setTargetReportToday()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 transition">
+              Today
+            </button>
+            <button onclick="setTargetReportAllDates()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-800 transition">
+              All Dates
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button
+            id="btnShowDoneAssociates"
+            onclick="selectTargetViewMode('DONE')"
+            class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-emerald-700 bg-gradient-to-r from-emerald-800 to-teal-700 text-white shadow-md active:scale-[0.99] transition-all flex items-center justify-between"
+          >
+            <span>✅ Jin Associates Ne Follow-Up Kar Diya</span>
+            <span id="badgeDoneCount" class="px-2.5 py-0.5 rounded-full bg-white/20 text-white font-mono text-xs">0</span>
+          </button>
+
+          <button
+            id="btnShowNotDoneAssociates"
+            onclick="selectTargetViewMode('NOT_DONE')"
+            class="py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-red-200 bg-red-50 text-red-800 hover:bg-red-100 active:scale-[0.99] transition-all flex items-center justify-between"
+          >
+            <span>❌ Jin Associates Ne Follow-Up Nahi Kiya</span>
+            <span id="badgeNotDoneCount" class="px-2.5 py-0.5 rounded-full bg-red-600 text-white font-mono text-xs">0</span>
+          </button>
+        </div>
+
+        <div id="targetListHeading" class="text-xs font-extrabold text-emerald-900 bg-emerald-50/70 px-3.5 py-2 rounded-xl border border-emerald-200 anim-badge">
+          Showing: Jin Associates Ne Follow-Up Kar Diya (Manager Ki Di Gayi Date Ke Reference Me)
+        </div>
+
+        <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-[11px] uppercase">
+                <th class="p-3">Associate</th>
+                <th class="p-3">Manager Target Date</th>
+                <th class="p-3">Client / Project</th>
+                <th class="p-3">Follow-Up Status / Output</th>
+                <th class="p-3">Action</th>
+              </tr>
+            </thead>
+            <tbody id="targetComplianceBody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="managerSubNav" class="hidden grid grid-cols-2 gap-2.5">
+        <button id="subbtn-leads" onclick="switchManagerTab('leads')" class="subtab-active py-3 px-4 rounded-2xl text-xs font-bold border transition-all active:scale-95">
+          1. Give Lead &amp; Monitor Associate Outcomes
+        </button>
+        <button id="subbtn-associates" onclick="switchManagerTab('associates')" class="py-3 px-4 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all active:scale-95">
+          2. Manage Associates &amp; Manager Login
+        </button>
+      </div>
+
+      <div id="managerGiveLeadPanel" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 anim-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-sm font-bold">📤</span>
+            Give Lead — Specific Associate Ya Sabhi Associates Ko Ek Saath
+          </h3>
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+            "All Associates (Broadcast)" chunne par har associate ke panel me lead jayegi
+          </span>
+        </div>
+
+        <form onsubmit="giveNewLead(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Target Associate(s) *</label>
+            <select id="lAssignAssoc" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none font-semibold"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Client Name *</label>
+            <input type="text" id="lClientName" required placeholder="e.g. Rajesh Kumar" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Client Phone *</label>
+            <input type="tel" id="lClientPhone" required placeholder="10-digit mobile" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Project *</label>
+            <input
+              type="text"
+              id="lProject"
+              list="projectSuggestions"
+              required
+              placeholder="e.g. Magadh Vatika Phase 2"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+            />
+            <datalist id="projectSuggestions">
+              <option value="Magadh Vatika - Ashiyana Digha"></option>
+              <option value="Magadh Vatika Phase 2"></option>
+              <option value="Sonpur Project"></option>
+            </datalist>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Priority</label>
+            <select id="lPriority" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+              <option value="Normal">Normal</option>
+              <option value="Hot / Urgent">🔥 Hot / Urgent</option>
+              <option value="Site Visit Ready">🚗 Site Visit Ready</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Plot Size / Budget</label>
+            <input type="text" id="lBudget" placeholder="e.g. 2 Katha / ₹18 Lakh" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Lead Source</label>
+            <select id="lSource" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
+              <option value="Walk-in / Office">Walk-in / Office</option>
+              <option value="Facebook / Meta Ad">Facebook / Meta Ad</option>
+              <option value="WhatsApp / Call">WhatsApp / Call</option>
+              <option value="Reference">Reference</option>
+              <option value="Field / Site">Field / Site</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">1st Follow-Up Target Date</label>
+            <input type="date" id="lFollowupDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2 lg:col-span-3">
+            <label class="block text-xs font-bold text-slate-600 mb-1.5">Manager Instruction / Note</label>
+            <input type="text" id="lManagerNote" placeholder="e.g. Call today & pitch Phase 2 visit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
+          </div>
+          <div class="flex items-end">
+            <button type="submit" id="giveLeadBtn" class="btn-shimmer w-full bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 active:scale-[0.98] text-white font-bold py-3 px-5 rounded-xl text-sm shadow-md transition-all">
+              📤 Send Lead
+            </button>
+          </div>
         </form>
       </div>
 
-      <!-- MANAGER: SIMPLE 2-BUTTON REPORT -->
-      <div id="managerTargetMonitor" class="hidden bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm font-extrabold text-slate-900">Target Check</h3>
-          <div class="flex items-center gap-1.5">
-            <input type="date" id="targetReportDate" onchange="renderLeads(false)" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs bg-slate-50 font-semibold" />
-            <button onclick="setTargetReportToday()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200">Today</button>
-            <button onclick="setTargetReportAllDates()" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200">All</button>
+      <div id="managerAssociatesPanel" class="hidden space-y-5">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-3 anim-card">
+          <h3 class="text-base font-extrabold text-slate-900">🔐 Senior Associate Manager Login Credentials</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Manager Username</label>
+              <input type="text" id="cfgMgrUser" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Manager Password</label>
+              <input type="text" id="cfgMgrPass" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
+            <button onclick="saveManagerCreds()" class="py-2.5 px-4 bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-white rounded-xl text-xs font-bold shadow-sm transition">
+              Save Manager Login
+            </button>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btnShowDone" onclick="selectTargetViewMode('DONE')" class="py-2.5 px-3 rounded-xl text-xs font-bold border border-emerald-700 bg-emerald-700 text-white flex items-center justify-between">
-            <span>✅ Done</span>
-            <span id="badgeDoneCount" class="font-mono">0</span>
-          </button>
-          <button id="btnShowNotDone" onclick="selectTargetViewMode('NOT_DONE')" class="py-2.5 px-3 rounded-xl text-xs font-bold border border-red-200 bg-red-50 text-red-700 flex items-center justify-between">
-            <span>❌ Not Done</span>
-            <span id="badgeNotDoneCount" class="font-mono">0</span>
-          </button>
-        </div>
-
-        <div id="targetComplianceList" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden text-xs"></div>
-      </div>
-
-      <!-- MANAGER: TEAM & LOGIN -->
-      <div id="managerAssociatesPanel" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-2.5">
-          <h3 class="text-sm font-extrabold text-slate-900">Manager Login</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input type="text" id="cfgMgrUser" placeholder="Username" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
-            <input type="text" id="cfgMgrPass" placeholder="Password" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
-            <button onclick="saveManagerCreds()" class="py-2 bg-emerald-800 text-white rounded-xl text-xs font-bold">Save</button>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-4 border border-slate-200 space-y-3">
-          <h3 class="text-sm font-extrabold text-slate-900">Associates</h3>
-          <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-            <input type="text" id="newAssocName" required placeholder="Name *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            <input type="text" id="newAssocId" required placeholder="ID *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
-            <input type="text" id="newAssocPass" required placeholder="Password *" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono" />
-            <input type="tel" id="newAssocPhone" placeholder="WhatsApp" class="px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            <button type="submit" class="bg-emerald-800 text-white font-bold py-2 rounded-xl text-xs">+ Add</button>
+        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4 anim-card">
+          <h3 class="text-base font-extrabold text-slate-900">👥 Team Associates (Create / Edit / Delete)</h3>
+          <form onsubmit="addAssociate(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Associate Name *</label>
+              <input type="text" id="newAssocName" required placeholder="e.g. Amit Kumar" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Username / ID *</label>
+              <input type="text" id="newAssocId" required placeholder="e.g. amit01" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Password *</label>
+              <input type="text" id="newAssocPass" required placeholder="e.g. 1234" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">WhatsApp No.</label>
+              <input type="tel" id="newAssocPhone" placeholder="919876543210" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white" />
+            </div>
+            <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-white font-bold py-2.5 px-4 rounded-xl text-sm shadow-sm transition">
+              + Add Associate
+            </button>
           </form>
 
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-left border-collapse text-xs">
+          <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+            <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="bg-slate-50 text-slate-600 uppercase">
-                  <th class="p-2.5">Name</th>
-                  <th class="p-2.5">Username / ID</th>
-                  <th class="p-2.5">Password</th>
-                  <th class="p-2.5">WhatsApp</th>
-                  <th class="p-2.5">Actions</th>
+                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                  <th class="p-3">Name</th>
+                  <th class="p-3">Username / ID</th>
+                  <th class="p-3">Password</th>
+                  <th class="p-3">WhatsApp</th>
+                  <th class="p-3">Actions</th>
                 </tr>
               </thead>
-              <tbody id="associatesTableBody" class="divide-y divide-slate-100"></tbody>
+              <tbody id="associatesTableBody" class="divide-y divide-slate-200 bg-white"></tbody>
             </table>
           </div>
         </div>
       </div>
 
-      <!-- LEADS LIST -->
-      <div id="leadsBoardPanel" class="space-y-3">
-        <div class="bg-white rounded-2xl p-3 border border-slate-200 flex flex-wrap items-center gap-2">
-          <select id="filterAssoc" onchange="renderLeads(false)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-            <option value="">All Associates</option>
-          </select>
-          <select id="filterTarget" onchange="renderLeads(false)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
-            <option value="">All Leads</option>
-            <option value="DONE">✅ Done</option>
-            <option value="NOT_DONE">❌ Not Done</option>
-          </select>
-          <input type="text" id="filterSearch" oninput="renderLeads(false)" placeholder="Search client / phone..." class="flex-1 min-w-[160px] px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
-          <button onclick="clearLeadFilters()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">Reset</button>
-          <span id="leadsCountLabel" class="text-xs font-bold text-slate-500 ml-auto">0</span>
+      <div id="leadsBoardPanel" class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 space-y-4 anim-card">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 id="leadsBoardTitle" class="text-base sm:text-lg font-extrabold text-slate-900">📋 Assigned Leads &amp; Follow-Up History Tracker</h3>
+            <p id="leadsCountLabel" class="text-xs font-bold text-emerald-700 mt-0.5">0 Lead(s)</p>
+          </div>
         </div>
 
-        <div id="leadsCardsContainer" class="space-y-3"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Filter by Associate</label>
+            <select id="filterAssoc" onchange="renderLeads(false)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+              <option value="">All Associates</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Filter by Target / Stage</label>
+            <select id="filterStage" onchange="renderLeads(false)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+              <option value="">All Stages &amp; Targets</option>
+              <option value="TARGET_DONE">✅ Follow-Up Done (Ho Gaya)</option>
+              <option value="TARGET_NOT_DONE">❌ Follow-Up Not Done (Nahi Kiya)</option>
+              <option value="FOLLOWUP_DUE">⏰ Aaj Ya Overdue Target</option>
+              <option value="New Lead">New Lead</option>
+              <option value="Called / Contacted">Called / Contacted</option>
+              <option value="Follow-Up Scheduled">Follow-Up Scheduled</option>
+              <option value="Site Visit Scheduled">Site Visit Scheduled</option>
+              <option value="Site Visit Completed">Site Visit Completed</option>
+              <option value="Token / Booking Done">Token / Booking Done</option>
+              <option value="Not Interested / Closed">Not Interested / Closed</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Search Client / Phone</label>
+            <input type="text" id="filterSearch" oninput="renderLeads(false)" placeholder="Client name or phone..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+          </div>
+          <div class="flex items-end">
+            <button onclick="clearLeadFilters()" class="w-full py-2 px-3 rounded-xl bg-slate-200 hover:bg-slate-300 active:scale-95 text-slate-800 text-xs font-bold transition">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+
+        <div id="leadsCardsContainer" class="space-y-4"></div>
       </div>
 
     </section>
   </main>
 
-  <footer class="max-w-5xl mx-auto px-4 pt-4 pb-6 text-center text-[11px] text-slate-400">
-    Made by Sunny Dev Anand • Helping Human Infratech Pvt. Ltd.
+  <footer class="max-w-6xl mx-auto px-4 pt-4 pb-8 text-center">
+    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm text-xs text-slate-600 anim-card">
+      <img src="./logo.png" alt="" class="w-4 h-4 object-contain" onerror="handleLogoFallback(this)" />
+      <span>Made by <b class="text-slate-800">Sunny Dev Anand</b> • Helping Human Infratech Pvt. Ltd.</span>
+    </div>
   </footer>
 
   <script>
     const LOGO_CANDIDATES = [
-      "./logo.png", "./Logo.png", "./logo.jpg", "./logo.webp",
-      "./assets/logo.png", "./images/logo.png",
+      "./logo.png",
+      "./Logo.png",
+      "./LOGO.PNG",
+      "./logo.jpg",
+      "./logo.jpeg",
+      "./logo.webp",
+      "./logo.svg",
+      "./assets/logo.png",
+      "./images/logo.png",
+      "./public/logo.png",
       "https://thehelpinghuman.com/images/logo.png",
+      "https://thehelpinghuman.com/assets/images/logo.png",
       "https://thehelpinghuman.com/logo.png"
     ];
+
     function handleLogoFallback(img) {
+      if (!img) return;
       const idx = parseInt(img.dataset.logoIdx || "0", 10) + 1;
       if (idx < LOGO_CANDIDATES.length) {
         img.dataset.logoIdx = String(idx);
         img.src = LOGO_CANDIDATES[idx];
       } else {
         img.style.display = "none";
-        if (img.nextElementSibling) img.nextElementSibling.style.display = "inline";
+        if (img.nextElementSibling) {
+          img.nextElementSibling.style.display = "flex";
+        }
       }
     }
+    window.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll("img[src='./logo.png']").forEach(img => {
+        if (img.complete && img.naturalWidth === 0) handleLogoFallback(img);
+      });
+    });
 
     const EXACT_DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app";
     let ACTIVE_DB_URL = EXACT_DB_URL;
@@ -259,10 +538,14 @@
     let targetViewMode = "DONE";
     let syncTimer = null;
     let isFetching = false;
+    let dirtyDrafts = {};
     let lastRenderedLeadsSnapshot = "";
 
     let portalData = {
-      config: { mgrUser: "sam01", mgrPass: "999" },
+      config: {
+        mgrUser: "sam01",
+        mgrPass: "999"
+      },
       associates: {
         "amit01": { id: "amit01", name: "Amit Kumar", pass: "1234", phone: "" },
         "rahul123": { id: "rahul123", name: "Rahul", pass: "1234", phone: "" }
@@ -270,14 +553,29 @@
       leads: {}
     };
 
-    function getTodayISO() {
-      const d = new Date();
-      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const STAGES = [
+      "New Lead",
+      "Called / Contacted",
+      "Follow-Up Scheduled",
+      "Site Visit Scheduled",
+      "Site Visit Completed",
+      "Token / Booking Done",
+      "Not Interested / Closed"
+    ];
+
+    function getOrdinalLabel(n) {
+      const s = ["th", "st", "nd", "rd"];
+      const v = n % 100;
+      return n + (s[(v - 20) % 10] || s[v] || s[0]) + " Follow-Up";
     }
 
     function normalizeBaseDbUrl(raw) {
-      let u = String(raw || "").trim().replace(/\.json(\?.*)?$/i, "").replace(/\/+$/, "");
-      if (u && !/^https?:\/\//i.test(u)) u = "https://" + u;
+      let u = String(raw || "").trim();
+      if (!u) return "";
+      u = u.replace(/\.json(\?.*)?$/i, "").replace(/\/+$/, "");
+      if (!/^https?:\/\//i.test(u)) {
+        u = "https://" + u;
+      }
       return u;
     }
 
@@ -285,12 +583,12 @@
       const badge = document.getElementById("syncBadge");
       const alertBox = document.getElementById("rulesAlert");
       if (ok) {
-        badge.textContent = "☁️ Live";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white";
+        badge.textContent = "☁️ Live Sync";
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-500 text-white shadow-sm sync-live-pulse flex items-center gap-1.5 transition-all";
         alertBox.classList.add("hidden");
       } else {
-        badge.textContent = "🔒 Offline";
-        badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white";
+        badge.textContent = "🔒 Sync Error";
+        badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-600 text-white shadow-sm flex items-center gap-1.5 transition-all";
         alertBox.classList.remove("hidden");
         if (msg) document.getElementById("rulesAlertText").innerHTML = msg;
       }
@@ -298,45 +596,80 @@
 
     function saveCustomDbUrl() {
       const val = normalizeBaseDbUrl(document.getElementById("customDbUrlInput").value);
-      if (!val.startsWith("https://")) return alert("Valid https:// URL paste karein.");
+      if (!val.startsWith("https://")) {
+        return alert("Valid https:// Firebase Realtime Database URL paste karein.");
+      }
       localStorage.setItem("mv_custom_db_url", val);
       ACTIVE_DB_URL = val;
+      document.getElementById("customDbUrlInput").value = val;
       manualSync();
     }
 
-    function fetchViaXHR(url, timeoutMs = 5000) {
+    function applyIncomingData(val) {
+      const prevAssocJson = JSON.stringify(portalData.associates || {});
+      if (val && typeof val === "object") {
+        if (val.samConfig) {
+          portalData.config = Object.assign({ mgrUser: "sam01", mgrPass: "999" }, val.samConfig);
+        }
+        if (val.associates) {
+          portalData.associates = val.associates;
+        }
+        portalData.leads = val.samLeads || {};
+      }
+      if (JSON.stringify(portalData.associates || {}) !== prevAssocJson) {
+        populateAssociateDropdowns();
+      }
+      refreshUI(true);
+    }
+
+    function fetchViaXHR(url, timeoutMs = 6000) {
       return new Promise((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.open("GET", url, true);
         xhr.timeout = timeoutMs;
-        xhr.onreadystatechange = () => {
+        xhr.onreadystatechange = function () {
           if (xhr.readyState === 4) {
             if (xhr.status >= 200 && xhr.status < 300) {
-              try { resolve({ ok: true, status: xhr.status, data: JSON.parse(xhr.responseText) }); }
-              catch (e) { reject(new Error("Invalid JSON")); }
-            } else resolve({ ok: false, status: xhr.status || 0, data: null });
+              try {
+                resolve({ ok: true, status: xhr.status, data: JSON.parse(xhr.responseText) });
+              } catch (e) {
+                reject(new Error("Invalid JSON response"));
+              }
+            } else {
+              resolve({ ok: false, status: xhr.status || 0, data: null });
+            }
           }
         };
-        xhr.ontimeout = () => reject(new Error("Timeout"));
-        xhr.onerror = () => reject(new Error("Network Error"));
+        xhr.ontimeout = function () {
+          reject(new Error("Request Timeout"));
+        };
+        xhr.onerror = function () {
+          reject(new Error("Network Error"));
+        };
         xhr.send();
       });
     }
 
     async function fetchViaREST() {
-      if (isFetching) return;
+      if (isFetching) return false;
       isFetching = true;
+
       const baseUrl = normalizeBaseDbUrl(ACTIVE_DB_URL || EXACT_DB_URL);
       const reqUrl = `${baseUrl}/.json?t=${Date.now()}`;
+
       try {
         let result = null;
         try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 5000);
-          const res = await fetch(reqUrl, { cache: "no-store", signal: ctrl.signal });
-          clearTimeout(t);
-          result = res.ok ? { ok: true, status: res.status, data: await res.json() } : { ok: false, status: res.status, data: null };
-        } catch (e) {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5000);
+          const res = await fetch(reqUrl, { cache: "no-store", signal: controller.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            result = { ok: true, status: res.status, data: await res.json() };
+          } else {
+            result = { ok: false, status: res.status, data: null };
+          }
+        } catch (fetchErr) {
           result = await fetchViaXHR(reqUrl, 5000);
         }
 
@@ -344,23 +677,45 @@
           ACTIVE_DB_URL = baseUrl;
           localStorage.setItem("mv_custom_db_url", baseUrl);
           setSyncStatus(true);
-          const val = result.data;
-          if (val && typeof val === "object") {
-            const prevAssoc = JSON.stringify(portalData.associates || {});
-            if (val.samConfig) portalData.config = Object.assign({ mgrUser: "sam01", mgrPass: "999" }, val.samConfig);
-            if (val.associates) portalData.associates = val.associates;
-            portalData.leads = val.samLeads || {};
-            if (JSON.stringify(portalData.associates || {}) !== prevAssoc) populateAssociateDropdowns();
+          if (result.data === null) {
+            try {
+              await fetch(`${baseUrl}/.json`, {
+                method: "PUT",
+                cache: "no-store",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  samConfig: portalData.config,
+                  associates: portalData.associates,
+                  samLeads: {}
+                })
+              });
+            } catch (seedErr) {}
+            applyIncomingData({ samConfig: portalData.config, associates: portalData.associates, samLeads: {} });
+          } else {
+            applyIncomingData(result.data);
           }
-          refreshUI(true);
-        } else {
-          const st = result ? result.status : 0;
-          setSyncStatus(false, st === 401 || st === 403
-            ? `Permission Denied (${st}) — Firebase Rules me ".read": true, ".write": true Publish karein.`
-            : `Sync failed (${st || "Network Error"}).`);
+          return true;
         }
+
+        const st = result ? result.status : 0;
+        if (st === 401 || st === 403) {
+          setSyncStatus(
+            false,
+            `Permission Denied (HTTP ${st}) on <code>${baseUrl}</code> — Firebase Console → <b>Realtime Database → Rules</b> me <code>{ "rules": { ".read": true, ".write": true } }</code> likh kar <b>Publish</b> dabayein.`
+          );
+        } else {
+          setSyncStatus(
+            false,
+            `Sync failed (HTTP ${st || "Network Error"}) on <code>${baseUrl}</code>. Internet connection ya Firebase URL check karke <b>Connect URL</b> dabayein.`
+          );
+        }
+        return false;
       } catch (err) {
-        setSyncStatus(false, "Connection failed.");
+        setSyncStatus(
+          false,
+          `Connection failed (${err && err.message ? err.message : "Network Error"}) on <code>${baseUrl}</code>. Internet/VPN/Ad-blocker check karke <b>Sync Now</b> dabayein.`
+        );
+        return false;
       } finally {
         isFetching = false;
       }
@@ -368,39 +723,54 @@
 
     function applyOptimisticLocalChange(path, payload, method) {
       const parts = String(path || "").replace(/^\/+/, "").split("/").filter(Boolean);
+      if (!parts.length) return;
+
       if (parts[0] === "samLeads" && parts[1]) {
-        const id = decodeURIComponent(parts[1]);
-        if (!portalData.leads) portalData.leads = {};
-        if (method === "DELETE" || payload === null) delete portalData.leads[id];
-        else if (method === "PATCH") portalData.leads[id] = Object.assign({}, portalData.leads[id] || {}, payload);
-        else portalData.leads[id] = payload;
+        const leadId = decodeURIComponent(parts[1]);
+        if (!portalData.leads || typeof portalData.leads !== "object") portalData.leads = {};
+        if (method === "DELETE" || payload === null) {
+          delete portalData.leads[leadId];
+        } else if (method === "PATCH") {
+          portalData.leads[leadId] = Object.assign({}, portalData.leads[leadId] || {}, payload);
+        } else {
+          portalData.leads[leadId] = payload;
+        }
         lastRenderedLeadsSnapshot = "";
         renderLeads(false);
       } else if (parts[0] === "associates" && parts[1]) {
-        const id = decodeURIComponent(parts[1]);
-        if (!portalData.associates) portalData.associates = {};
-        if (method === "DELETE" || payload === null) delete portalData.associates[id];
-        else portalData.associates[id] = payload;
+        const assocId = decodeURIComponent(parts[1]);
+        if (!portalData.associates || typeof portalData.associates !== "object") portalData.associates = {};
+        if (method === "DELETE" || payload === null) {
+          delete portalData.associates[assocId];
+        } else if (method === "PATCH") {
+          portalData.associates[assocId] = Object.assign({}, portalData.associates[assocId] || {}, payload);
+        } else {
+          portalData.associates[assocId] = payload;
+        }
         populateAssociateDropdowns();
         renderAssociates();
       } else if (parts[0] === "samConfig") {
-        portalData.config = Object.assign({}, portalData.config || {}, payload || {});
+        if (method === "PATCH" || method === "PUT") {
+          portalData.config = Object.assign({}, portalData.config || {}, payload || {});
+        }
       }
     }
 
     async function writePathREST(path, payload, method = "PUT") {
       applyOptimisticLocalChange(path, payload, method);
+
       const baseUrl = normalizeBaseDbUrl(ACTIVE_DB_URL || EXACT_DB_URL);
-      const targetUrl = `${baseUrl}/${path.replace(/^\/+/, "")}.json`;
+      const cleanPath = path ? `/${path.replace(/^\/+/, "")}` : "";
+      const targetUrl = `${baseUrl}${cleanPath}.json`;
       try {
         const res = await fetch(targetUrl, {
-          method,
+          method: method,
           cache: "no-store",
           headers: { "Content-Type": "application/json" },
           body: method === "DELETE" ? undefined : JSON.stringify(payload)
         });
         if (!res.ok) {
-          alert(`Save failed (HTTP ${res.status})`);
+          alert(`Save failed (HTTP ${res.status})! Firebase Rules me ".write": true check karein.`);
           setSyncStatus(false);
           return false;
         }
@@ -408,6 +778,7 @@
         fetchViaREST();
         return true;
       } catch (err) {
+        alert("Firebase par save nahi ho pa raha. Internet connection aur Firebase Rules check karein.");
         setSyncStatus(false);
         return false;
       }
@@ -415,11 +786,25 @@
 
     function switchRole(role) {
       activeRole = role;
-      document.getElementById("tab-manager").className = role === "manager" ? "tab-active py-2.5 rounded-xl font-bold text-xs border transition" : "py-2.5 rounded-xl font-bold text-xs border border-slate-300 bg-white text-slate-700 transition";
-      document.getElementById("tab-associate").className = role === "associate" ? "tab-active py-2.5 rounded-xl font-bold text-xs border transition" : "py-2.5 rounded-xl font-bold text-xs border border-slate-300 bg-white text-slate-700 transition";
-      document.getElementById("loginUser").placeholder = role === "manager" ? "Username / ID (e.g. sam01)" : "Username / ID (e.g. amit01)";
-      document.getElementById("loginBtn").textContent = role === "manager" ? "Login as Manager" : "Login as Associate";
+      document.querySelectorAll(".role-btn").forEach(btn => {
+        btn.classList.remove("role-pill-active");
+        btn.classList.add("text-slate-700", "border-slate-200", "bg-white");
+      });
+      const activeBtn = document.getElementById("tab-" + role);
+      activeBtn.classList.add("role-pill-active");
+      activeBtn.classList.remove("text-slate-700", "border-slate-200", "bg-white");
+
+      const loginBtn = document.getElementById("loginBtn");
+      const userInp = document.getElementById("loginUser");
       document.getElementById("loginError").classList.add("hidden");
+
+      if (role === "manager") {
+        userInp.placeholder = "e.g. sam01";
+        loginBtn.textContent = "Login to Senior Associate Manager Panel";
+      } else {
+        userInp.placeholder = "e.g. amit01";
+        loginBtn.textContent = "Login to Associate Panel";
+      }
     }
 
     function togglePass() {
@@ -429,39 +814,45 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      const u = document.getElementById("loginUser").value.trim();
-      const p = document.getElementById("loginPass").value.trim();
+      const rawUser = document.getElementById("loginUser").value.trim();
+      const pass = document.getElementById("loginPass").value.trim();
       const err = document.getElementById("loginError");
       err.classList.add("hidden");
 
       if (activeRole === "manager") {
-        if (u.toLowerCase() === (portalData.config.mgrUser || "sam01").toLowerCase() && p === String(portalData.config.mgrPass)) {
-          currentUser = { role: "manager", id: portalData.config.mgrUser, name: "Manager" };
+        const expUser = (portalData.config.mgrUser || "sam01").toLowerCase();
+        if (rawUser.toLowerCase() === expUser && pass === String(portalData.config.mgrPass)) {
+          currentUser = { role: "manager", id: portalData.config.mgrUser, name: "Senior Associate Manager" };
         } else {
-          err.textContent = "Galat Manager ID ya Password!";
-          return err.classList.remove("hidden");
+          err.textContent = "Galat Manager Username ya Password!";
+          err.classList.remove("hidden");
+          return;
         }
       } else {
-        const key = Object.keys(portalData.associates || {}).find(k => k.toLowerCase() === u.toLowerCase() || (portalData.associates[k].id || "").toLowerCase() === u.toLowerCase());
-        const assoc = key ? portalData.associates[key] : null;
-        if (assoc && String(assoc.pass) === p) {
-          currentUser = { role: "associate", id: assoc.id || key, name: assoc.name };
+        const matchedKey = Object.keys(portalData.associates || {}).find(
+          k => k.toLowerCase() === rawUser.toLowerCase() || (portalData.associates[k].id || "").toLowerCase() === rawUser.toLowerCase()
+        );
+        const assoc = matchedKey ? portalData.associates[matchedKey] : null;
+        if (assoc && String(assoc.pass) === pass) {
+          currentUser = { role: "associate", id: assoc.id || matchedKey, name: assoc.name };
         } else {
-          err.textContent = "Galat Associate ID ya Password!";
-          return err.classList.remove("hidden");
+          err.textContent = "Galat Associate Username ya Password!";
+          err.classList.remove("hidden");
+          return;
         }
       }
 
+      dirtyDrafts = {};
       lastRenderedLeadsSnapshot = "";
       document.getElementById("loginCard").classList.add("hidden");
       document.getElementById("roleTabsBar").classList.add("hidden");
       document.getElementById("dashboardSection").classList.remove("hidden");
-      populateAssociateDropdowns();
       refreshUI(false);
     }
 
     function logout() {
       currentUser = null;
+      dirtyDrafts = {};
       lastRenderedLeadsSnapshot = "";
       document.getElementById("loginPass").value = "";
       document.getElementById("dashboardSection").classList.add("hidden");
@@ -472,8 +863,14 @@
     function switchManagerTab(tab) {
       managerSubTab = tab;
       lastRenderedLeadsSnapshot = "";
-      document.getElementById("subbtn-leads").className = tab === "leads" ? "tab-active py-2 rounded-xl text-xs font-bold border transition" : "py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 transition";
-      document.getElementById("subbtn-associates").className = tab === "associates" ? "tab-active py-2 rounded-xl text-xs font-bold border transition" : "py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 transition";
+      ["leads", "associates"].forEach(t => {
+        const btn = document.getElementById("subbtn-" + t);
+        if (t === tab) {
+          btn.className = "subtab-active py-3 px-4 rounded-2xl text-xs font-bold border transition-all active:scale-95";
+        } else {
+          btn.className = "py-3 px-4 rounded-2xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all active:scale-95";
+        }
+      });
       refreshUI(false);
     }
 
@@ -481,37 +878,57 @@
       if (!currentUser) return;
       const isMgr = currentUser.role === "manager";
       document.getElementById("roleBadge").textContent = isMgr ? "MANAGER" : "ASSOCIATE";
-      document.getElementById("welcomeHeading").textContent = isMgr ? "Manager Panel" : currentUser.name;
-      document.getElementById("managerSubNav").classList.toggle("hidden", !isMgr);
-      document.getElementById("filterAssoc").classList.toggle("hidden", !isMgr);
-      document.getElementById("managerTargetMonitor").classList.toggle("hidden", !isMgr || managerSubTab !== "leads");
-      document.getElementById("managerGiveLeadPanel").classList.toggle("hidden", !isMgr || managerSubTab !== "leads");
-      document.getElementById("leadsBoardPanel").classList.toggle("hidden", isMgr && managerSubTab !== "leads");
-      document.getElementById("managerAssociatesPanel").classList.toggle("hidden", !isMgr || managerSubTab !== "associates");
+      document.getElementById("sessionUserTag").textContent = `@${currentUser.id}`;
+      document.getElementById("welcomeHeading").textContent =
+        isMgr ? "🛡️ Senior Associate Manager Admin Panel" : "👤 Associate Lead Workspace — " + currentUser.name;
+      document.getElementById("subHeading").textContent =
+        isMgr
+          ? "Lead Allocation, Target Compliance Monitor & Client Follow-Up History"
+          : "Manager Di Gayi Target Date Par Client Se Baat Karke Output Save Karein";
 
-      if (isMgr && !isFromPoll) {
-        document.getElementById("cfgMgrUser").value = portalData.config.mgrUser || "sam01";
-        document.getElementById("cfgMgrPass").value = portalData.config.mgrPass || "999";
-        renderAssociates();
+      document.getElementById("managerSubNav").classList.toggle("hidden", !isMgr);
+      document.getElementById("filterAssoc").parentElement.classList.toggle("hidden", !isMgr);
+      document.getElementById("managerTargetMonitor").classList.toggle("hidden", !isMgr || managerSubTab !== "leads");
+
+      if (isMgr) {
+        document.getElementById("managerGiveLeadPanel").classList.toggle("hidden", managerSubTab !== "leads");
+        document.getElementById("leadsBoardPanel").classList.toggle("hidden", managerSubTab !== "leads");
+        document.getElementById("managerAssociatesPanel").classList.toggle("hidden", managerSubTab !== "associates");
+        document.getElementById("leadsBoardTitle").textContent = "📋 All Assigned Leads — Target & Follow-Up Tracker";
+
+        if (!isFromPoll) {
+          document.getElementById("cfgMgrUser").value = portalData.config.mgrUser || "sam01";
+          document.getElementById("cfgMgrPass").value = portalData.config.mgrPass || "999";
+          renderAssociates();
+        }
+      } else {
+        document.getElementById("managerGiveLeadPanel").classList.add("hidden");
+        document.getElementById("managerAssociatesPanel").classList.add("hidden");
+        document.getElementById("leadsBoardPanel").classList.remove("hidden");
+        document.getElementById("leadsBoardTitle").textContent = "📋 My Leads — Target Follow-Up Output & Client Chat";
       }
+
       renderLeads(isFromPoll);
     }
 
     function populateAssociateDropdowns() {
       const assignSel = document.getElementById("lAssignAssoc");
       const filterSel = document.getElementById("filterAssoc");
-      const curA = assignSel.value;
-      const curF = filterSel.value;
+      const curAssign = assignSel.value;
+      const curFilter = filterSel.value;
+
       assignSel.innerHTML = `<option value="">Select Associate *</option>`;
-      filterSel.innerHTML = `<option value="">Filter by Associate</option>`;
-      Object.entries(portalData.associates || {}).forEach(([k, a]) => {
-        const id = a.id || k;
-        const lbl = `${a.name} (${id})`;
-        assignSel.innerHTML += `<option value="${id}">${lbl}</option>`;
-        filterSel.innerHTML += `<option value="${id}">${lbl}</option>`;
+      filterSel.innerHTML = `<option value="">All Associates</option>`;
+
+      Object.entries(portalData.associates || {}).forEach(([key, a]) => {
+        const uid = a.id || key;
+        const label = `${a.name} (${uid})`;
+        assignSel.innerHTML += `<option value="${uid}">${label}</option>`;
+        filterSel.innerHTML += `<option value="${uid}">${label}</option>`;
       });
-      if (curA) assignSel.value = curA;
-      filterSel.value = curF;
+
+      if (curAssign) assignSel.value = curAssign;
+      filterSel.value = curFilter;
     }
 
     async function saveManagerCreds() {
@@ -519,7 +936,7 @@
       const p = document.getElementById("cfgMgrPass").value.trim();
       if (!u || !p) return alert("Username aur Password dono zaroori hain!");
       const ok = await writePathREST("samConfig", { mgrUser: u, mgrPass: p }, "PATCH");
-      if (ok) alert("Manager login updated!");
+      if (ok) alert("✅ Senior Associate Manager credentials updated!");
     }
 
     async function addAssociate(e) {
@@ -528,6 +945,7 @@
       const name = document.getElementById("newAssocName").value.trim();
       const pass = document.getElementById("newAssocPass").value.trim();
       const phone = document.getElementById("newAssocPhone").value.trim();
+
       const ok = await writePathREST(`associates/${encodeURIComponent(id)}`, { id, name, pass, phone }, "PUT");
       if (ok) e.target.reset();
     }
@@ -537,125 +955,251 @@
       const uid = document.getElementById("auid-" + key).value.trim();
       const pass = document.getElementById("apass-" + key).value.trim();
       const phone = document.getElementById("aphone-" + key).value.trim();
-      if (!name || !uid || !pass) return alert("Name, Username aur Password zaroori hain!");
-      if (uid !== key) await writePathREST(`associates/${encodeURIComponent(key)}`, null, "DELETE");
+      if (!name || !uid || !pass) return alert("Name, Username aur Password khali nahi chhod sakte!");
+
+      if (uid !== key) {
+        await writePathREST(`associates/${encodeURIComponent(key)}`, null, "DELETE");
+      }
       const ok = await writePathREST(`associates/${encodeURIComponent(uid)}`, { id: uid, name, pass, phone }, "PUT");
-      if (ok) alert(`✅ ${name} (${uid}) ke credentials update ho gaye!`);
+      if (ok) alert("✅ Associate credentials updated!");
     }
 
     async function removeAssociate(key) {
-      if (confirm(`Delete ${key}?`)) await writePathREST(`associates/${encodeURIComponent(key)}`, null, "DELETE");
+      if (confirm("Associate " + key + " ko delete karein?")) {
+        await writePathREST(`associates/${encodeURIComponent(key)}`, null, "DELETE");
+      }
     }
 
     function renderAssociates() {
       const tbody = document.getElementById("associatesTableBody");
-      tbody.innerHTML = Object.entries(portalData.associates || {}).map(([k, a]) => {
-        const id = a.id || k;
-        const msg = encodeURIComponent(`Helping Human Infratech - Lead Panel\nLink: ${window.location.href}\nUsername: ${id}\nPassword: ${a.pass || ""}`);
-        const waUrl = a.phone ? `https://wa.me/${String(a.phone).replace(/\D/g, "")}?text=${msg}` : `https://wa.me/?text=${msg}`;
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="p-2"><input type="text" id="aname-${k}" value="${(a.name || "").replace(/"/g, '&quot;')}" class="w-full min-w-[110px] px-2 py-1 rounded-lg border border-slate-300 text-xs" /></td>
-            <td class="p-2"><input type="text" id="auid-${k}" value="${id.replace(/"/g, '&quot;')}" class="w-full min-w-[90px] px-2 py-1 rounded-lg border border-slate-300 text-xs font-mono font-bold" /></td>
-            <td class="p-2"><input type="text" id="apass-${k}" value="${String(a.pass || "").replace(/"/g, '&quot;')}" class="w-full min-w-[80px] px-2 py-1 rounded-lg border border-slate-300 text-xs font-mono" /></td>
-            <td class="p-2"><input type="text" id="aphone-${k}" value="${String(a.phone || "").replace(/"/g, '&quot;')}" placeholder="9198..." class="w-full min-w-[100px] px-2 py-1 rounded-lg border border-slate-300 text-xs" /></td>
-            <td class="p-2 flex flex-wrap gap-1">
-              <button onclick="updateAssociateRow('${k}')" class="px-2.5 py-1 bg-emerald-800 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold">Save</button>
-              <a href="${waUrl}" target="_blank" class="px-2.5 py-1 bg-green-600 hover:bg-green-500 text-white rounded-lg text-xs font-bold">WA</a>
-              <button onclick="removeAssociate('${k}')" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-700 rounded-lg text-xs font-bold border border-red-200">Del</button>
+      tbody.innerHTML = "";
+      Object.entries(portalData.associates || {}).forEach(([key, a]) => {
+        const uid = a.id || key;
+        const msg = encodeURIComponent(`Helping Human Infratech - Associate Lead Panel
+Link: ${window.location.href}
+Username: ${uid}
+Password: ${a.pass}`);
+        const waUrl = a.phone ? `https://wa.me/${a.phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="p-2.5"><input type="text" id="aname-${key}" value="${(a.name || "").replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
+            <td class="p-2.5"><input type="text" id="auid-${key}" value="${uid.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono font-bold" /></td>
+            <td class="p-2.5"><input type="text" id="apass-${key}" value="${String(a.pass || "").replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" /></td>
+            <td class="p-2.5"><input type="text" id="aphone-${key}" value="${String(a.phone || "").replace(/"/g, '&quot;')}" placeholder="9198..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" /></td>
+            <td class="p-2.5 flex flex-wrap gap-1.5">
+              <button onclick="updateAssociateRow('${key}')" class="px-2.5 py-1.5 bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-white rounded-lg text-xs font-bold transition">💾 Save</button>
+              <a href="${waUrl}" target="_blank" class="px-2.5 py-1.5 bg-green-600 hover:bg-green-500 active:scale-95 text-white rounded-lg text-xs font-bold transition">📲 WhatsApp</a>
+              <button onclick="removeAssociate('${key}')" class="px-2.5 py-1.5 bg-red-100 hover:bg-red-200 active:scale-95 text-red-700 rounded-lg text-xs font-bold transition">Delete</button>
             </td>
-          </tr>`;
-      }).join("");
+          </tr>
+        `;
+      });
     }
 
     async function giveNewLead(e) {
       e.preventDefault();
-      const target = document.getElementById("lAssignAssoc").value;
-      if (!target) return alert("Please select an Associate!");
-      const assoc = (portalData.associates || {})[target] || {};
-      const fDate = document.getElementById("lFollowupDate").value;
-      const note = document.getElementById("lManagerNote").value.trim();
-      const id = "LD" + Date.now() + "_" + Math.floor(100 + Math.random() * 900);
-      const initHist = note ? [{
-        type: "MANAGER_SCHEDULE", senderRole: "manager", date: getTodayISO(),
-        text: note, result: note, by: "Manager", at: new Date().toISOString()
-      }] : [];
+      const btn = document.getElementById("giveLeadBtn");
+      btn.disabled = true;
+      btn.textContent = "Sending...";
 
-      const ok = await writePathREST(`samLeads/${id}`, {
-        id,
-        assignedToId: target,
-        assignedToName: assoc.name || target,
+      const targetVal = document.getElementById("lAssignAssoc").value;
+      if (!targetVal) {
+        btn.disabled = false;
+        btn.textContent = "📤 Send Lead";
+        return alert("Please select an Associate!");
+      }
+      const assocObj = (portalData.associates || {})[targetVal] || Object.values(portalData.associates || {}).find(a => (a.id || "") === targetVal) || {};
+
+      const initialFollowup = document.getElementById("lFollowupDate").value;
+      const initialNote = document.getElementById("lManagerNote").value.trim();
+      const initHist = [];
+      if (initialFollowup || initialNote) {
+        initHist.push({
+          type: "MANAGER_SCHEDULE",
+          senderRole: "manager",
+          followupNumber: 1,
+          followupLabel: "1st Follow-Up",
+          scheduledDate: initialFollowup,
+          date: getTodayISO(),
+          stage: "New Lead",
+          text: initialNote ? `${initialNote}${initialFollowup ? " (Target: " + initialFollowup + ")" : ""}` : `Target Date set: ${initialFollowup}`,
+          result: initialNote || `Target Date: ${initialFollowup}`,
+          by: "Senior Associate Manager",
+          at: new Date().toISOString()
+        });
+      }
+
+      const id = "LD" + Date.now() + "_" + Math.floor(100 + Math.random() * 900);
+      const leadObj = {
+        id: id,
+        assignedToId: targetVal,
+        assignedToName: assocObj.name || targetVal,
+        assignedBy: currentUser.name,
         clientName: document.getElementById("lClientName").value.trim(),
         clientPhone: document.getElementById("lClientPhone").value.trim(),
         project: document.getElementById("lProject").value.trim(),
         priority: document.getElementById("lPriority").value,
         budget: document.getElementById("lBudget").value.trim(),
         source: document.getElementById("lSource").value,
-        targetFollowupDate: fDate,
-        nextFollowup: fDate,
+        nextFollowup: initialFollowup,
+        targetFollowupDate: initialFollowup,
         targetFollowupDone: false,
-        managerNote: note,
+        managerNote: initialNote,
+        stage: "New Lead",
+        clientResult: "",
+        visitDate: "",
         followupHistory: initHist,
+        updatedBy: "",
         updatedAt: new Date().toISOString(),
         createdAt: new Date().toISOString()
-      }, "PUT");
-      if (ok) e.target.reset();
+      };
+
+      const ok = await writePathREST(`samLeads/${id}`, leadObj, "PUT");
+      btn.disabled = false;
+      btn.textContent = "📤 Send Lead";
+
+      if (ok) {
+        e.target.reset();
+        setTimeout(() => {
+          alert(`✅ Lead ${leadObj.assignedToName} (${targetVal}) ko assign kar di gayi hai!`);
+        }, 20);
+      }
     }
 
-    async function setTargetDateByManager(leadId) {
-      const dEl = document.getElementById("mgrdate-" + leadId);
-      const tEl = document.getElementById("mgrtime-" + leadId);
-      const newDate = dEl ? dEl.value : "";
-      const newTime = tEl ? tEl.value.trim() : "";
-      if (!newDate) return alert("Target date select karein.");
-      const existing = (portalData.leads && portalData.leads[leadId]) || {};
-      const hist = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
-      hist.push({
-        type: "MANAGER_SCHEDULE", senderRole: "manager", date: getTodayISO(),
-        text: `📅 New Target Date: ${newDate}${newTime ? " (" + newTime + ")" : ""}`,
-        by: "Manager", at: new Date().toISOString()
-      });
-      if (dEl) dEl.value = "";
-      if (tEl) tEl.value = "";
-      await writePathREST(`samLeads/${leadId}`, {
-        targetFollowupDate: newDate, nextFollowup: newDate, nextFollowupTime: newTime,
-        targetFollowupDone: false, followupHistory: hist, updatedAt: new Date().toISOString()
-      }, "PATCH");
+    function getTodayISO() {
+      const d = new Date();
+      const off = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - off * 60000);
+      return local.toISOString().slice(0, 10);
     }
 
     async function sendChatMessage(leadId) {
       const inp = document.getElementById("chat-input-" + leadId);
       const text = inp ? inp.value.trim() : "";
       if (!text) return;
+
       const existing = (portalData.leads && portalData.leads[leadId]) || {};
-      const hist = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
+      const historyArr = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
       const isMgr = currentUser.role === "manager";
-      hist.push({
+      const completedCount = historyArr.filter(h => h.type !== "MANAGER_SCHEDULE").length + (isMgr ? 0 : 1);
+
+      historyArr.push({
         type: isMgr ? "MANAGER_SCHEDULE" : "ASSOCIATE_UPDATE",
         senderRole: isMgr ? "manager" : "associate",
+        followupNumber: completedCount,
+        followupLabel: isMgr ? "Manager" : getOrdinalLabel(completedCount),
         date: getTodayISO(),
-        text, result: text,
-        by: isMgr ? "Manager" : (currentUser.name || currentUser.id),
+        stage: existing.stage || (isMgr ? "Follow-Up Scheduled" : "Called / Contacted"),
+        text: text,
+        result: text,
+        by: isMgr ? "Senior Associate Manager" : (currentUser.name || currentUser.id),
         at: new Date().toISOString()
       });
+
+      const patch = {
+        followupHistory: historyArr,
+        updatedBy: `${currentUser.name} (${currentUser.id})`,
+        updatedAt: new Date().toISOString()
+      };
+
       if (inp) inp.value = "";
-      await writePathREST(`samLeads/${leadId}`, { followupHistory: hist, updatedAt: new Date().toISOString() }, "PATCH");
+      await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
+      renderLeads(false);
       const scroller = document.getElementById("chat-scroll-" + leadId);
       if (scroller) scroller.scrollTop = scroller.scrollHeight;
     }
 
-    async function markLeadDone(leadId) {
+    async function markTargetLeadDone(leadId) {
       const existing = (portalData.leads && portalData.leads[leadId]) || {};
-      const hist = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
-      hist.push({
-        type: "ASSOCIATE_UPDATE", senderRole: "associate", date: getTodayISO(),
-        text: "✅ Lead Done (Target Complete)", result: "Lead Done",
-        by: currentUser.name || currentUser.id, at: new Date().toISOString()
+      const historyArr = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
+      const lastAssocMsg = historyArr.slice().reverse().find(h => h.type !== "MANAGER_SCHEDULE" && h.senderRole !== "manager");
+      const summaryText = (lastAssocMsg && (lastAssocMsg.text || lastAssocMsg.result))
+        ? `✅ Lead Done (Target Complete) — ${lastAssocMsg.text || lastAssocMsg.result}`
+        : `✅ Lead Done — Target Completed`;
+
+      const completedCount = historyArr.filter(h => h.type !== "MANAGER_SCHEDULE").length + 1;
+      historyArr.push({
+        type: "ASSOCIATE_UPDATE",
+        senderRole: "associate",
+        isCompletionEvent: true,
+        followupNumber: completedCount,
+        followupLabel: "Lead Done",
+        date: getTodayISO(),
+        stage: existing.stage || "Follow-Up Completed",
+        text: summaryText,
+        result: summaryText,
+        by: currentUser.name || currentUser.id,
+        at: new Date().toISOString()
       });
-      await writePathREST(`samLeads/${leadId}`, {
-        targetFollowupDone: true, followupCompletedOn: getTodayISO(),
-        followupHistory: hist, updatedAt: new Date().toISOString()
-      }, "PATCH");
+
+      const patch = {
+        targetFollowupDone: true,
+        followupCompletedOn: getTodayISO(),
+        clientResult: (lastAssocMsg && (lastAssocMsg.text || lastAssocMsg.result)) || existing.clientResult || "Lead Done",
+        followupHistory: historyArr,
+        updatedBy: `${currentUser.name} (${currentUser.id})`,
+        updatedAt: new Date().toISOString()
+      };
+
+      await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
+      setTimeout(() => alert("✅ Lead Done mark ho gaya! Ab Manager panel me Done show hoga."), 20);
+    }
+
+    async function setNextFollowupByManager(leadId) {
+      const fupEl = document.getElementById("mgrfup-" + leadId);
+      const timeEl = document.getElementById("mgrtime-" + leadId);
+      const noteEl = document.getElementById("mgrnote-" + leadId);
+
+      const newDate = fupEl ? fupEl.value : "";
+      const newTime = timeEl ? timeEl.value.trim() : "";
+      const newNote = noteEl ? noteEl.value.trim() : "";
+
+      if (!newDate) {
+        return alert("⚠️ Pehle nayi Follow-Up Target Date select karein!");
+      }
+
+      const existing = (portalData.leads && portalData.leads[leadId]) || {};
+      const historyArr = Array.isArray(existing.followupHistory) ? existing.followupHistory.slice() : [];
+      const nextNum = historyArr.filter(h => h.type !== "MANAGER_SCHEDULE").length + 1;
+      const roundLabel = getOrdinalLabel(nextNum);
+      const timeText = newTime ? ` (${newTime})` : "";
+
+      historyArr.push({
+        type: "MANAGER_SCHEDULE",
+        senderRole: "manager",
+        followupNumber: nextNum,
+        followupLabel: roundLabel,
+        scheduledDate: newDate,
+        scheduledTime: newTime,
+        date: getTodayISO(),
+        stage: existing.stage || "Follow-Up Scheduled",
+        result: `Target Date: ${newDate}${timeText}${newNote ? " — " + newNote : ""}`,
+        text: `Target Date: ${newDate}${timeText}${newNote ? " — " + newNote : ""}`,
+        by: "Senior Associate Manager",
+        at: new Date().toISOString()
+      });
+
+      const patch = {
+        nextFollowup: newDate,
+        targetFollowupDate: newDate,
+        targetFollowupDone: false,
+        nextFollowupTime: newTime,
+        managerNote: newNote || existing.managerNote || "",
+        stage: existing.stage === "New Lead" ? "Follow-Up Scheduled" : (existing.stage || "Follow-Up Scheduled"),
+        followupHistory: historyArr,
+        updatedBy: `${currentUser.name} (${currentUser.id})`,
+        updatedAt: new Date().toISOString()
+      };
+
+      if (fupEl) fupEl.value = "";
+      if (timeEl) timeEl.value = "";
+      if (noteEl) noteEl.value = "";
+
+      const ok = await writePathREST(`samLeads/${leadId}`, patch, "PATCH");
+      if (ok) {
+        renderLeads(false);
+        setTimeout(() => alert(`✅ ${roundLabel} Target (${newDate}${timeText}) set ho gaya!`), 20);
+      }
     }
 
     async function reassignLead(leadId, newAssocId) {
@@ -673,189 +1217,462 @@
       const assoc = (portalData.associates || {})[ld.assignedToId] || {};
       const phone = String(assoc.phone || "").replace(/\D/g, "");
       const tDate = ld.targetFollowupDate || ld.nextFollowup || "—";
-      const msg = encodeURIComponent(`Helping Human Infratech — Follow-Up Reminder\nClient: ${ld.clientName || "—"} (${ld.clientPhone || "—"})\nProject: ${ld.project || "—"}\nTarget Date: ${tDate}${ld.nextFollowupTime ? " (" + ld.nextFollowupTime + ")" : ""}\nPlease follow up and click Lead Done on the portal.`);
+      const msg = encodeURIComponent(`Helping Human Infratech — Follow-Up Reminder
+Client: ${ld.clientName || "—"} (${ld.clientPhone || "—"})
+Project: ${ld.project || "—"}
+Target Date: ${tDate}${ld.nextFollowupTime ? " (" + ld.nextFollowupTime + ")" : ""}
+Please follow up and click Lead Done on the portal.`);
       const url = phone ? `https://wa.me/${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
       window.open(url, "_blank");
     }
 
     async function deleteLead(leadId) {
-      if (confirm("Delete this lead?")) await writePathREST(`samLeads/${leadId}`, null, "DELETE");
+      if (confirm("Is lead ko permanently delete karein?")) {
+        delete dirtyDrafts[leadId];
+        await writePathREST(`samLeads/${leadId}`, null, "DELETE");
+      }
     }
 
     function selectTargetViewMode(mode) {
-      targetViewMode = mode;
+      targetViewMode = mode === "NOT_DONE" ? "NOT_DONE" : "DONE";
       lastRenderedLeadsSnapshot = "";
-      document.getElementById("btnShowDone").className = mode === "DONE" ? "py-2.5 px-3 rounded-xl text-xs font-bold border border-emerald-700 bg-emerald-700 text-white flex items-center justify-between" : "py-2.5 px-3 rounded-xl text-xs font-bold border border-emerald-200 bg-emerald-50 text-emerald-800 flex items-center justify-between";
-      document.getElementById("btnShowNotDone").className = mode === "NOT_DONE" ? "py-2.5 px-3 rounded-xl text-xs font-bold border border-red-700 bg-red-600 text-white flex items-center justify-between" : "py-2.5 px-3 rounded-xl text-xs font-bold border border-red-200 bg-red-50 text-red-700 flex items-center justify-between";
+      const btnDone = document.getElementById("btnShowDoneAssociates");
+      const btnNotDone = document.getElementById("btnShowNotDoneAssociates");
+      const heading = document.getElementById("targetListHeading");
+
+      if (targetViewMode === "DONE") {
+        btnDone.className = "py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-emerald-700 bg-gradient-to-r from-emerald-800 to-teal-700 text-white shadow-md active:scale-[0.99] transition-all flex items-center justify-between";
+        btnNotDone.className = "py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-red-200 bg-red-50 text-red-800 hover:bg-red-100 active:scale-[0.99] transition-all flex items-center justify-between";
+        heading.className = "text-xs font-extrabold text-emerald-900 bg-emerald-50/70 px-3.5 py-2 rounded-xl border border-emerald-200 anim-badge";
+        heading.textContent = "Showing: Jin Associates Ne Follow-Up Kar Diya (Manager Ki Di Gayi Date Ke Reference Me)";
+      } else {
+        btnNotDone.className = "py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-red-700 bg-gradient-to-r from-red-700 to-rose-600 text-white shadow-md active:scale-[0.99] transition-all flex items-center justify-between";
+        btnDone.className = "py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold border-2 border-emerald-200 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 active:scale-[0.99] transition-all flex items-center justify-between";
+        heading.className = "text-xs font-extrabold text-red-900 bg-red-50/80 px-3.5 py-2 rounded-xl border border-red-200 anim-badge";
+        heading.textContent = "Showing: Jin Associates Ne Follow-Up Nahi Kiya (Manager Ki Di Gayi Date Ke Reference Me)";
+      }
+
       renderLeads(false);
     }
 
-    function setTargetReportToday() { document.getElementById("targetReportDate").value = getTodayISO(); lastRenderedLeadsSnapshot = ""; renderLeads(false); }
-    function setTargetReportAllDates() { document.getElementById("targetReportDate").value = ""; lastRenderedLeadsSnapshot = ""; renderLeads(false); }
-    function clearLeadFilters() { document.getElementById("filterAssoc").value = ""; document.getElementById("filterTarget").value = ""; document.getElementById("filterSearch").value = ""; lastRenderedLeadsSnapshot = ""; renderLeads(false); }
-    function jumpToCard(id) { const el = document.getElementById("card-" + id); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+    function setTargetReportToday() {
+      const el = document.getElementById("targetReportDate");
+      if (el) el.value = getTodayISO();
+      lastRenderedLeadsSnapshot = "";
+      renderLeads(false);
+    }
+
+    function setTargetReportAllDates() {
+      const el = document.getElementById("targetReportDate");
+      if (el) el.value = "";
+      lastRenderedLeadsSnapshot = "";
+      renderLeads(false);
+    }
+
+    function jumpToLeadCard(leadId) {
+      const el = document.getElementById("lead-card-" + leadId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function clearLeadFilters() {
+      document.getElementById("filterAssoc").value = "";
+      document.getElementById("filterStage").value = "";
+      document.getElementById("filterSearch").value = "";
+      lastRenderedLeadsSnapshot = "";
+      renderLeads(false);
+    }
 
     function renderLeads(isFromPoll = false) {
-      if (isFromPoll && document.activeElement && document.activeElement.closest("#leadsCardsContainer")) return;
+      if (isFromPoll) {
+        if (Object.keys(dirtyDrafts).length > 0) return;
+        if (document.activeElement && document.activeElement.closest("#leadsCardsContainer")) return;
+      }
 
+      const container = document.getElementById("leadsCardsContainer");
       const assocFilter = document.getElementById("filterAssoc").value;
-      const targetFilter = document.getElementById("filterTarget").value;
+      const stageFilter = document.getElementById("filterStage").value;
       const searchQ = (document.getElementById("filterSearch").value || "").trim().toLowerCase();
-      const reportDate = document.getElementById("targetReportDate").value || "";
+      const targetFilterDate = (document.getElementById("targetReportDate") && document.getElementById("targetReportDate").value) || "";
 
-      const snap = JSON.stringify({ leads: portalData.leads, assocFilter, targetFilter, searchQ, reportDate, targetViewMode, r: currentUser && currentUser.role });
-      if (isFromPoll && snap === lastRenderedLeadsSnapshot) return;
-      lastRenderedLeadsSnapshot = snap;
+      const currentSnapshot = JSON.stringify({
+        leads: portalData.leads || {},
+        assocFilter,
+        stageFilter,
+        searchQ,
+        targetFilterDate,
+        targetViewMode,
+        role: currentUser && currentUser.role,
+        uid: currentUser && currentUser.id
+      });
 
-      const prevY = window.scrollY;
-      const entries = Object.entries(portalData.leads || {}).map(([k, v]) => ({ ...v, _key: k }));
-      entries.sort((a, b) => (b.updatedAt || b.createdAt || "").localeCompare(a.updatedAt || a.createdAt || ""));
+      if (isFromPoll && currentSnapshot === lastRenderedLeadsSnapshot) {
+        return;
+      }
+      lastRenderedLeadsSnapshot = currentSnapshot;
 
-      const doneList = [], notDoneList = [];
-      let html = "", shown = 0;
-      const today = getTodayISO();
+      const savedScrollX = window.scrollX;
+      const savedScrollY = window.scrollY;
+
+      const entries = Object.entries(portalData.leads || {}).map(([key, val]) => ({ ...val, _key: key }));
+      entries.sort((a, b) => (b.updatedAt || b.createdAt || b._key || "").localeCompare(a.updatedAt || a.createdAt || a._key || ""));
+
+      const todayStr = getTodayISO();
+
+      let total = 0, targetDoneCount = 0, targetMissedCount = 0, visitDone = 0, booked = 0, shown = 0;
+      let html = "";
+
+      const doneRows = [];
+      const notDoneRows = [];
 
       entries.forEach(ld => {
         const isMine = (ld.assignedToId || "").toLowerCase() === (currentUser.id || "").toLowerCase();
         if (currentUser.role === "associate" && !isMine) return;
 
-        const tDate = ld.targetFollowupDate || ld.nextFollowup || "";
-        const isDone = Boolean(ld.targetFollowupDone);
-        const hasTarget = Boolean(tDate);
+        const stage = ld.stage || "New Lead";
+        const clientResultVal = ld.clientResult || "";
+        const nextFollowupVal = ld.nextFollowup || "";
+        const nextFollowupTimeVal = ld.nextFollowupTime || "";
+        const prio = ld.priority || "Normal";
 
-        if (hasTarget && (!reportDate || tDate === reportDate)) {
-          const item = { key: ld._key, assoc: ld.assignedToName || ld.assignedToId, client: ld.clientName || "Client", date: tDate, time: ld.nextFollowupTime || "", overdue: tDate < today && !isDone };
-          if (isDone) doneList.push(item); else notDoneList.push(item);
+        const historyList = Array.isArray(ld.followupHistory) ? ld.followupHistory : [];
+        const completedFollowups = historyList.filter(h => h.type !== "MANAGER_SCHEDULE");
+        const currentRoundLabel = getOrdinalLabel(completedFollowups.length + 1);
+
+        const targetDate = ld.targetFollowupDate || nextFollowupVal || "";
+        const isTargetDone = Boolean(ld.targetFollowupDone);
+        const hasTarget = Boolean(targetDate);
+        const isTargetNotDone = hasTarget && !isTargetDone;
+
+        total++;
+        if (hasTarget && (!targetFilterDate || targetDate === targetFilterDate)) {
+          const assocLabel = `${ld.assignedToName || ld.assignedToId || "—"} (${ld.assignedToId || "—"})`;
+          const clientProj = `${ld.clientName || "Client"} • ${ld.project || "—"}`;
+          if (isTargetDone) {
+            targetDoneCount++;
+            doneRows.push({
+              key: ld._key,
+              assocLabel,
+              targetDate,
+              timeVal: nextFollowupTimeVal,
+              clientProj,
+              detail: clientResultVal || "Follow-Up Completed",
+              completedOn: ld.followupCompletedOn || ""
+            });
+          } else {
+            targetMissedCount++;
+            notDoneRows.push({
+              key: ld._key,
+              assocLabel,
+              targetDate,
+              timeVal: nextFollowupTimeVal,
+              clientProj,
+              detail: ld.managerNote || "Follow-Up abhi tak nahi kiya gaya",
+              overdue: targetDate < todayStr
+            });
+          }
         }
 
-        if (currentUser.role === "manager" && assocFilter && ld.assignedToId !== assocFilter) return;
-        if (targetFilter === "DONE" && !isDone) return;
-        if (targetFilter === "NOT_DONE" && (!hasTarget || isDone)) return;
-        if (searchQ && !`${ld.clientName || ""} ${ld.clientPhone || ""} ${ld.project || ""} ${ld.assignedToName || ""}`.toLowerCase().includes(searchQ)) return;
+        if (stage === "Site Visit Scheduled" || stage === "Site Visit Completed") visitDone++;
+        else if (stage === "Token / Booking Done") booked++;
+
+        if (currentUser.role === "manager" && assocFilter && (ld.assignedToId || "") !== assocFilter) return;
+        if (targetFilterDate && targetDate !== targetFilterDate) return;
+        if (stageFilter === "TARGET_DONE" && !isTargetDone) return;
+        if (stageFilter === "TARGET_NOT_DONE" && !isTargetNotDone) return;
+        if (stageFilter && stageFilter !== "FOLLOWUP_DUE" && stageFilter !== "TARGET_DONE" && stageFilter !== "TARGET_NOT_DONE" && stage !== stageFilter) return;
+        if (searchQ) {
+          const hay = `${ld.clientName || ""} ${ld.clientPhone || ""} ${ld.project || ""} ${ld.clientResult || ""} ${ld.assignedToName || ""}`.toLowerCase();
+          if (!hay.includes(searchQ)) return;
+        }
+
+        const isFollowupOverdue = Boolean(targetDate && targetDate < todayStr && !isTargetDone);
+        const isFollowupToday = Boolean(targetDate && targetDate === todayStr && !isTargetDone);
+        const isFollowupDue = isFollowupOverdue || isFollowupToday;
+
+        if (stageFilter === "FOLLOWUP_DUE" && !isFollowupDue) return;
 
         shown++;
-        const hist = Array.isArray(ld.followupHistory) ? ld.followupHistory : [];
+
+        const prioTag = prio.includes("Hot")
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-600 text-white uppercase anim-badge">🔥 Hot</span>`
+          : prio.includes("Visit")
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-600 text-white uppercase anim-badge">🚗 Visit Ready</span>`
+          : "";
+
+        const targetBadge = `<span class="text-xs font-bold text-slate-700">${ld.assignedToName || "—"} (${ld.assignedToId || "—"})</span>`;
         const phoneClean = (ld.clientPhone || "").replace(/\D/g, "");
-        const otherName = currentUser.role === "manager" ? (ld.assignedToName || ld.assignedToId || "Associate") : "Manager";
+        const callHref = phoneClean ? `tel:${phoneClean}` : "#";
+        const otherName = currentUser.role === "manager" ? (ld.assignedToName || ld.assignedToId || "Associate") : "Senior Associate Manager";
 
         html += `
-          <div id="card-${ld._key}" class="bg-white rounded-2xl border ${hasTarget && !isDone ? "border-red-200" : isDone ? "border-emerald-200" : "border-slate-200"} overflow-hidden shadow-sm">
-            <!-- CLEAN HEADER -->
-            <div class="p-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div id="lead-card-${ld._key}" class="anim-card border-2 ${isTargetNotDone && isFollowupOverdue ? "border-red-300" : isTargetDone ? "border-emerald-200" : "border-slate-200/90"} rounded-3xl p-4 sm:p-6 bg-white shadow-sm space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="font-extrabold text-sm text-slate-900">${ld.clientName || "Client"}</span>
-                  <span class="text-xs font-mono text-slate-500">${ld.clientPhone || ""}</span>
-                  ${ld.priority && ld.priority.includes("Hot") ? `<span class="px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold">HOT</span>` : ""}
+                  <h4 class="font-extrabold text-slate-900 text-base sm:text-lg">${ld.clientName || "Client"}</h4>
+                  <span class="text-xs font-mono font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">${ld.clientPhone || "—"}</span>
+                  ${prioTag}
+                  ${hasTarget ? (
+                    isTargetDone
+                      ? `<span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-600 text-white uppercase anim-badge">✅ Follow-Up Done (${targetDate})</span>`
+                      : `<span class="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-red-600 text-white uppercase anim-badge">❌ Follow-Up Not Done (${targetDate})</span>`
+                  ) : ""}
                 </div>
-                <p class="text-xs text-slate-500 mt-0.5">
-                  <b class="text-emerald-800">${ld.project || "—"}</b>${ld.budget ? " • " + ld.budget : ""} • ${ld.assignedToName || "—"}
-                </p>
-              </div>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                ${hasTarget ? (isDone
-                  ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">✅ Done (${tDate})</span>`
-                  : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-700">🎯 Target: ${tDate}${ld.nextFollowupTime ? " • " + ld.nextFollowupTime : ""}</span>`
-                ) : `<span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500">No Target</span>`}
+                <p class="text-xs font-bold text-emerald-800 mt-1">${ld.project || "—"} ${ld.budget ? "• " + ld.budget : ""} • ${targetBadge}</p>
               </div>
             </div>
 
-            <!-- MANAGER COMPACT TARGET SETTER & REASSIGN -->
-            ${currentUser.role === "manager" ? `
-              <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-100 flex flex-wrap items-center gap-2">
-                <input type="date" id="mgrdate-${ld._key}" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs bg-white" />
-                <input type="text" id="mgrtime-${ld._key}" placeholder="Time (optional)" class="w-24 px-2.5 py-1 rounded-lg border border-slate-300 text-xs bg-white" />
-                <button onclick="setTargetDateByManager('${ld._key}')" class="px-3 py-1 bg-emerald-800 text-white rounded-lg text-xs font-bold">Set Target</button>
-                <select id="mgrreassign-${ld._key}" onchange="reassignLead('${ld._key}', this.value)" class="ml-auto px-2 py-1 rounded-lg border border-slate-300 text-xs bg-white font-medium">
-                  <option value="">⇄ Reassign...</option>
-                  ${Object.entries(portalData.associates || {}).map(([ak, av]) => `<option value="${av.id || ak}" ${ld.assignedToId === (av.id || ak) ? "selected" : ""}>${av.name} (${av.id || ak})</option>`).join("")}
-                </select>
-              </div>` : ""}
+            ${targetDate ? `
+              <div class="p-3.5 rounded-2xl border text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-all ${
+                isTargetDone
+                  ? "bg-emerald-50 border-emerald-300 text-emerald-950"
+                  : isFollowupOverdue
+                  ? "bg-red-50 border-red-300 text-red-900"
+                  : isFollowupToday
+                  ? "bg-amber-50 border-amber-300 text-amber-950"
+                  : "bg-indigo-50/80 border-indigo-200 text-indigo-950"
+              }">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <b>🎯 Target Date:</b>
+                    <span class="font-mono font-extrabold px-2 py-0.5 rounded bg-white/80 border border-current/20">${targetDate}</span>
+                    ${nextFollowupTimeVal ? `<span>⏰ <span class="font-mono font-bold">${nextFollowupTimeVal}</span></span>` : ""}
+                  </div>
+                  ${ld.managerNote ? `<p class="text-[11px] font-semibold">📝 ${ld.managerNote}</p>` : ""}
+                </div>
+                <span class="text-[11px] font-bold shrink-0">${isTargetDone ? "Target Complete ✅" : `Pending ${currentRoundLabel}`}</span>
+              </div>
+            ` : ""}
 
-            <!-- SIMPLE TWO-WAY CHAT -->
-            <div class="bg-[#f8fafc]">
-              <div id="chat-scroll-${ld._key}" class="p-3 space-y-2 max-h-56 overflow-y-auto">
-                ${hist.length ? hist.map(h => {
+            ${currentUser.role === "manager" ? `
+              <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2">
+                <div class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 items-end">
+                  <div>
+                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Target Date</label>
+                    <input type="date" id="mgrfup-${ld._key}" value="" onkeydown="if(event.key==='Enter'){event.preventDefault();setNextFollowupByManager('${ld._key}');}" class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs bg-white font-semibold" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Time</label>
+                    <input type="text" id="mgrtime-${ld._key}" value="" onkeydown="if(event.key==='Enter'){event.preventDefault();setNextFollowupByManager('${ld._key}');}" placeholder="11:30 AM" class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs bg-white" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Note</label>
+                    <input type="text" id="mgrnote-${ld._key}" value="" onkeydown="if(event.key==='Enter'){event.preventDefault();setNextFollowupByManager('${ld._key}');}" placeholder="Instruction..." class="w-full px-3 py-2 rounded-xl border border-emerald-300 text-xs bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-emerald-900 mb-1">Reassign</label>
+                    <select id="mgrreassign-${ld._key}" onchange="reassignLead('${ld._key}', this.value)" class="w-full px-2.5 py-2 rounded-xl border border-emerald-300 text-xs bg-white font-semibold">
+                      <option value="">⇄ Select...</option>
+                      ${Object.entries(portalData.associates || {}).map(([ak, av]) => `<option value="${av.id || ak}" ${ld.assignedToId === (av.id || ak) ? "selected" : ""}>${av.name} (${av.id || ak})</option>`).join("")}
+                    </select>
+                  </div>
+                  <button onclick="setNextFollowupByManager('${ld._key}')" class="w-full py-2 px-3 bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-white rounded-xl text-xs font-bold shadow-sm transition">
+                    🎯 Set Target
+                  </button>
+                </div>
+              </div>
+            ` : ""}
+
+            <!-- PREMIUM TWO-WAY CHAT THREAD -->
+            <div class="bg-[#efeae2]/50 rounded-2xl border border-slate-200/90 overflow-hidden shadow-inner">
+              <div class="bg-gradient-to-r from-emerald-900 to-teal-800 text-white px-4 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-extrabold text-xs">
+                    ${currentUser.role === "manager" ? (ld.assignedToName || "A").charAt(0).toUpperCase() : "M"}
+                  </div>
+                  <div class="leading-tight">
+                    <p class="text-xs sm:text-sm font-extrabold">${otherName}</p>
+                    <p class="text-[10px] text-emerald-200 font-medium">
+                      ${targetDate ? `Target Date: ${targetDate}${nextFollowupTimeVal ? " • " + nextFollowupTimeVal : ""}` : "No Target Date Set"}
+                    </p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20">
+                  ${historyList.length} msg
+                </span>
+              </div>
+
+              <div id="chat-scroll-${ld._key}" class="p-3.5 space-y-2.5 max-h-64 overflow-y-auto">
+                ${historyList.length ? historyList.map((h) => {
                   const isMgrMsg = h.type === "MANAGER_SCHEDULE" || h.senderRole === "manager";
-                  const isMineMsg = (currentUser.role === "manager" && isMgrMsg) || (currentUser.role === "associate" && !isMgrMsg);
-                  const name = isMgrMsg ? "Manager" : (ld.assignedToName || h.by || "Associate");
-                  const time = h.at ? new Date(h.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+                  const isMyMsg = (currentUser.role === "manager" && isMgrMsg) || (currentUser.role === "associate" && !isMgrMsg);
+                  const senderLabel = isMgrMsg ? "Senior Associate Manager" : (ld.assignedToName || h.by || "Associate");
+                  const msgTime = h.at ? new Date(h.at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : (h.date || "");
+                  const msgText = h.text || h.result || "";
+
                   return `
-                    <div class="flex ${isMineMsg ? "justify-end" : "justify-start"}">
-                      <div class="max-w-[82%] rounded-2xl px-3 py-1.5 text-xs ${isMineMsg ? "bg-emerald-700 text-white rounded-br-sm" : "bg-white border border-slate-200 text-slate-800 rounded-bl-sm"}">
-                        <div class="flex items-center justify-between gap-3 text-[10px] mb-0.5 ${isMineMsg ? "text-emerald-100" : "text-emerald-800"} font-bold">
-                          <span>${name}</span>
-                          <span class="font-normal opacity-75">${time}</span>
+                    <div class="flex ${isMyMsg ? "justify-end" : "justify-start"}">
+                      <div class="anim-bubble max-w-[82%] sm:max-w-[75%] rounded-2xl px-3.5 py-2 shadow-sm border ${
+                        isMyMsg
+                          ? "bg-gradient-to-br from-emerald-700 to-teal-700 text-white border-emerald-800 rounded-br-sm"
+                          : "bg-white text-slate-900 border-slate-200 rounded-bl-sm"
+                      }">
+                        <div class="flex items-center justify-between gap-3 mb-0.5">
+                          <span class="text-[10px] font-extrabold ${isMyMsg ? "text-emerald-100" : "text-emerald-800"}">
+                            ${senderLabel}
+                          </span>
+                          <span class="text-[9px] font-mono ${isMyMsg ? "text-emerald-200" : "text-slate-400"}">
+                            ${h.date || ""} ${msgTime}
+                          </span>
                         </div>
-                        <p class="leading-snug whitespace-pre-wrap">${h.text || h.result || ""}</p>
+                        <p class="text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap">${msgText}</p>
                       </div>
-                    </div>`;
-                }).join("") : `<p class="text-center text-xs text-slate-400 py-3">${hasTarget ? `Target: ${tDate} — Chat with ${otherName}` : `Start chat with ${otherName}`}</p>`}
+                    </div>
+                  `;
+                }).join("") : `
+                  <div class="text-center py-6">
+                    <span class="inline-block px-3.5 py-1.5 rounded-full bg-white/90 text-slate-500 text-xs font-medium shadow-sm border border-slate-200">
+                      ${targetDate ? `Target Date ${targetDate} — yahan chat shuru karein` : "Abhi koi message nahi hai"}
+                    </span>
+                  </div>
+                `}
               </div>
 
               <div class="p-2.5 bg-white border-t border-slate-200 flex items-center gap-2">
-                <input type="text" id="chat-input-${ld._key}" onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatMessage('${ld._key}');}" placeholder="Message ${otherName}..." class="flex-1 px-3 py-1.5 rounded-full border border-slate-300 bg-slate-50 focus:bg-white text-xs focus:outline-none focus:ring-2 focus:ring-emerald-600" />
-                <button onclick="sendChatMessage('${ld._key}')" class="px-3.5 py-1.5 rounded-full bg-emerald-800 text-white text-xs font-bold">Send</button>
+                <input
+                  type="text"
+                  id="chat-input-${ld._key}"
+                  onkeydown="if(event.key==='Enter'){event.preventDefault();sendChatMessage('${ld._key}');}"
+                  placeholder="${currentUser.role === 'manager' ? otherName + ' ko message bhejein...' : 'Manager ko message bhejein...'}"
+                  class="flex-1 px-3.5 py-2 rounded-full border border-slate-300 bg-slate-50 focus:bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 transition"
+                />
+                <button
+                  type="button"
+                  onclick="sendChatMessage('${ld._key}')"
+                  class="px-4 py-2 rounded-full bg-gradient-to-r from-emerald-800 to-teal-700 hover:from-emerald-700 hover:to-teal-600 active:scale-95 text-white text-xs font-bold shadow-sm transition shrink-0"
+                >
+                  Send ➤
+                </button>
               </div>
             </div>
 
-            <!-- FOOTER ACTIONS -->
-            <div class="px-3.5 py-2 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <div>
-                ${(currentUser.role === "associate" && hasTarget && !isDone)
-                  ? `<button onclick="markLeadDone('${ld._key}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold">✅ Lead Done</button>`
-                  : (hasTarget && isDone ? `<span class="text-xs font-bold text-emerald-700">✅ Target Completed</span>` : "")}
+                ${(currentUser.role === "associate" && hasTarget && !isTargetDone)
+                  ? `<button onclick="markTargetLeadDone('${ld._key}')" class="btn-shimmer px-4 py-2 bg-gradient-to-r from-emerald-700 to-teal-600 hover:from-emerald-600 hover:to-teal-500 active:scale-95 text-white rounded-xl text-xs font-extrabold shadow-md transition-all">✅ Lead Done (Target Complete)</button>`
+                  : (hasTarget && isTargetDone)
+                  ? `<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300 anim-badge">✅ Target Completed ${ld.followupCompletedOn ? "(" + ld.followupCompletedOn + ")" : ""}</span>`
+                  : ""
+                }
               </div>
-              <div class="flex items-center gap-1.5">
-                ${phoneClean ? `<a href="tel:${phoneClean}" class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 text-xs font-bold border border-sky-200">Call</a>` : ""}
-                ${currentUser.role === "manager" ? `<button onclick="sendWhatsAppReminder('${ld._key}')" class="px-2.5 py-1 rounded-lg bg-green-50 text-green-700 text-xs font-bold border border-green-200">WA Remind</button><button onclick="deleteLead('${ld._key}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold border border-red-200">Delete</button>` : ""}
+              <div class="flex flex-wrap items-center gap-2">
+                ${phoneClean ? `<a href="${callHref}" class="px-3.5 py-2 bg-sky-600 hover:bg-sky-500 active:scale-95 text-white rounded-xl text-xs font-bold shadow-sm transition">📞 Call</a>` : ""}
+                ${currentUser.role === "manager" ? `<button onclick="sendWhatsAppReminder('${ld._key}')" class="px-3.5 py-2 bg-green-600 hover:bg-green-500 active:scale-95 text-white rounded-xl text-xs font-bold shadow-sm transition">📲 WA Remind</button><button onclick="deleteLead('${ld._key}')" class="px-3.5 py-2 bg-red-600 hover:bg-red-500 active:scale-95 text-white rounded-xl text-xs font-bold shadow-sm transition">🗑️</button>` : ""}
               </div>
             </div>
-          </div>`;
+          </div>
+        `;
       });
 
-      document.getElementById("leadsCountLabel").textContent = `${shown} Lead(s)`;
-      document.getElementById("badgeDoneCount").textContent = doneList.length;
-      document.getElementById("badgeNotDoneCount").textContent = notDoneList.length;
+      document.getElementById("kpiTotal").textContent = total;
+      document.getElementById("kpiTargetDone").textContent = targetDoneCount;
+      document.getElementById("kpiTargetMissed").textContent = targetMissedCount;
+      document.getElementById("kpiVisit").textContent = visitDone;
+      document.getElementById("kpiBooked").textContent = booked;
+      document.getElementById("leadsCountLabel").textContent = `Showing ${shown} of ${total} Lead(s)`;
 
-      const listEl = document.getElementById("targetComplianceList");
-      const activeArr = targetViewMode === "NOT_DONE" ? notDoneList : doneList;
-      listEl.innerHTML = activeArr.length ? activeArr.map(it => `
-        <div class="p-2.5 flex items-center justify-between gap-2 hover:bg-slate-50">
-          <div><b>${it.assoc}</b> • ${it.client} <span class="text-slate-400">(${it.date}${it.overdue ? " Overdue" : ""})</span></div>
-          <button onclick="jumpToCard('${it.key}')" class="px-2.5 py-1 rounded bg-slate-800 text-white text-[11px] font-bold">Open</button>
-        </div>`).join("") : `<div class="p-3 text-center text-slate-400">No leads</div>`;
+      const bDone = document.getElementById("badgeDoneCount");
+      const bNotDone = document.getElementById("badgeNotDoneCount");
+      if (bDone) bDone.textContent = doneRows.length;
+      if (bNotDone) bNotDone.textContent = notDoneRows.length;
 
-      document.getElementById("leadsCardsContainer").innerHTML = shown ? html : `<div class="p-8 text-center text-xs text-slate-400 bg-white rounded-2xl border border-dashed border-slate-300">No leads found</div>`;
-      window.scrollTo(0, prevY);
+      const compBody = document.getElementById("targetComplianceBody");
+      if (compBody) {
+        const activeList = targetViewMode === "NOT_DONE" ? notDoneRows : doneRows;
+        if (!activeList.length) {
+          compBody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-400 text-xs">${
+            targetViewMode === "NOT_DONE"
+              ? "Is target date par sabhi associates ne follow-up kar diya hai!"
+              : "Is target date par abhi kisi associate ka follow-up complete nahi hua."
+          }</td></tr>`;
+        } else {
+          compBody.innerHTML = activeList.map(item => `
+            <tr class="hover:bg-slate-50 transition">
+              <td class="p-3 font-bold text-slate-900">${item.assocLabel}</td>
+              <td class="p-3 font-mono font-bold text-slate-800">${item.targetDate}${item.timeVal ? " <span class='text-[11px] text-indigo-700'>(" + item.timeVal + ")</span>" : ""}</td>
+              <td class="p-3 text-xs font-semibold text-slate-700">${item.clientProj}</td>
+              <td class="p-3 text-xs">
+                ${targetViewMode === "DONE"
+                  ? `<span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold text-[10px] mr-1">✅ DONE ${item.completedOn ? "(" + item.completedOn + ")" : ""}</span><span class="font-semibold text-slate-800">${item.detail}</span>`
+                  : `<span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-extrabold text-[10px] mr-1">❌ NOT DONE${item.overdue ? " (OVERDUE)" : ""}</span><span class="text-slate-600">${item.detail}</span>`
+                }
+              </td>
+              <td class="p-3">
+                <button onclick="jumpToLeadCard('${item.key}')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-bold transition">
+                  View Card
+                </button>
+              </td>
+            </tr>
+          `).join("");
+        }
+      }
+
+      if (!shown) {
+        container.innerHTML = `<div class="p-10 text-center text-slate-400 text-sm border border-dashed border-slate-300 rounded-2xl">Koi lead record nahi mila.</div>`;
+      } else {
+        container.innerHTML = html;
+      }
+
+      window.scrollTo(savedScrollX, savedScrollY);
     }
 
     function exportLeadsCSV() {
-      const rows = [["ID", "Associate", "Client", "Phone", "Project", "Target Date", "Done"]];
+      const rows = [["Lead ID", "Target Associate ID", "Target Associate Name", "Priority", "Client Name", "Phone", "Project", "Budget", "Source", "Target Date", "Target Status", "Stage", "Latest Output", "Follow-Up Count", "Complete Follow-Up History", "Visit Date", "Updated By", "Manager Note"]];
       Object.values(portalData.leads || {}).forEach(ld => {
-        rows.push([ld.id || "", ld.assignedToName || "", ld.clientName || "", ld.clientPhone || "", ld.project || "", ld.targetFollowupDate || ld.nextFollowup || "", ld.targetFollowupDone ? "Yes" : "No"]);
+        const isMine = (ld.assignedToId || "").toLowerCase() === (currentUser.id || "").toLowerCase();
+        if (currentUser && currentUser.role === "associate" && !isMine) return;
+        const hist = Array.isArray(ld.followupHistory) ? ld.followupHistory : [];
+        const histText = hist.map(h => `${h.followupLabel || ""} (${h.date || ""}): [${h.stage || ""}] ${h.result || ""}`).join(" | ");
+        const tDate = ld.targetFollowupDate || ld.nextFollowup || "";
+        const tStatus = tDate ? (ld.targetFollowupDone ? "Follow-Up Done" : "Follow-Up Not Done") : "No Target";
+        rows.push([
+          ld.id || "", ld.assignedToId || "", ld.assignedToName || "", ld.priority || "Normal",
+          ld.clientName || "", ld.clientPhone || "", ld.project || "",
+          ld.budget || "", ld.source || "", tDate, tStatus, ld.stage || "",
+          ld.clientResult || "", hist.filter(h => h.type !== "MANAGER_SCHEDULE").length, histText,
+          ld.visitDate || "", ld.updatedBy || "", ld.managerNote || ""
+        ]);
       });
       const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      a.download = `Leads_${getTodayISO()}.csv`;
+      a.href = URL.createObjectURL(blob);
+      a.download = "Senior_Assoc_Target_Report_" + new Date().toISOString().slice(0, 10) + ".csv";
       a.click();
     }
 
     function manualSync() {
       isFetching = false;
       lastRenderedLeadsSnapshot = "";
-      document.getElementById("syncBadge").textContent = "⏳ Connecting...";
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = "⏳ Connecting...";
+      badge.className = "px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm flex items-center gap-1.5 transition-all";
       fetchViaREST();
     }
 
     function initSync() {
       fetchViaREST();
+      setTimeout(() => {
+        const badge = document.getElementById("syncBadge");
+        if (badge && badge.textContent.includes("Connecting")) {
+          isFetching = false;
+          fetchViaREST();
+        }
+      }, 1500);
       if (syncTimer) clearInterval(syncTimer);
-      syncTimer = setInterval(() => { if (!isFetching) fetchViaREST(); }, 5000);
+      syncTimer = setInterval(() => {
+        if (!isFetching) fetchViaREST();
+      }, 5000);
     }
 
+    const savedUrl = normalizeBaseDbUrl(localStorage.getItem("mv_custom_db_url") || ACTIVE_DB_URL);
+    if (savedUrl && document.getElementById("customDbUrlInput")) {
+      document.getElementById("customDbUrlInput").value = savedUrl;
+    }
     initSync();
   </script>
+
 </body>
 </html>
