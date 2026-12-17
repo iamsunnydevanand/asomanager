@@ -316,7 +316,7 @@
         <form onsubmit="giveNewLead(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Target Associate(s) *</label>
-            <select id="lAssignAssoc" required onchange="onAssignAssocChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none font-semibold"></select>
+            <select id="lAssignAssoc" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none font-semibold"></select>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Client Name *</label>
@@ -368,11 +368,7 @@
             <label class="block text-xs font-bold text-slate-600 mb-1.5">1st Follow-Up Target Date</label>
             <input type="date" id="lFollowupDate" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1.5">Associate Telegram ID</label>
-            <input type="text" id="lAssocTgId" placeholder="e.g. 5528821619" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/40 focus:bg-white text-sm font-mono focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
-          </div>
-          <div class="sm:col-span-2 lg:col-span-2">
+          <div class="sm:col-span-2 lg:col-span-3">
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Manager Instruction / Note</label>
             <input type="text" id="lManagerNote" placeholder="e.g. Call today & pitch Phase 2 visit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-600 focus:outline-none" />
           </div>
@@ -544,19 +540,28 @@
 
     function getAssociateChatId(assocId) {
       if (!assocId) return "";
-      const direct = (portalData.associates || {})[assocId];
+      const target = String(assocId).trim().toLowerCase();
+      const assocs = portalData.associates || {};
+      const direct = assocs[assocId];
       if (direct && direct.tgChatId) return String(direct.tgChatId).trim();
-      const found = Object.values(portalData.associates || {}).find(
-        a => (a && (a.id === assocId || a.name === assocId)) && a.tgChatId
-      );
-      return found ? String(found.tgChatId).trim() : "";
+      for (const [k, a] of Object.entries(assocs)) {
+        if (!a) continue;
+        if (
+          k.toLowerCase() === target ||
+          String(a.id || "").trim().toLowerCase() === target ||
+          String(a.name || "").trim().toLowerCase() === target
+        ) {
+          if (a.tgChatId) return String(a.tgChatId).trim();
+        }
+      }
+      return "";
     }
 
     async function sendTelegramMessage(chatId, text) {
       const targetChat = String(chatId || "").trim();
-      if (!TG_BOT_TOKEN || !targetChat || !text) return;
+      if (!TG_BOT_TOKEN || !targetChat || !text) return { ok: false, description: "Missing Chat ID or token" };
       try {
-        await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+        const res = await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -564,7 +569,14 @@
             text: text
           })
         });
-      } catch (e) {}
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          return { ok: false, description: (data && data.description) || `HTTP ${res.status}` };
+        }
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, description: (e && e.message) || "Network error" };
+      }
     }
 
     const EXACT_DB_URL = "https://sunnydevanand-fe5ed-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -1021,6 +1033,23 @@
       }
     }
 
+        async function testAssociateTelegram(key) {
+      const tgEl = document.getElementById("atgid-" + key);
+      const chatId = (tgEl && tgEl.value.trim()) || getAssociateChatId(key);
+      if (!chatId) {
+        return alert("⚠️ Pehle is associate ka numeric Telegram Chat ID daalein aur Save karein!");
+      }
+      const res = await sendTelegramMessage(
+        chatId,
+        `✅ Test Alert — Lead Desk connected successfully for ${key}!`
+      );
+      if (res.ok) {
+        alert(`✅ Test Telegram message bhej diya gaya (${chatId})! Ab check karein.`);
+      } else {
+        alert(`❌ Telegram message fail hua (${chatId}):\n${res.description}`);
+      }
+    }
+
     function renderAssociates() {
       const tbody = document.getElementById("associatesTableBody");
       tbody.innerHTML = "";
@@ -1040,6 +1069,7 @@ Password: ${a.pass}`);
             <td class="p-2.5"><input type="text" id="atgid-${key}" value="${String(a.tgChatId || "").replace(/"/g, '&quot;')}" placeholder="Telegram ID" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-mono" /></td>
             <td class="p-2.5 flex flex-wrap gap-1.5">
               <button onclick="updateAssociateRow('${key}')" class="px-2.5 py-1.5 bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-white rounded-lg text-xs font-bold transition">💾 Save</button>
+              <button onclick="testAssociateTelegram('${key}')" class="px-2.5 py-1.5 bg-sky-600 hover:bg-sky-500 active:scale-95 text-white rounded-lg text-xs font-bold transition">🔔 Test TG</button>
               <a href="${waUrl}" target="_blank" class="px-2.5 py-1.5 bg-green-600 hover:bg-green-500 active:scale-95 text-white rounded-lg text-xs font-bold transition">📲 WhatsApp</a>
               <button onclick="removeAssociate('${key}')" class="px-2.5 py-1.5 bg-red-100 hover:bg-red-200 active:scale-95 text-red-700 rounded-lg text-xs font-bold transition">Delete</button>
             </td>
@@ -1048,19 +1078,7 @@ Password: ${a.pass}`);
       });
     }
 
-        function onAssignAssocChange() {
-      const sel = document.getElementById("lAssignAssoc");
-      const tgInp = document.getElementById("lAssocTgId");
-      if (!sel || !tgInp) return;
-      const assocId = sel.value;
-      if (!assocId) {
-        tgInp.value = "";
-        return;
-      }
-      tgInp.value = getAssociateChatId(assocId);
-    }
-
-    async function giveNewLead(e) {
+        async function giveNewLead(e) {
       e.preventDefault();
       const btn = document.getElementById("giveLeadBtn");
       btn.disabled = true;
@@ -1123,27 +1141,22 @@ Password: ${a.pass}`);
       btn.textContent = "📤 Send Lead";
 
       if (ok) {
-        const tgInp = document.getElementById("lAssocTgId");
-        const manualTgId = tgInp ? tgInp.value.trim() : "";
-        const assocChatId = manualTgId || getAssociateChatId(targetVal);
-        if (manualTgId && targetVal) {
-          const updatedAssoc = Object.assign({}, assocObj, {
-            id: assocObj.id || targetVal,
-            name: assocObj.name || targetVal,
-            tgChatId: manualTgId
-          });
-          writePathREST(`associates/${encodeURIComponent(targetVal)}`, updatedAssoc, "PATCH");
-        }
+        const assocChatId = getAssociateChatId(targetVal) || String(assocObj.tgChatId || "").trim();
+        let tgStatusMsg = "";
         if (assocChatId) {
-          sendTelegramMessage(
+          const tgRes = await sendTelegramMessage(
             assocChatId,
             `📥 Nayi Lead Assign Hui Hai!\nAssociate: ${leadObj.assignedToName} (${targetVal})\nClient: ${leadObj.clientName} (${leadObj.clientPhone})\nProject: ${leadObj.project}${leadObj.budget ? "\nBudget: " + leadObj.budget : ""}${initialFollowup ? "\nTarget Date: " + initialFollowup : ""}${initialNote ? "\nNote: " + initialNote : ""}`
           );
+          tgStatusMsg = tgRes.ok
+            ? `\n📲 Telegram alert bhej diya gaya (${assocChatId}).`
+            : `\n⚠️ Telegram alert nahi gaya (${assocChatId}): ${tgRes.description}`;
+        } else {
+          tgStatusMsg = `\n⚠️ Is associate (${targetVal}) ka Telegram ID save nahi mila.`;
         }
         e.target.reset();
-        if (tgInp) tgInp.value = "";
         setTimeout(() => {
-          alert(`✅ Lead ${leadObj.assignedToName} (${targetVal}) ko assign kar di gayi hai!`);
+          alert(`✅ Lead ${leadObj.assignedToName} (${targetVal}) ko assign kar di gayi hai!${tgStatusMsg}`);
         }, 20);
       }
     }
