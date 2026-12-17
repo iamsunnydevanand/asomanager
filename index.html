@@ -289,11 +289,19 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Project *</label>
-            <select id="lProject" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none">
-              <option value="Magadh Vatika - Ashiyana Digha">Magadh Vatika - Ashiyana Digha</option>
-              <option value="Magadh Vatika Phase 2">Magadh Vatika Phase 2</option>
-              <option value="Sonpur Project">Sonpur Project</option>
-            </select>
+            <input
+              type="text"
+              id="lProject"
+              list="projectSuggestions"
+              required
+              placeholder="e.g. Magadh Vatika Phase 2"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-emerald-600 focus:outline-none"
+            />
+            <datalist id="projectSuggestions">
+              <option value="Magadh Vatika - Ashiyana Digha"></option>
+              <option value="Magadh Vatika Phase 2"></option>
+              <option value="Sonpur Project"></option>
+            </datalist>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">Priority</label>
@@ -977,7 +985,7 @@
         assignedBy: currentUser.name,
         clientName: document.getElementById("lClientName").value.trim(),
         clientPhone: document.getElementById("lClientPhone").value.trim(),
-        project: document.getElementById("lProject").value,
+        project: document.getElementById("lProject").value.trim(),
         priority: document.getElementById("lPriority").value,
         budget: document.getElementById("lBudget").value.trim(),
         source: document.getElementById("lSource").value,
